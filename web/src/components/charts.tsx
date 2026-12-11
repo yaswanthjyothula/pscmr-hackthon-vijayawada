@@ -3,7 +3,7 @@ import { dayLabel, int } from "../lib/format";
 
 // Charts are plain SVG. Series colors follow the entity (method), never its rank:
 // OpenChAIn teal (chart-2), optimization-only amber (chart-3), reorder rule grey (chart-4, dashed),
-// no action navy (chart-1, dotted). Dash patterns are the secondary encoding so identity is never color-alone.
+// no action charcoal (chart-1, dotted). Dash patterns are the secondary encoding so identity is never color-alone.
 export const METHOD_STYLE: Record<string, { color: string; dash?: string; label: string }> = {
   openchain_A: { color: "var(--chart-2)", label: "OpenChAIn A", dash: "2 3" },
   openchain_B: { color: "var(--chart-2)", label: "OpenChAIn B", dash: "8 3" },

@@ -49,11 +49,11 @@ export function Icon({ name, size = 18, stroke = 1.8, color = "currentColor", cl
 export function Logo({ size = 26 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 28 28" aria-hidden="true">
-      <rect width="28" height="28" rx="7" fill="var(--navy)" />
-      <circle cx="9" cy="14" r="3.2" fill="none" stroke="#fff" strokeWidth="2" />
-      <circle cx="19" cy="9" r="3.2" fill="none" stroke="#fff" strokeWidth="2" />
-      <circle cx="19" cy="19" r="3.2" fill="#5FD3C3" />
-      <path d="M12 12.6l4-2.2M12 15.4l4 2.2" stroke="#fff" strokeWidth="2" />
+      <rect width="28" height="28" rx="7" fill="var(--logo-bg)" className="logo-ring" strokeWidth="1" />
+      <circle cx="9" cy="14" r="3.2" fill="none" stroke="var(--logo-mark)" strokeWidth="2" />
+      <circle cx="19" cy="9" r="3.2" fill="none" stroke="var(--logo-mark)" strokeWidth="2" />
+      <circle cx="19" cy="19" r="3.2" fill="var(--side-accent)" />
+      <path d="M12 12.6l4-2.2M12 15.4l4 2.2" stroke="var(--logo-mark)" strokeWidth="2" />
     </svg>
   );
 }

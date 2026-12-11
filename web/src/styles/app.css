@@ -1,17 +1,17 @@
 /* App layout and page-level patterns. Tokens and component classes live in openchain.css (design source). */
 html, body, #root { margin: 0; min-height: 100%; }
-body { background: #F5F6F8; }
-body.dark-body { background: #0A101C; }
+body { background: #F6F7F6; }
+body.dark-body { background: #121614; }
 
-.oc ::selection { background: var(--navy-tint); color: var(--text); }
-.oc.dark ::selection { background: var(--navy); color: #fff; }
+.oc ::selection { background: var(--ink-tint); color: var(--text); }
+.oc.dark ::selection { background: var(--ink); color: var(--on-ink); }
 .oc { caret-color: var(--teal-bar); scrollbar-color: var(--border-strong) transparent; }
 .oc a { text-underline-offset: 2px; }
 .oc :focus-visible { outline: 2px solid var(--teal-bar); outline-offset: 2px; }
 .oc button:disabled, .oc .btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; filter: none; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--navy); color: #fff; padding: 8px 12px; border-radius: 6px; }
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; background: var(--ink); color: var(--on-ink); padding: 8px 12px; border-radius: 6px; }
 .skip-link:focus { left: 8px; }
 
 /* shell */
@@ -20,7 +20,7 @@ body.dark-body { background: #0A101C; }
   display: flex; flex-direction: column; gap: 16px; padding: 16px 12px; }
 .brand { display: flex; align-items: center; gap: 10px; padding: 4px 6px; color: var(--text) !important; text-decoration: none !important; }
 .tenant { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface-2); }
-.tenant-mark { width: 24px; height: 24px; border-radius: 6px; background: var(--navy-tint); color: var(--navy-2); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+.tenant-mark { width: 24px; height: 24px; border-radius: 6px; background: var(--ink-tint); color: var(--ink-2); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
 .tenant-txt { display: flex; flex-direction: column; min-width: 0; }
 .tenant-name { font-size: 13px; font-weight: 600; }
 .nav-group { display: flex; flex-direction: column; gap: 2px; }
@@ -28,8 +28,8 @@ body.dark-body { background: #0A101C; }
 .app-main { min-width: 0; display: flex; flex-direction: column; }
 .topbar { position: sticky; top: 0; z-index: 20; min-height: 64px; background: var(--surface); border-bottom: 1px solid var(--border);
   display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 24px; }
-.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: var(--on-navy); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
-.badge-dot { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--red); color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid var(--surface); }
+.avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--on-ink); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex: none; }
+.badge-dot { position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--red-mark); color: var(--white); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid var(--surface); }
 .page { padding: 20px 32px 48px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1440px; }
 .page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .h1 { font-size: 24px; letter-spacing: -0.02em; font-weight: 650; text-wrap: balance; }
@@ -60,7 +60,7 @@ body.dark-body { background: #0A101C; }
 /* stepper (agents running) */
 .step { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; }
 .step-dot { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; border: 1.5px solid var(--border-strong); color: var(--text-3); background: var(--surface); }
-.step-dot.done { background: var(--teal-bar); border-color: var(--teal-bar); color: #fff; }
+.step-dot.done { background: var(--teal-bar); border-color: var(--teal-bar); color: var(--white); }
 .step-dot.run { border-color: var(--teal-bar); color: var(--teal); }
 .progress { height: 6px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
 .progress > span { display: block; height: 100%; background: var(--teal-bar); border-radius: 3px; transition: width .4s cubic-bezier(.16,1,.3,1); }
@@ -90,8 +90,6 @@ body.dark-body { background: #0A101C; }
   .oc *, .oc *::before, .oc *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
 
-/* dataviz validator: dark chart-1 #8FB0F0 vs teal was below the 15 normal-vision floor (14.2); #9BA8F7 gives 16.9 */
-.oc.dark { --chart-1: #9BA8F7; }
 
 
 /* Two-column layouts that stack on narrow screens */
@@ -119,3 +117,15 @@ body.dark-body { background: #0A101C; }
   .oc .ld-hero h1 { font-size: 34px !important; }
 }
 .clamp-4 { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px; }
+
+/* Charcoal sidebar: tokens are re-scoped so every child component stays readable on the dark surface */
+.oc .sidebar { background: var(--side-bg); border-right-color: var(--side-bg); color: var(--side-text);
+  --text: var(--side-text); --text-2: var(--side-text-2); --text-3: var(--side-text-2); --surface-2: var(--side-hover);
+  --border: var(--side-border); --teal: var(--side-accent); --teal-bg: var(--side-ai-bg); --teal-line: var(--side-border); --ink-tint: var(--side-hover); }
+.oc .sidebar .nav-item:hover { background: var(--side-hover); color: var(--side-text); }
+.oc .sidebar .nav-item.active { background: transparent; color: var(--side-accent); }
+.oc .sidebar .nav-item.active::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--side-accent); flex: none; margin-left: -4px; }
+.oc .sidebar .nav-item:focus-visible { outline-color: var(--side-accent); }
+.oc .sidebar .brand { color: var(--side-text) !important; }
+.oc .sidebar .tenant-mark { background: var(--side-hover); color: var(--side-text); }
+.oc .sidebar .logo-ring { stroke: var(--side-border); }

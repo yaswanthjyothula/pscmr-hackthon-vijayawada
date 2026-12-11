@@ -107,7 +107,7 @@ export function PlanOptions() {
             <article key={x.option} className="card-ai" style={{ padding: 0, display: "flex", flexDirection: "column", borderWidth: on ? 2 : 1, borderColor: on ? "var(--teal-bar)" : "var(--teal-line)", background: "var(--surface)" }}>
               <div style={{ padding: "16px 16px 12px", display: "flex", flexDirection: "column", gap: 6 }}>
                 <div className="spread">
-                  <span className="row" style={{ gap: 8 }}><span style={{ width: 28, height: 28, borderRadius: 7, background: "var(--navy-tint)", color: "var(--navy-2)", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center" }}>{x.option}</span><strong style={{ fontSize: 15 }}>{x.label}</strong></span>
+                  <span className="row" style={{ gap: 8 }}><span style={{ width: 28, height: 28, borderRadius: 8, background: "var(--ink-tint)", color: "var(--ink-2)", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center" }}>{x.option}</span><strong style={{ fontSize: 15 }}>{x.label}</strong></span>
                   <span className="row" style={{ gap: 6 }}>{rec && <span className="tag-rec">Recommended</span>}<AiBadge /></span>
                 </div>
                 <span className="muted clamp-2" style={{ fontSize: 12 }}>{subline(x)}</span>

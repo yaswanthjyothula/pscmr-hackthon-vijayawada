@@ -37,6 +37,16 @@ Other entry points:
 | `python run_scenario.py --scenario SC-1 --no-llm` | One run in the terminal: shortage, options, baselines, rationale |
 | `python evaluate.py --seeds 20` | 3 methods x 5 scenarios x 20 seeds -> `results/results.csv`, `results/summary.json` |
 | `python -m pytest -q` | Acceptance tests T-01 to T-14 (no API key needed) |
+| `.venv\Scripts\python -m streamlit run app.py` | Streamlit front end (port 8501) over the same pipeline: Overview, Agents, Plan options, Compare, Data quality, Audit; dark mode in the sidebar |
+
+### Design system
+
+Both front ends use one palette: charcoal for human actions, teal for anything produced by AI, warm greys for
+surfaces, and status colours only for meaning (red = disruption, stockout, violation or Reject; amber = data
+warning or low confidence; green = success; plum = info). There is no blue. Streamlit tokens live only in
+`src/ui/theme.py` (plus the Plotly template `openchain`), with CSS in `src/ui/styles.py` and components in
+`src/ui/components.py`. React tokens live in `web/src/styles/openchain.css`. Status is never shown by colour alone:
+every pill, KPI status and chart series also has text, a dot, a label or a dash pattern.
 
 ## How it is built
 
@@ -61,7 +71,7 @@ explanation) -> planner decision.
 
 | Handoff | Here | Why |
 |---|---|---|
-| Streamlit UI | FastAPI + React | Chosen at kickoff to match the multi-page design and role-based views |
+| Streamlit UI | FastAPI + React, plus a Streamlit app (`app.py`) | React was chosen at kickoff for the multi-page design and role-based views; the Streamlit app is a second, planner-only front end over the same pipeline |
 | HiGHS solver | HiGHS when it loads, else CBC (bundled with PuLP) | Windows Smart App Control blocks the HiGHS DLL on the dev machine; same model, same gap and time limit |
 | pandas | csv + numpy | Same DLL policy; nothing needed pandas |
 | LLM temperature 0 | not sent | Current Claude models reject sampling parameters; determinism comes from low effort, a strict JSON schema, the response cache and the number-checker |

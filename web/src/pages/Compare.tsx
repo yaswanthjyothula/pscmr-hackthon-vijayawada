@@ -58,7 +58,7 @@ export function Compare() {
                 <tr key={r.key}>
                   <th scope="row">{r.label}</th>
                   {cells.map((c, i) => (
-                    <td key={i} className="r num" style={{ fontWeight: c?.mean === best && valid.length > 1 ? 700 : 400, color: c?.mean === best && valid.length > 1 ? "var(--teal)" : undefined }}>
+                    <td key={i} className="r num" style={{ fontWeight: c?.mean === best && valid.length > 1 ? 700 : 400, color: c?.mean === best && valid.length > 1 ? "var(--green)" : undefined }}>
                       {c?.mean == null ? (r.key === "recovery_time" ? "Not recovered" : "–") : r.fmt(c.mean)}
                       {c?.sd != null && c.mean != null && r.key !== "constraint_violations" && <span className="muted" style={{ fontWeight: 400, fontSize: 11 }}> ±{r.key.includes("fill") || r.key === "stability" ? pct(c.sd, 1) : r.key === "total_landed_cost" ? lakh(c.sd) : c.sd.toFixed(1)}</span>}
                       {r.key === "recovery_time" && recShare[i] != null && recShare[i]! < 1 && <span className="muted" style={{ fontSize: 11, display: "block" }}>{pct(recShare[i]!)} of seeds recovered</span>}
@@ -102,7 +102,7 @@ export function Compare() {
         sub={`Same simulator, same data: ${run!.scenario.id} · seed ${run!.seed} · run ${run!.run_id} · 42-day horizon`}
         actions={<a className="btn btn-outline" href={api.auditCsvUrl(run!.run_id)}>Export audit CSV</a>} />
 
-      <Card title="KPI comparison" sub="Best value among the three planning methods in bold teal · no action shown for reference">
+      <Card title="KPI comparison" sub="Best value among the three planning methods in bold green · no action shown for reference">
         <div className="tbl-wrap"><table className="t">
           <thead><tr><th scope="col">KPI</th>{ms.map((m) => <th key={m} scope="col" className="r">{METHOD_STYLE[m].label}</th>)}</tr></thead>
           <tbody>
@@ -114,7 +114,7 @@ export function Compare() {
                   {ms.map((m) => {
                     const v = r.get(run!.methods[m].kpis);
                     const isBest = m !== "no_action" && v != null && v === b;
-                    return <td key={m} className="r num" style={{ fontWeight: isBest ? 700 : 400, color: isBest ? "var(--teal)" : m === "no_action" ? "var(--text-3)" : undefined }}>{r.fmt(v)}</td>;
+                    return <td key={m} className="r num" style={{ fontWeight: isBest ? 700 : 400, color: isBest ? "var(--green)" : m === "no_action" ? "var(--text-3)" : undefined }}>{r.fmt(v)}</td>;
                   })}
                 </tr>
               );

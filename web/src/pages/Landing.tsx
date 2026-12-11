@@ -58,8 +58,8 @@ export function Landing() {
           <div className="card-ai" style={{ padding: 18, display: "flex", flexDirection: "column", gap: 12, background: "var(--surface)" }}>
             <div className="banner banner-red" style={{ padding: "10px 12px" }}><span className="dot-pulse" /><div><strong>S1 Pune shut for 7 days</strong><div className="t2" style={{ fontSize: 12 }}>VoltEdge Appliances · motor coils · 3 weeks before Diwali</div></div></div>
             {[["A", "Lowest cost"], ["B", "Highest service"], ["C", "Balanced"]].map(([o, l]) => (
-              <div key={o} className="spread" style={{ padding: "10px 12px", border: `1px solid ${o === "C" ? "var(--teal-bar)" : "var(--border)"}`, borderRadius: 10 }}>
-                <span className="row" style={{ gap: 8 }}><span style={{ width: 24, height: 24, borderRadius: 6, background: "var(--navy-tint)", color: "var(--navy-2)", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12 }}>{o}</span><strong style={{ fontSize: 14 }}>Option {o} · {l}</strong></span>
+              <div key={o} className="spread" style={{ padding: "10px 12px", border: `1px solid ${o === "C" ? "var(--teal-bar)" : "var(--border)"}`, borderRadius: 12 }}>
+                <span className="row" style={{ gap: 8 }}><span style={{ width: 24, height: 24, borderRadius: 6, background: "var(--ink-tint)", color: "var(--ink-2)", fontWeight: 700, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12 }}>{o}</span><strong style={{ fontSize: 14 }}>Option {o} · {l}</strong></span>
                 {o === "C" ? <span className="tag-rec">Recommended</span> : <AiBadge />}
               </div>
             ))}
