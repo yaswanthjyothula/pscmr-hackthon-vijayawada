@@ -19,7 +19,7 @@ def test_one_account_per_server_role():
 
 
 def test_roles_allowed_by_the_database():
-    sql = (ROOT / "supabase" / "migrations" / "20261211000001_profiles_and_roles.sql").read_text(encoding="utf-8")
+    sql = (ROOT / "supabase" / "migrations" / "20261211100728_profiles_and_roles.sql").read_text(encoding="utf-8")
     check = sql[sql.index("check (role in ("):sql.index("created_at")]
     db_roles = set(re.findall(r"'([^']+)'", check))
     assert db_roles == set(server.ROLES)

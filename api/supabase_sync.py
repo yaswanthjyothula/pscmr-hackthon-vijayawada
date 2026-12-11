@@ -5,7 +5,7 @@ Writes runs, execution tasks, and audit events to Supabase Postgres via the REST
   1. Server restarts keep runs and tasks instead of losing in-memory state.
   2. Connected browsers receive live changes through Supabase Realtime subscriptions.
 
-If the sync tables (supabase/migrations/20261211000002_realtime_sync.sql) have not been
+If the sync tables (supabase/migrations/20261211164304_realtime_sync.sql) have not been
 created yet or Supabase is temporarily unreachable, calls degrade gracefully without breaking
 in-memory or local JSONL operation.
 """

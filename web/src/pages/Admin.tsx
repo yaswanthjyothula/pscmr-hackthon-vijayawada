@@ -211,7 +211,7 @@ export function Settings() {
         <dl className="kv" style={{ padding: 16, margin: 0 }}>
           <dt>Sign-in</dt><dd>{authEnabled ? <span className="chip chip-ok">Connected</span> : <span className="chip chip-warn">Offline demo mode</span>}</dd>
           <dt>Project URL</dt><dd className="code">{meta.auth?.url || "Not configured"}</dd>
-          <dt>Database sync</dt><dd>{meta.sync?.enabled ? (tablesReady ? <span className="chip chip-ok">Runs, tasks & audit synced</span> : <span className="chip chip-warn">Run migration 20261211000002_realtime_sync.sql</span>) : <span className="chip chip-warn">Secret key not configured</span>}</dd>
+          <dt>Database sync</dt><dd>{meta.sync?.enabled ? (tablesReady ? <span className="chip chip-ok">Runs, tasks & audit synced</span> : <span className="chip chip-warn">Run migration 20261211164304_realtime_sync.sql</span>) : <span className="chip chip-warn">Secret key not configured</span>}</dd>
           <dt>Realtime stream</dt><dd>{realtimeStatus === "subscribed" ? <span className="chip chip-ok">Subscribed</span> : <span className="chip chip-n">{realtimeStatus}</span>}</dd>
         </dl>
       </Card>

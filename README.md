@@ -38,7 +38,7 @@ Copy `.env.example` to `.env` and set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_K
 Supabase session, and each person's role is read from the `public.profiles` table, so the role picker is gone and
 a browser cannot claim a role. Without them the app runs offline in demo mode with the role picker.
 
-- Database setup: `supabase/migrations/20261211000001_profiles_and_roles.sql` (profiles table, row-level security,
+- Database setup: `supabase/migrations/20261211100728_profiles_and_roles.sql` (profiles table, row-level security,
   a trigger that gives every new account the Viewer role).
 - Roles are changed by an SAP admin or Super admin on Administration > Users and roles. Promote the first admin
   once, in the Supabase SQL editor: `update public.profiles set role = 'Super admin' where email = '<you>';`
@@ -139,7 +139,7 @@ correct any site). Each count records counted and blocked units; usable stock is
 checked before saving: whole numbers only, blocked no more than counted, within the storage limit, and only for the
 person's own sites (the server takes the role from the session, not the browser). One bad row rejects the whole
 submission or CSV file. Counts are append-only in `logs/stock_counts.jsonl`, mirrored to the Supabase table
-`stock_counts` (`supabase/migrations/20261211000003_stock_counts.sql`), and every save is an audit event.
+`stock_counts` (`supabase/migrations/20261211161914_stock_counts.sql`), and every save is an audit event.
 
 A planner run with "Stock counts on" freezes the latest counts when it starts and plans from them. The run stores
 the snapshot (`runs/<id>/stock_snapshot.json`) and its data hash covers it, so the plan stays traceable. A count
