@@ -469,3 +469,56 @@ def load_stock_counts(limit: int = 5000) -> list[dict]:
         return out
     except requests.RequestException:
         return []
+
+
+# ----------------------------------------------------------------------------- saved what-if scenarios
+_SCENARIO_COLS = ("scenario_key", "name", "seed", "params", "expedite_budget_inr", "fill_rate",
+                  "extra_cost_inr", "run_id", "created_by", "created_by_id", "role", "created_at")
+
+
+def sync_saved_scenario(row: dict) -> bool:
+    s = settings()
+    if not row or not s["enabled"]:
+        return False
+    body = {k: row.get(k) for k in _SCENARIO_COLS}
+    try:
+        r = _http().post(f"{s['url']}/rest/v1/saved_scenarios",
+                         headers=_headers(s["secret_key"], "resolution=merge-duplicates,return=minimal"),
+                         params={"on_conflict": "scenario_key"}, json=body, timeout=_TIMEOUT)
+        if _table_missing(r):
+            return False
+        if not r.ok:
+            log.warning("Supabase sync_saved_scenario failed (%s): %s", r.status_code, r.text[:200])
+            return False
+        return True
+    except requests.RequestException as exc:
+        log.warning("Supabase sync_saved_scenario unreachable: %s", exc)
+        return False
+
+
+def delete_saved_scenario(scenario_key: str) -> bool:
+    s = settings()
+    if not scenario_key or not s["enabled"]:
+        return False
+    try:
+        r = _http().delete(f"{s['url']}/rest/v1/saved_scenarios",
+                           headers=_headers(s["secret_key"], "return=minimal"),
+                           params={"scenario_key": f"eq.{scenario_key}"}, timeout=_TIMEOUT)
+        return r.ok
+    except requests.RequestException:
+        return False
+
+
+def load_saved_scenarios(limit: int = 50) -> list[dict]:
+    s = settings()
+    if not s["enabled"]:
+        return []
+    try:
+        r = _http().get(f"{s['url']}/rest/v1/saved_scenarios", headers=_headers(s["secret_key"]),
+                        params={"select": ",".join(_SCENARIO_COLS), "order": "created_at.desc", "limit": str(limit)},
+                        timeout=_TIMEOUT)
+        if not r.ok:
+            return []
+        return [{k: row.get(k) for k in _SCENARIO_COLS} for row in r.json()]
+    except requests.RequestException:
+        return []

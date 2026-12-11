@@ -817,6 +817,96 @@ def stock_upload(req: StockCsv, request: Request):
     return _save_counts(entries, req, request, "csv")
 
 
+# ----------------------------------------------------------------------------- saved what-if scenarios
+_WHATIF_PATH = ROOT / "logs" / "whatif_scenarios.json"
+_WHATIF_LOCK = threading.Lock()
+_READ_WHATIF = CAN_RUN | {"Auditor"}
+
+
+class SavedScenarioIn(BaseModel):
+    name: str = Field(..., min_length=1, max_length=120)
+    seed: int = Field(42, ge=0, le=10_000)
+    params: CustomDisruption
+    expedite_budget_inr: Optional[float] = Field(None, ge=0)
+    fill_rate: Optional[float] = Field(None, ge=0, le=1)
+    extra_cost_inr: Optional[float] = None
+    run_id: Optional[str] = None
+    planner: str = "Ananya Rao"
+    role: str = "Supply chain planner"
+
+
+def _load_whatif_local() -> list[dict]:
+    if not _WHATIF_PATH.exists():
+        return []
+    try:
+        return json.loads(_WHATIF_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+
+
+def _save_whatif_local(rows: list[dict]) -> None:
+    _WHATIF_PATH.parent.mkdir(parents=True, exist_ok=True)
+    _WHATIF_PATH.write_text(json.dumps(rows, indent=1), encoding="utf-8")
+
+
+@app.get("/api/what-if/scenarios")
+def list_whatif_scenarios(request: Request):
+    _need(request, _READ_WHATIF, "view saved scenarios")
+    with _WHATIF_LOCK:
+        rows = _load_whatif_local()
+        if not rows and supabase_sync.enabled():
+            rows = supabase_sync.load_saved_scenarios()
+            if rows:
+                _save_whatif_local(rows)
+        return rows
+
+
+@app.post("/api/what-if/scenarios")
+def save_whatif_scenario(req: SavedScenarioIn, request: Request):
+    _as_user(request, req)
+    _require(req.role, CAN_RUN, "save what-if scenarios")
+    row = {
+        "scenario_key": f"WI-{uuid.uuid4().hex[:8].upper()}",
+        "name": req.name.strip(),
+        "seed": req.seed,
+        "params": req.params.model_dump(),
+        "expedite_budget_inr": req.expedite_budget_inr,
+        "fill_rate": req.fill_rate,
+        "extra_cost_inr": req.extra_cost_inr,
+        "run_id": req.run_id if req.run_id and req.run_id in _RUNS else None,
+        "created_by": req.planner,
+        "created_by_id": _ident_id(request),
+        "role": req.role,
+        "created_at": _now(),
+    }
+    with _WHATIF_LOCK:
+        rows = [row, *_load_whatif_local()][:50]
+        _save_whatif_local(rows)
+    supabase_sync.sync_saved_scenario(row)
+    _log_audit("WHATIF_SAVED", req.planner, role=req.role, run_id=row["run_id"],
+               scenario="CUSTOM", seed=req.seed, detail={"scenario_key": row["scenario_key"], "name": row["name"]})
+    return row
+
+
+@app.delete("/api/what-if/scenarios/{scenario_key}")
+def delete_whatif_scenario(scenario_key: str, request: Request):
+    ident = getattr(request.state, "ident", None)
+    if ident is not None:
+        _require(ident.role, CAN_RUN, "delete what-if scenarios")
+        who, role = ident.name, ident.role
+    else:
+        who, role = "Demo", "Supply chain planner"
+    with _WHATIF_LOCK:
+        rows = _load_whatif_local()
+        kept = [r for r in rows if r.get("scenario_key") != scenario_key]
+        if len(kept) == len(rows):
+            raise HTTPException(404, "Saved scenario not found")
+        _save_whatif_local(kept)
+    supabase_sync.delete_saved_scenario(scenario_key)
+    _log_audit("WHATIF_DELETED", who, role=role, detail={"scenario_key": scenario_key})
+    return {"ok": True}
+
+
 # ----------------------------------------------------------------------------- user administration
 class InviteRequest(BaseModel):
     email: str = Field(..., min_length=3, max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")

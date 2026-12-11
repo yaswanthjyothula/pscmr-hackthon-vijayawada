@@ -135,3 +135,47 @@ def test_sync_roundtrip_and_hydration(monkeypatch):
     tasks = supabase_sync.load_tasks()
     assert len(runs) == 1 and runs[0]["run_id"] == "PL-ABC123"
     assert len(tasks) == 1 and tasks[0]["task_id"] == "PL-ABC123-T01"
+
+
+
+def test_saved_whatif_scenarios_api_and_sync(monkeypatch, tmp_path):
+    monkeypatch.setattr(server, "_WHATIF_PATH", tmp_path / "whatif.json")
+    monkeypatch.setattr(server.audit, "append", lambda *a, **kw: {})
+    synced = []
+    deleted = []
+    monkeypatch.setattr(supabase_sync, "sync_saved_scenario", lambda row: synced.append(row) or True)
+    monkeypatch.setattr(supabase_sync, "delete_saved_scenario", lambda key: deleted.append(key) or True)
+
+    client = TestClient(server.app)
+    res = client.post("/api/what-if/scenarios", json={
+        "name": "WI-01 · S1 7d",
+        "seed": 42,
+        "params": {"supplier": "S1", "start_day": 10, "duration": 7, "capacity_factor": 0.0,
+                   "demand_shock_pct": 10, "s2_capacity_factor": 1.0},
+        "expedite_budget_inr": 500000,
+        "fill_rate": 0.85,
+        "extra_cost_inr": 250000,
+        "planner": "Ananya Rao",
+        "role": "Supply chain planner",
+    })
+    assert res.status_code == 200
+    saved = res.json()
+    assert saved["scenario_key"].startswith("WI-")
+    assert len(synced) == 1
+
+    listed = client.get("/api/what-if/scenarios")
+    assert listed.status_code == 200
+    assert [r["scenario_key"] for r in listed.json()] == [saved["scenario_key"]]
+
+    viewer = client.post("/api/what-if/scenarios", json={
+        "name": "Bad", "seed": 42,
+        "params": {"supplier": "S1", "start_day": 10, "duration": 7, "capacity_factor": 0.0,
+                   "demand_shock_pct": 0, "s2_capacity_factor": 1.0},
+        "planner": "V", "role": "Viewer",
+    })
+    assert viewer.status_code == 403
+
+    rm = client.delete(f"/api/what-if/scenarios/{saved['scenario_key']}")
+    assert rm.status_code == 200
+    assert deleted == [saved["scenario_key"]]
+    assert client.get("/api/what-if/scenarios").json() == []

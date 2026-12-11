@@ -47,7 +47,7 @@ interface AppState {
   run: RunView | null; refreshRun: () => Promise<void>;
   runs: RunSummary[]; tasks: Task[]; refreshCounts: () => Promise<void>;
   realtimeStatus: RealtimeStatus;
-  runsTick: number; tasksTick: number; auditTick: number; profilesTick: number; stockTick: number;
+  runsTick: number; tasksTick: number; auditTick: number; profilesTick: number; stockTick: number; scenariosTick: number;
   meta: Meta | null;
   toast: { title: string; sub?: string; link?: { to: string; label: string } } | null;
   showToast: (t: AppState["toast"]) => void;
@@ -93,6 +93,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [auditTick, setAuditTick] = useState(0);
   const [profilesTick, setProfilesTick] = useState(0);
   const [stockTick, setStockTick] = useState(0);
+  const [scenariosTick, setScenariosTick] = useState(0);
 
   useEffect(() => {
     api.meta().then((m) => { setCalendarStart(m.calendar_start); setMeta(m); }).catch(() => setMeta(null)).finally(() => setMetaLoaded(true));
@@ -224,6 +225,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "stock_counts" }, () => {
         setStockTick((n) => n + 1);
       })
+      .on("postgres_changes", { event: "*", schema: "public", table: "saved_scenarios" }, () => {
+        setScenariosTick((n) => n + 1);
+      })
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "audit_events" }, () => {
         setAuditTick((n) => n + 1);
       })
@@ -267,9 +271,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     initials: authEnabled ? initialsOf(user?.name || user?.email || "?") : PEOPLE[role][1],
     authEnabled, authReady, user, signOut,
     seed, setSeed, scenarioId, setScenarioId, runId, setRunId, run, refreshRun,
-    runs, tasks, refreshCounts, realtimeStatus, runsTick, tasksTick, auditTick, profilesTick, stockTick, meta,
+    runs, tasks, refreshCounts, realtimeStatus, runsTick, tasksTick, auditTick, profilesTick, stockTick, scenariosTick, meta,
     toast, showToast: setToast,
-  }), [role, setRole, authEnabled, authReady, user, signOut, dark, setDark, seed, setSeed, scenarioId, setScenarioId, runId, setRunId, run, refreshRun, runs, tasks, refreshCounts, realtimeStatus, runsTick, tasksTick, auditTick, profilesTick, stockTick, meta, toast]);
+  }), [role, setRole, authEnabled, authReady, user, signOut, dark, setDark, seed, setSeed, scenarioId, setScenarioId, runId, setRunId, run, refreshRun, runs, tasks, refreshCounts, realtimeStatus, runsTick, tasksTick, auditTick, profilesTick, stockTick, scenariosTick, meta, toast]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

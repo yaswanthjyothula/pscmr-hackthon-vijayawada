@@ -5,24 +5,22 @@ import { PageHead } from "../components/Shell";
 import { Card, ErrorBox } from "../components/ui";
 import { api, type CustomDisruption } from "../lib/api";
 import { dayLabel, int, lakh, nodeName, pct } from "../lib/format";
+import { useAsync } from "../lib/hooks";
 import { canRun, useApp } from "../lib/store";
 import type { RunView } from "../lib/types";
 
-interface Saved { name: string; params: CustomDisruption; budget: number | null; fill?: number; cost?: number; at: string }
 const DEFAULT: CustomDisruption = { supplier: "S1", start_day: 10, duration: 7, capacity_factor: 0, demand_shock_pct: 0, s2_capacity_factor: 1 };
 
-function loadSaved(): Saved[] {
-  try { return JSON.parse(localStorage.getItem("oc.whatif") ?? "[]") as Saved[]; } catch { return []; }
-}
-
 export function WhatIf() {
-  const { seed, role, person, meta, setRunId } = useApp();
+  const { seed, setSeed, role, person, meta, setRunId, scenariosTick, showToast } = useApp();
   const [p, setP] = useState<CustomDisruption>(DEFAULT);
   const [budget, setBudget] = useState<number | null>(null);
   const [res, setRes] = useState<RunView | null>(null);
   const [rid, setRid] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
-  const [saved, setSaved] = useState<Saved[]>(loadSaved);
+  const [saving, setSaving] = useState(false);
+  const savedQuery = useAsync(() => api.savedWhatIf(), [scenariosTick]);
+  const saved = savedQuery.data ?? [];
   const set = <K extends keyof CustomDisruption>(k: K, v: CustomDisruption[K]) => setP({ ...p, [k]: v });
 
   useEffect(() => {
@@ -55,11 +53,25 @@ export function WhatIf() {
   const blended = meta ? 0.3 * meta.service_targets.KEY + 0.7 * meta.service_targets.STANDARD : 0.94;
   const end = p.start_day + p.duration - 1;
 
-  const save = () => {
+  const save = async () => {
     const name = `WI-${String(saved.length + 1).padStart(2, "0")} · ${p.supplier} ${p.duration}d${p.demand_shock_pct ? ` · demand ${p.demand_shock_pct > 0 ? "+" : ""}${p.demand_shock_pct}%` : ""}`;
-    const next = [{ name, params: p, budget, fill: c?.kpis.fill_rate, cost: c?.extra_cost_inr, at: new Date().toISOString() }, ...saved].slice(0, 12);
-    setSaved(next);
-    localStorage.setItem("oc.whatif", JSON.stringify(next));
+    setSaving(true);
+    try {
+      await api.saveWhatIf({
+        name, seed, params: p, expedite_budget_inr: budget,
+        fill_rate: c?.kpis.fill_rate ?? null, extra_cost_inr: c?.extra_cost_inr ?? null,
+        run_id: res?.run_id ?? null, planner: person, role,
+      });
+      savedQuery.reload();
+      showToast({ title: "What-if scenario saved", sub: "Synced across your team" });
+    } catch (e) { setErr((e as Error).message); } finally { setSaving(false); }
+  };
+
+  const remove = async (key: string) => {
+    try {
+      await api.deleteWhatIf(key);
+      savedQuery.reload();
+    } catch (e) { setErr((e as Error).message); }
   };
 
   return (
@@ -67,7 +79,7 @@ export function WhatIf() {
       <PageHead crumbs={[{ label: "Planner workspace", to: "/app/control-tower" }, { label: "What-if scenarios" }]} title="What-if scenario builder"
         sub="Stress-test the network before the next disruption. What-if runs use template explanations and never create tasks unless a plan is approved."
         actions={<>
-          <button type="button" className="btn btn-outline" onClick={save} disabled={!c}>Save scenario</button>
+          <button type="button" className="btn btn-outline" onClick={save} disabled={!c || saving || !canRun(role)}>{saving ? "Saving…" : "Save scenario"}</button>
           <button type="button" className="btn btn-primary" onClick={run} disabled={busy || !canRun(role)}>{busy ? "Running…" : "Run scenario"}</button>
         </>} />
       {err && <ErrorBox>{err}</ErrorBox>}
@@ -132,13 +144,17 @@ export function WhatIf() {
               </>
             ) : !busy && <p className="t2" style={{ padding: 16, fontSize: 13 }}>No result yet.</p>}
           </Card>
-          <Card title="Saved scenarios" sub="Stored in this browser · click a row to load its parameters">
+          <Card title="Saved scenarios" sub="Shared across planners and synced in real time · click a row to load its parameters">
             {saved.length ? (
               <div className="tbl-wrap"><table className="t">
-                <thead><tr><th scope="col">Scenario</th><th scope="col" className="r">Fill rate (C)</th><th scope="col" className="r">Added cost</th><th scope="col">Saved</th></tr></thead>
+                <thead><tr><th scope="col">Scenario</th><th scope="col" className="r">Fill rate (C)</th><th scope="col" className="r">Added cost</th><th scope="col">Saved by</th><th scope="col"><span className="sr-only">Delete</span></th></tr></thead>
                 <tbody>{saved.map((s) => (
-                  <tr key={s.at} style={{ cursor: "pointer" }} onClick={() => { setP(s.params); setBudget(s.budget); }} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && (setP(s.params), setBudget(s.budget))}>
-                    <th scope="row">{s.name}</th><td className="r num">{pct(s.fill)}</td><td className="r num">{lakh(s.cost)}</td><td className="muted">{new Date(s.at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</td>
+                  <tr key={s.scenario_key} style={{ cursor: "pointer" }} onClick={() => { setP(s.params); setBudget(s.expedite_budget_inr); setSeed(s.seed); }} tabIndex={0} onKeyDown={(e) => e.key === "Enter" && (setP(s.params), setBudget(s.expedite_budget_inr), setSeed(s.seed))}>
+                    <th scope="row">{s.name}<div className="muted" style={{ fontSize: 11, fontWeight: 400 }}>seed {s.seed}</div></th>
+                    <td className="r num">{pct(s.fill_rate ?? undefined)}</td>
+                    <td className="r num">{lakh(s.extra_cost_inr ?? undefined)}</td>
+                    <td className="muted">{s.created_by} · {new Date(s.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })}</td>
+                    <td>{canRun(role) && <button type="button" className="btn btn-ghost btn-sm" onClick={(e) => { e.stopPropagation(); remove(s.scenario_key); }} aria-label={`Delete ${s.name}`}>Remove</button>}</td>
                   </tr>
                 ))}</tbody>
               </table></div>

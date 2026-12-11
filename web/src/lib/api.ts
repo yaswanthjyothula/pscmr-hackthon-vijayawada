@@ -1,6 +1,6 @@
 import type {
-  AuditEvent, EvalSummary, Limits, Meta, NetworkResponse, RunSummary, RunView, Scenario, StockCount, StockPosition,
-  StockSaved, Task, AdminUser,
+  AuditEvent, EvalSummary, Limits, Meta, NetworkResponse, RunSummary, RunView, SavedWhatIf, Scenario, StockCount,
+  StockPosition, StockSaved, Task, AdminUser,
 } from "./types";
 import { accessToken } from "./auth";
 
@@ -86,6 +86,11 @@ export const api = {
   saveStock: (body: { entries: { node_id: string; sku: string; counted: number; blocked: number; note?: string | null }[];
     planner: string; role: string }) => post<StockSaved>("/api/stock", body),
   uploadStockCsv: (body: { csv: string; planner: string; role: string }) => post<StockSaved>("/api/stock/csv", body),
+  savedWhatIf: () => req<SavedWhatIf[]>("/api/what-if/scenarios"),
+  saveWhatIf: (body: { name: string; seed: number; params: CustomDisruption; expedite_budget_inr: number | null;
+    fill_rate?: number | null; extra_cost_inr?: number | null; run_id?: string | null; planner: string; role: string }) =>
+    post<SavedWhatIf>("/api/what-if/scenarios", body),
+  deleteWhatIf: (key: string) => req<{ ok: boolean }>(`/api/what-if/scenarios/${encodeURIComponent(key)}`, { method: "DELETE" }),
 };
 
 /** Save the audit CSV (optionally for one run) through the browser's download. */

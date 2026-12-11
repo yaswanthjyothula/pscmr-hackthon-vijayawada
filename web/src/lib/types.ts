@@ -171,3 +171,11 @@ export interface AdminUser {
   id: string; email: string; full_name: string; role: Role; active: boolean; created_at: string;
   last_sign_in_at?: string | null; invited?: boolean; confirmed?: boolean;
 }
+
+export interface SavedWhatIf {
+  scenario_key: string; name: string; seed: number;
+  params: { supplier: string; start_day: number; duration: number; capacity_factor: number;
+    demand_shock_pct: number; s2_capacity_factor: number };
+  expedite_budget_inr: number | null; fill_rate?: number | null; extra_cost_inr?: number | null;
+  run_id?: string | null; created_by: string; role: string; created_at: string;
+}
