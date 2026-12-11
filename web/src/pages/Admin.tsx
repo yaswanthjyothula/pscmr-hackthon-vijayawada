@@ -1,12 +1,11 @@
-import { Fragment, useCallback, useEffect, useState } from "react";
+import { Fragment, useState } from "react";
 import { PageHead } from "../components/Shell";
 import { Card, ErrorBox } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { useAsync } from "../lib/hooks";
 import { api } from "../lib/api";
-import { int, lakh, pct } from "../lib/format";
+import { dateTimeOf, int, lakh, pct } from "../lib/format";
 import { PEOPLE, ROLES, roleCode, useApp } from "../lib/store";
-import { supabase } from "../lib/auth";
 import type { Role } from "../lib/types";
 
 const ConfigNote = () => (
@@ -41,57 +40,86 @@ const MATRIX: [string, string][] = [
   ["Update execution tasks", "PHSX"], ["Read the audit log", "PHSAD"], ["Manage data, users and settings", "SD"], ["Viewer dashboard", "HSV"],
 ];
 
-interface ProfileRow { id: string; email: string; full_name: string; role: Role; created_at: string }
-
-/** Real accounts (Supabase). Row-level security returns all rows only to admins and lets only admins update. */
+/** Real accounts, managed through the server (Supabase admin API with the secret key, never in the browser).
+ * Admins invite people, change roles and deactivate accounts; everyone else sees only their own account. */
 function Accounts() {
-  const { user, role, profilesTick } = useApp();
+  const { user, role, profilesTick, showToast } = useApp();
   const isAdmin = "DS".includes(roleCode(role));
-  const [rows, setRows] = useState<ProfileRow[] | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [saved, setSaved] = useState<string | null>(null);
+  const { data, error, loading, reload } = useAsync(() => (isAdmin ? api.adminUsers() : Promise.resolve([])), [isAdmin, profilesTick]);
+  const [busy, setBusy] = useState<string | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [inv, setInv] = useState({ email: "", full_name: "", role: "Viewer" as Role });
 
-  const load = useCallback(async () => {
-    const sb = supabase();
-    if (!sb) return;
-    const { data, error: err } = await sb.from("profiles").select("id,email,full_name,role,created_at").order("created_at");
-    if (err) setError(err.message); else setRows((data ?? []) as ProfileRow[]);
-  }, []);
-  useEffect(() => { load(); }, [load, profilesTick]);
-
-  const change = async (r: ProfileRow, next: Role) => {
-    const sb = supabase();
-    if (!sb || next === r.role) return;
-    setError(null); setSaved(null);
-    const { data, error: err } = await sb.from("profiles").update({ role: next }).eq("id", r.id).select("id");
-    if (err) setError(err.message);
-    else if (!data?.length) setError("Not saved: only SAP admin or Super admin can change roles.");
-    else { setSaved(`${r.full_name || r.email} is now ${next}. Synced in real time.`); load(); }
+  const act = async (id: string, fn: () => Promise<unknown>, done: string) => {
+    setBusy(id); setErr(null);
+    try { await fn(); showToast({ title: done, sub: "Logged in the audit trail" }); reload(); }
+    catch (e) { setErr((e as Error).message); }
+    finally { setBusy(null); }
+  };
+  const invite = (e: React.FormEvent) => {
+    e.preventDefault();
+    act("invite", () => api.inviteUser({ ...inv, email: inv.email.trim(), full_name: inv.full_name.trim() }),
+      `Invitation sent to ${inv.email.trim()}`).then(() => setInv({ email: "", full_name: "", role: "Viewer" }));
   };
 
+  if (!isAdmin) {
+    return (
+      <Card title="Your account">
+        <dl className="kv" style={{ padding: 16, margin: 0 }}>
+          <dt>Name</dt><dd>{user?.name}</dd><dt>Email</dt><dd>{user?.email}</dd><dt>Role</dt><dd>{role}</dd>
+        </dl>
+        <p className="muted" style={{ padding: "0 16px 16px", fontSize: 13 }}>Administrators manage accounts and roles.</p>
+      </Card>
+    );
+  }
   return (
-    <Card title="People" sub={isAdmin ? "Change a role to change what that person can see and approve." : "You can see your own account. Administrators manage roles."}>
-      {error && <div role="alert" className="banner banner-red" style={{ margin: 16, fontSize: 13 }}><Icon name="warn" color="var(--red)" />{error}</div>}
-      {saved && <div role="status" className="banner banner-green" style={{ margin: 16, fontSize: 13 }}><Icon name="checkCircle" color="var(--green)" />{saved}</div>}
-      {!rows ? <div className="skel" style={{ height: 120, margin: 16 }} /> : (
-        <div className="tbl-wrap"><table className="t">
-          <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Joined</th></tr></thead>
-          <tbody>{rows.map((r) => (
-            <tr key={r.id}>
-              <th scope="row">{r.full_name || "–"}{r.id === user?.userId ? <span className="muted"> (you)</span> : null}</th>
-              <td>{r.email}</td>
-              <td>{isAdmin && r.id !== user?.userId ? (
-                <select className="input" style={{ height: 32, width: 220 }} aria-label={`Role for ${r.full_name || r.email}`}
-                  value={r.role} onChange={(e) => change(r, e.target.value as Role)}>
-                  {ROLES.map((x) => <option key={x}>{x}</option>)}
-                </select>
-              ) : r.role}</td>
-              <td className="num">{r.created_at.slice(0, 10)}</td>
-            </tr>
-          ))}</tbody>
-        </table></div>
-      )}
-    </Card>
+    <>
+      <Card title="Invite someone" sub="They get an email link to choose their own password. Nobody else ever sees it.">
+        <form onSubmit={invite} className="row" style={{ gap: 10, padding: 16, flexWrap: "wrap", alignItems: "flex-end" }}>
+          <label className="stack" style={{ gap: 4 }}><span className="lbl">Full name</span>
+            <input className="input" required maxLength={80} style={{ width: 200 }} value={inv.full_name} onChange={(e) => setInv({ ...inv, full_name: e.target.value })} /></label>
+          <label className="stack" style={{ gap: 4 }}><span className="lbl">Work email</span>
+            <input className="input" type="email" required maxLength={254} style={{ width: 240 }} value={inv.email} onChange={(e) => setInv({ ...inv, email: e.target.value })} /></label>
+          <label className="stack" style={{ gap: 4 }}><span className="lbl">Role</span>
+            <select className="input" style={{ width: 220 }} value={inv.role} onChange={(e) => setInv({ ...inv, role: e.target.value as Role })}>
+              {ROLES.map((x) => <option key={x}>{x}</option>)}
+            </select></label>
+          <button className="btn btn-primary" type="submit" disabled={busy === "invite"}>{busy === "invite" ? "Sending…" : "Send invitation"}</button>
+        </form>
+      </Card>
+      <Card title="People" sub="Role changes apply within 15 seconds. Deactivating blocks sign-in and every API call at once; history is kept.">
+        {(err || error) && <div role="alert" className="banner banner-red" style={{ margin: 16, fontSize: 13 }}><Icon name="warn" color="var(--red)" />{err || error}</div>}
+        {loading && !data ? <div className="skel" style={{ height: 120, margin: 16 }} /> : (
+          <div className="tbl-wrap"><table className="t">
+            <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Last sign-in</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
+            <tbody>{(data ?? []).map((r) => {
+              const me = r.id === user?.userId;
+              return (
+                <tr key={r.id} style={r.active ? undefined : { opacity: 0.6 }}>
+                  <th scope="row">{r.full_name || "–"}{me ? <span className="muted"> (you)</span> : null}</th>
+                  <td>{r.email}</td>
+                  <td>{!me && r.active ? (
+                    <select className="input" style={{ height: 32, width: 220 }} aria-label={`Role for ${r.full_name || r.email}`} disabled={busy === r.id}
+                      value={r.role} onChange={(e) => act(r.id, () => api.setUserRole(r.id, e.target.value), `${r.full_name || r.email} is now ${e.target.value}`)}>
+                      {ROLES.map((x) => <option key={x}>{x}</option>)}
+                    </select>
+                  ) : r.role}</td>
+                  <td>{!r.active ? <span className="chip chip-bad">Deactivated</span> : r.invited ? <span className="chip chip-warn">Invited</span> : <span className="chip chip-ok">Active</span>}</td>
+                  <td className="num">{r.last_sign_in_at ? dateTimeOf(r.last_sign_in_at) : "–"}</td>
+                  <td>{!me && (
+                    <button type="button" className="btn btn-outline btn-sm" disabled={busy === r.id}
+                      onClick={() => {
+                        if (r.active && !window.confirm(`Deactivate ${r.full_name || r.email}? They will be signed out of OpenChAIn and cannot sign in until reactivated.`)) return;
+                        act(r.id, () => api.setUserActive(r.id, !r.active), `${r.full_name || r.email} ${r.active ? "deactivated" : "reactivated"}`);
+                      }}>{r.active ? "Deactivate" : "Reactivate"}</button>
+                  )}</td>
+                </tr>
+              );
+            })}</tbody>
+          </table></div>
+        )}
+      </Card>
+    </>
   );
 }
 
@@ -101,7 +129,7 @@ export function Users() {
     <>
       <PageHead crumbs={[{ label: "Administration" }, { label: "Users and roles" }]} title="Users and roles"
         sub={authEnabled
-          ? "Accounts from sign-in. New accounts start as Viewer; the server and the database enforce every role on every request."
+          ? "Accounts are created by invitation only. The server and the database enforce every role on every request."
           : "Demo directory. Switch roles from the top bar to see each view; the server enforces the same rules on every request."} />
       {authEnabled ? <Accounts /> : <Card title="People">
         <div className="tbl-wrap"><table className="t">

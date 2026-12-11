@@ -7,10 +7,12 @@ also carries the SHA-256 of the previous line, so editing or removing a past lin
 """
 from __future__ import annotations
 
+import contextlib
 import csv
 import hashlib
 import io
 import json
+import os
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
@@ -32,19 +34,56 @@ def _last_hash(path: Path) -> str:
     return hashlib.sha256(lines[-1]).hexdigest() if lines else "0" * 64
 
 
-def append(event: str, planner: str, path: Path = LOG_PATH, **fields) -> dict:
+def append(event: str, planner: str, path: Path | None = None, **fields) -> dict:
+    path = path or LOG_PATH
     ev = AuditEvent(ts=datetime.now(timezone.utc).isoformat(timespec="seconds"), planner=planner, event=event, **fields)
     with _LOCK:
         path.parent.mkdir(parents=True, exist_ok=True)
-        rec = ev.model_dump()
-        rec["prev_hash"] = _last_hash(path)
-        line = json.dumps(rec, sort_keys=True, default=str)
-        with open(path, "a", encoding="utf-8", newline="\n") as fh:
-            fh.write(line + "\n")
+        with _file_lock(path):   # also excludes other processes (second worker, Streamlit, scripts)
+            rec = ev.model_dump()
+            rec["prev_hash"] = _last_hash(path)
+            line = json.dumps(rec, sort_keys=True, default=str)
+            with open(path, "a", encoding="utf-8", newline="\n") as fh:
+                fh.write(line + "\n")
+                fh.flush()
+                os.fsync(fh.fileno())
     return rec
 
 
-def read(path: Path = LOG_PATH, run_id: str | None = None) -> list[dict]:
+@contextlib.contextmanager
+def _file_lock(path: Path):
+    """Exclusive lock on <log>.lock held while reading the last hash and appending, across processes."""
+    lock_path = path.with_name(path.name + ".lock")
+    fh = open(lock_path, "a+b")
+    try:
+        if os.name == "nt":
+            import msvcrt
+            fh.seek(0)
+            while True:
+                try:
+                    msvcrt.locking(fh.fileno(), msvcrt.LK_LOCK, 1)
+                    break
+                except OSError:   # LK_LOCK gives up after ~10 s; keep waiting
+                    continue
+        else:
+            import fcntl
+            fcntl.flock(fh.fileno(), fcntl.LOCK_EX)
+        yield
+    finally:
+        try:
+            if os.name == "nt":
+                import msvcrt
+                fh.seek(0)
+                msvcrt.locking(fh.fileno(), msvcrt.LK_UNLCK, 1)
+            else:
+                import fcntl
+                fcntl.flock(fh.fileno(), fcntl.LOCK_UN)
+        finally:
+            fh.close()
+
+
+def read(path: Path | None = None, run_id: str | None = None) -> list[dict]:
+    path = path or LOG_PATH
     if not path.exists():
         return []
     out = []
@@ -58,7 +97,8 @@ def read(path: Path = LOG_PATH, run_id: str | None = None) -> list[dict]:
     return out
 
 
-def verify(path: Path = LOG_PATH) -> dict:
+def verify(path: Path | None = None) -> dict:
+    path = path or LOG_PATH
     """Check the hash chain. Returns {'ok': bool, 'events': n, 'broken_at': line number or None}."""
     if not path.exists():
         return {"ok": True, "events": 0, "broken_at": None}
@@ -73,10 +113,19 @@ def verify(path: Path = LOG_PATH) -> dict:
     return {"ok": True, "events": len(lines), "broken_at": None}
 
 
+def _cell(v):
+    """Spreadsheet-safe cell: text starting with = + - @ (or a tab/CR) is prefixed with ' so Excel and
+    Sheets show it as text instead of running it as a formula (CSV injection)."""
+    if isinstance(v, str) and v[:1] in ("=", "+", "-", "@", "\t", "\r"):
+        return "'" + v
+    return v
+
+
 def to_csv(rows: list[dict]) -> str:
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=FIELDS + ["kpis", "detail"], extrasaction="ignore", lineterminator="\n")
     w.writeheader()
     for r in rows:
-        w.writerow({**r, "kpis": json.dumps(r.get("kpis", {})), "detail": json.dumps(r.get("detail", {}))})
+        row = {**r, "kpis": json.dumps(r.get("kpis", {})), "detail": json.dumps(r.get("detail", {}))}
+        w.writerow({k: _cell(v) for k, v in row.items()})
     return buf.getvalue()

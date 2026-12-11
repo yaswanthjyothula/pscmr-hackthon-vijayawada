@@ -301,15 +301,18 @@ def sync_audit(rec: dict) -> bool:
         return False
 
 
-def load_runs(limit: int = 12) -> list[dict]:
+def load_runs(limit: int = 12, run_id: Optional[str] = None) -> list[dict]:
     if not tables_ready():
         return []
     s = settings()
+    params = {"select": "*", "order": "created_at.desc", "limit": str(limit)}
+    if run_id:
+        params["run_id"] = f"eq.{run_id}"
     try:
         r = _http().get(
             f"{s['url']}/rest/v1/runs",
             headers=_headers(s["secret_key"]),
-            params={"select": "*", "order": "created_at.desc", "limit": str(limit)},
+            params=params,
             timeout=_TIMEOUT,
         )
         if not r.ok:
@@ -417,5 +420,52 @@ def load_audit(run_id: Optional[str] = None, limit: int = 500) -> list[dict]:
             }
             for row in r.json()
         ]
+    except requests.RequestException:
+        return []
+
+
+# ----------------------------------------------------------------------------- stock counts
+_STOCK_COLS = ("count_id", "batch_id", "node_id", "sku", "counted", "blocked", "on_hand", "previous", "counted_at",
+               "counted_by", "counted_by_id", "role", "source", "note", "flags")
+
+
+def sync_stock_counts(rows: list[dict]) -> bool:
+    """Mirror new stock-count rows to public.stock_counts (append-only; existing ids are ignored)."""
+    s = settings()
+    if not rows or not s["enabled"]:
+        return False
+    body = [{k: r.get(k) for k in _STOCK_COLS} for r in rows]
+    try:
+        r = _http().post(f"{s['url']}/rest/v1/stock_counts",
+                         headers=_headers(s["secret_key"], "resolution=ignore-duplicates,return=minimal"),
+                         params={"on_conflict": "count_id"}, json=body, timeout=_TIMEOUT)
+        if not r.ok:
+            log.warning("Supabase sync_stock_counts failed (%s): %s", r.status_code, r.text[:200])
+            return False
+        return True
+    except requests.RequestException as exc:
+        log.warning("Supabase sync_stock_counts unreachable: %s", exc)
+        return False
+
+
+def load_stock_counts(limit: int = 5000) -> list[dict]:
+    """All stock counts in time order, used to restore the local store after a fresh checkout."""
+    s = settings()
+    if not s["enabled"]:
+        return []
+    try:
+        r = _http().get(f"{s['url']}/rest/v1/stock_counts", headers=_headers(s["secret_key"]),
+                        params={"select": ",".join(_STOCK_COLS), "order": "id.asc", "limit": str(limit)},
+                        timeout=_TIMEOUT)
+        if not r.ok:
+            return []
+        out = []
+        for row in r.json():
+            row = {k: row.get(k) for k in _STOCK_COLS}
+            row["flags"] = list(row.get("flags") or [])
+            # PostgREST returns "+00:00" timestamps; keep the ISO form the local store uses
+            row["counted_at"] = str(row["counted_at"]).replace("Z", "+00:00")
+            out.append(row)
+        return out
     except requests.RequestException:
         return []

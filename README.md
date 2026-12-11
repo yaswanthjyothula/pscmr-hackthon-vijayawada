@@ -132,6 +132,20 @@ around it. Full numbers: `results/summary.json`.
 - Effort figures (128 h vs 9 h per disruption) come from an assumption-based model in `config.yaml`
   and are labelled as estimates everywhere they appear.
 
+## Stock counts (Stock update page)
+
+Warehouse staff count the distribution centres and plant staff count the plants (Super admin and SAP admin can
+correct any site). Each count records counted and blocked units; usable stock is counted minus blocked. Counts are
+checked before saving: whole numbers only, blocked no more than counted, within the storage limit, and only for the
+person's own sites (the server takes the role from the session, not the browser). One bad row rejects the whole
+submission or CSV file. Counts are append-only in `logs/stock_counts.jsonl`, mirrored to the Supabase table
+`stock_counts` (`supabase/migrations/20261211000003_stock_counts.sql`), and every save is an audit event.
+
+A planner run with "Stock counts on" freezes the latest counts when it starts and plans from them. The run stores
+the snapshot (`runs/<id>/stock_snapshot.json`) and its data hash covers it, so the plan stays traceable. A count
+older than the stale limit raises DQ-06 and lowers agent confidence; a large change raises DQ-09 for the planner.
+Without counts, or with the switch off, runs use the generated inventory as before, so evaluation is unchanged.
+
 ## Governance
 
 - The LLM never computes numbers; tools and the solver do. A number-checker rejects any figure in
@@ -139,3 +153,16 @@ around it. Full numbers: `results/summary.json`.
 - Agents only propose. Only a human planner (or the head, above the spend limit) approves.
 - Every run, decision, modification and task update is logged with config and data hashes.
 - Same seed + config gives identical data, plans and KPIs.
+
+## Going live with real users
+
+1. In `.env` on the server set `OPENCHAIN_ENV=production`, `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` and
+   `SUPABASE_SECRET_KEY`. The API refuses to start in production without them, and the Streamlit app refuses to run at all.
+2. Supabase dashboard → Authentication: turn **off** "Allow new users to sign up" (people join by invitation from
+   Admin → Users), turn **on** leaked-password protection, and add `https://<your-domain>/reset-password` to the
+   allowed redirect URLs.
+3. Apply every file in `supabase/migrations/` in order.
+4. Build `web/` and `landing/`, then `docker build -t openchain .` and run it behind HTTPS with a volume for `/app/state`.
+5. Point monitoring at `GET /api/health/ready`; it returns 503 if sign-in, the database, the audit chain or the audit
+   outbox needs attention.
+6. Back up the Supabase database (daily) and the `/app/state` volume.

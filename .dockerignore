@@ -1,0 +1,17 @@
+.venv/
+**/node_modules/
+**/__pycache__/
+.pytest_cache/
+.git/
+.env
+.env.*
+*.local.csv
+runs/
+logs/
+data/
+results/
+results_eval.log
+.llm_cache/
+design/
+tests/
+docs/

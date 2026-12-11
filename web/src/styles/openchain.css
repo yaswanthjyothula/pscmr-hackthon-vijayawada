@@ -163,3 +163,11 @@
 .oc .drawer{position:absolute;z-index:41;right:0;top:0;bottom:0;width:min(460px,100%);background:var(--surface);border-left:1px solid var(--border);box-shadow:var(--shadow-lg);display:flex;flex-direction:column}
 .oc .toast{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:var(--ink);color:var(--on-ink);box-shadow:var(--shadow-lg);font-size:13px}
 .oc.dark .toast{background:var(--ink);color:var(--on-ink)}
+
+/* Print a plan or task list: content only, no navigation, buttons or dialogs */
+@media print{
+  .oc .sidebar,.oc .topbar,.oc .skip-link,.oc .toast-float,.oc button,.oc .btn,.oc select{display:none!important}
+  .oc.app,.oc .app-main{display:block!important;margin:0!important;padding:0!important}
+  .oc .card{break-inside:avoid;box-shadow:none!important;border:1px solid #999!important}
+  body{background:#fff!important}
+}

@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api } from "./api";
+import { setCalendarStart } from "./format";
 import { initialsOf, initSupabase, setAccessToken, supabase } from "./auth";
 import type { Meta, Role, RunSummary, RunView, Task } from "./types";
 
@@ -46,7 +47,7 @@ interface AppState {
   run: RunView | null; refreshRun: () => Promise<void>;
   runs: RunSummary[]; tasks: Task[]; refreshCounts: () => Promise<void>;
   realtimeStatus: RealtimeStatus;
-  runsTick: number; tasksTick: number; auditTick: number; profilesTick: number;
+  runsTick: number; tasksTick: number; auditTick: number; profilesTick: number; stockTick: number;
   meta: Meta | null;
   toast: { title: string; sub?: string; link?: { to: string; label: string } } | null;
   showToast: (t: AppState["toast"]) => void;
@@ -91,9 +92,10 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [tasksTick, setTasksTick] = useState(0);
   const [auditTick, setAuditTick] = useState(0);
   const [profilesTick, setProfilesTick] = useState(0);
+  const [stockTick, setStockTick] = useState(0);
 
   useEffect(() => {
-    api.meta().then(setMeta).catch(() => setMeta(null)).finally(() => setMetaLoaded(true));
+    api.meta().then((m) => { setCalendarStart(m.calendar_start); setMeta(m); }).catch(() => setMeta(null)).finally(() => setMetaLoaded(true));
   }, []);
 
   const authEnabled = !!meta?.auth?.enabled;
@@ -142,7 +144,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const refreshRun = useCallback(async () => {
     if (!apiReady) return;
-    if (!runId) { setRun(null); return; }
+    if (!runId) {
+      // Nothing chosen in this browser (new device, cleared storage): open the newest finished run.
+      try {
+        const latest = (await api.runs()).find((x) => x.status !== "RUNNING" && x.status !== "FAILED");
+        if (latest) { setRunIdRaw(latest.run_id); return; }
+      } catch { /* no access to runs, or offline */ }
+      setRun(null); return;
+    }
     try {
       const r = await api.run(runId);
       setRun(r);
@@ -212,6 +221,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setTasksTick((n) => n + 1);
         refreshCountsRef.current();
       })
+      .on("postgres_changes", { event: "INSERT", schema: "public", table: "stock_counts" }, () => {
+        setStockTick((n) => n + 1);
+      })
       .on("postgres_changes", { event: "INSERT", schema: "public", table: "audit_events" }, () => {
         setAuditTick((n) => n + 1);
       })
@@ -255,9 +267,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
     initials: authEnabled ? initialsOf(user?.name || user?.email || "?") : PEOPLE[role][1],
     authEnabled, authReady, user, signOut,
     seed, setSeed, scenarioId, setScenarioId, runId, setRunId, run, refreshRun,
-    runs, tasks, refreshCounts, realtimeStatus, runsTick, tasksTick, auditTick, profilesTick, meta,
+    runs, tasks, refreshCounts, realtimeStatus, runsTick, tasksTick, auditTick, profilesTick, stockTick, meta,
     toast, showToast: setToast,
-  }), [role, setRole, authEnabled, authReady, user, signOut, dark, setDark, seed, setSeed, scenarioId, setScenarioId, runId, setRunId, run, refreshRun, runs, tasks, refreshCounts, realtimeStatus, runsTick, tasksTick, auditTick, profilesTick, meta, toast]);
+  }), [role, setRole, authEnabled, authReady, user, signOut, dark, setDark, seed, setSeed, scenarioId, setScenarioId, runId, setRunId, run, refreshRun, runs, tasks, refreshCounts, realtimeStatus, runsTick, tasksTick, auditTick, profilesTick, stockTick, meta, toast]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

@@ -22,8 +22,8 @@ from typing import Optional
 import requests
 
 ROOT = Path(__file__).resolve().parents[1]
-PUBLIC_PATHS = {"/api/health", "/api/meta", "/api/evaluation"}  # evaluation: aggregate results shown on the landing page
-_TTL_S = 60.0
+PUBLIC_PATHS = {"/api/health", "/api/health/ready", "/api/meta", "/api/evaluation"}  # evaluation: aggregate results shown on the landing page
+_TTL_S = 15.0   # how long a verified token and its role are reused; role changes take effect within this time
 
 
 def _load_dotenv(path: Path = ROOT / ".env") -> None:
@@ -66,6 +66,36 @@ def enabled() -> bool:
     return settings()["enabled"]
 
 
+def environment() -> str:
+    """OPENCHAIN_ENV: 'production' for real users, anything else (default 'development') for local demos."""
+    return os.environ.get("OPENCHAIN_ENV", "development").strip().lower() or "development"
+
+
+def production() -> bool:
+    return environment() == "production"
+
+
+def startup_check(sync_enabled: bool) -> None:
+    """Fail closed: a production server must never fall back to the demo role picker, and must have the
+    secret key so runs, tasks and the audit trail are stored in the database, not only on this machine."""
+    if not production():
+        return
+    missing = []
+    if not enabled():
+        missing.append("SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY (sign-in)")
+    if not sync_enabled:
+        missing.append("SUPABASE_SECRET_KEY (durable runs, tasks and audit trail)")
+    if missing:
+        raise RuntimeError("OPENCHAIN_ENV=production but these are not set: " + "; ".join(missing)
+                           + ". Refusing to start without sign-in.")
+
+
+def clear_cache() -> None:
+    """Forget cached tokens, e.g. right after an admin changes someone's role or deactivates them."""
+    with _lock:
+        _cache.clear()
+
+
 _cache: dict[str, tuple[float, Identity]] = {}
 _lock = threading.Lock()
 
@@ -94,13 +124,15 @@ def identify(authorization: Optional[str]) -> Identity:
     user = u.json()
     try:
         p = requests.get(f"{s['url']}/rest/v1/profiles", headers=headers, timeout=8,
-                         params={"id": f"eq.{user['id']}", "select": "full_name,role,email"})
+                         params={"id": f"eq.{user['id']}", "select": "full_name,role,email,active"})
     except requests.RequestException:
         raise AuthError(503, "Profile service unreachable; try again")
     rows = p.json() if p.ok else []
     if not rows:
         raise AuthError(403, "No OpenChAIn profile for this account; ask an administrator")
     row = rows[0]
+    if row.get("active") is False:
+        raise AuthError(403, "This account has been deactivated; ask an administrator")
     email = row.get("email") or user.get("email") or ""
     ident = Identity(user_id=user["id"], email=email, name=(row.get("full_name") or email.split("@")[0])[:60],
                      role=row["role"])

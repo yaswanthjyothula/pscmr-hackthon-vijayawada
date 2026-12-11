@@ -23,7 +23,12 @@ export const lakhBig = (v: number | null | undefined) => {
 
 export const rupees = (v: number | null | undefined) => (v == null ? "–" : `₹${IN.format(Math.round(v))}`);
 
-const CAL0 = new Date(Date.UTC(2026, 9, 11)); // day 0 = Sun 11 Oct 2026 (config.yaml calendar_start)
+// Day 0 of the planning horizon. Set from /api/meta (config.yaml calendar_start) when the app loads.
+let CAL0 = new Date(Date.UTC(2026, 9, 11));
+export function setCalendarStart(iso: string | undefined | null) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso ?? "");
+  if (m) CAL0 = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+}
 
 export const dayDate = (d: number) => new Date(CAL0.getTime() + d * 86400000);
 export const dayLabel = (d: number | null | undefined) => {
@@ -63,4 +68,5 @@ export const ACTION_LABEL: Record<string, string> = {
 export const DQ_TITLE: Record<string, string> = {
   "DQ-01": "Missing column", "DQ-02": "Negative quantity", "DQ-03": "Unknown node", "DQ-04": "Missing demand rows",
   "DQ-05": "Demand outlier", "DQ-06": "Stale inventory", "DQ-07": "Zero lead time", "DQ-08": "Stock above storage",
+  "DQ-09": "Large stock count change",
 };

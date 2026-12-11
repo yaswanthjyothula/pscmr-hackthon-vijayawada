@@ -85,11 +85,11 @@ option_c_cost_share: 0.6
 option_b_backlog_tolerance: 0.01
 
 llm:
-  # Claude via the official Anthropic SDK. The key is read from LLM_API_KEY, else ANTHROPIC_API_KEY.
+  # Supports Google Gemini (GEMINI_API_KEY / GOOGLE_API_KEY, or LLM_API_KEY starting with AIza)
+  # and Claude via Anthropic SDK (LLM_API_KEY / ANTHROPIC_API_KEY).
   # Without a key every agent and explanation runs in template mode; numbers never come from the LLM.
-  # SRS IR-07 asks for temperature 0.2: current Claude models reject sampling parameters, so
-  # determinism comes from low effort, a strict JSON schema, the number-checker and the response cache.
   model: claude-opus-5-5
+  gemini_model: gemini-2.5-flash
   effort: low
   max_tokens: 4000
   timeout_s: 20

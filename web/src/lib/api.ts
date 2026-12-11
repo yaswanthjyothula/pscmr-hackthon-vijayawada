@@ -1,5 +1,6 @@
 import type {
-  AuditEvent, EvalSummary, Limits, Meta, NetworkResponse, RunSummary, RunView, Scenario, Task,
+  AuditEvent, EvalSummary, Limits, Meta, NetworkResponse, RunSummary, RunView, Scenario, StockCount, StockPosition,
+  StockSaved, Task, AdminUser,
 } from "./types";
 import { accessToken } from "./auth";
 
@@ -22,7 +23,10 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
     let msg = res.statusText;
     try {
       const body = await res.json();
-      msg = typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail ?? body);
+      const d = body.detail;
+      msg = typeof d === "string" ? d
+        : d && typeof d.message === "string" ? [d.message, ...(Array.isArray(d.errors) ? d.errors : [])].join("\n")
+        : JSON.stringify(d ?? body);
     } catch {
       /* keep statusText */
     }
@@ -47,7 +51,7 @@ export const api = {
     req<{ seed: number; data_hash: string; dir: string; files: { file: string; sha256: string; rows: number | null; bytes: number | null }[] }>(
       `/api/data-sources?seed=${seed}`),
   startRun: (body: { seed: number; scenario_id: string; custom?: CustomDisruption | null; llm: boolean;
-    limits?: Limits; planner: string; role: string; with_baselines?: boolean }) =>
+    limits?: Limits; planner: string; role: string; with_baselines?: boolean; use_stock_counts?: boolean }) =>
     post<{ run_id: string }>("/api/runs", body),
   runs: () => req<RunSummary[]>("/api/runs"),
   run: (id: string) => req<RunView>(`/api/runs/${id}`),
@@ -73,6 +77,15 @@ export const api = {
   me: () => req<{ auth: boolean; user_id?: string; email?: string; name?: string; role?: string }>("/api/me"),
   session: () => post<{ ok: boolean }>("/api/session", {}),
   evaluation: () => req<EvalSummary>("/api/evaluation"),
+  adminUsers: () => req<AdminUser[]>("/api/admin/users"),
+  inviteUser: (body: { email: string; full_name: string; role: string }) => post<AdminUser>("/api/admin/users/invite", body),
+  setUserRole: (id: string, role: string) => post<AdminUser>(`/api/admin/users/${id}/role`, { role }),
+  setUserActive: (id: string, active: boolean) => post<AdminUser & { warning?: string }>(`/api/admin/users/${id}/active`, { active }),
+  stock: () => req<StockPosition>("/api/stock"),
+  stockHistory: (limit = 50) => req<StockCount[]>(`/api/stock/history?limit=${limit}`),
+  saveStock: (body: { entries: { node_id: string; sku: string; counted: number; blocked: number; note?: string | null }[];
+    planner: string; role: string }) => post<StockSaved>("/api/stock", body),
+  uploadStockCsv: (body: { csv: string; planner: string; role: string }) => post<StockSaved>("/api/stock/csv", body),
 };
 
 /** Save the audit CSV (optionally for one run) through the browser's download. */

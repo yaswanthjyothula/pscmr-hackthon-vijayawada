@@ -3,6 +3,7 @@ import { PageHead } from "../components/Shell";
 import { Card, Empty, ErrorBox } from "../components/ui";
 import { useAsync } from "../lib/hooks";
 import { api } from "../lib/api";
+import { downloadCsv } from "../lib/csv";
 import { dayLabel, int, lakh, range, timeOf } from "../lib/format";
 import { canDecide, teamOf, useApp } from "../lib/store";
 import type { Task } from "../lib/types";
@@ -22,9 +23,15 @@ export function Tasks() {
   const canEdit = (t: Task) => canDecide(role) || (myTeam != null && t.team === myTeam);
 
   const update = async (t: Task, status: Task["status"]) => {
+    let note: string | undefined;
+    if (status === "BLOCKED") {
+      const n = window.prompt(`What is blocking ${t.task_id}? (required, logged)`, t.note ?? "");
+      if (n == null || !n.trim()) return;
+      note = n.trim().slice(0, 500);
+    }
     setBusy(t.task_id);
     try {
-      await api.updateTask(t.task_id, { status, planner: person, role });
+      await api.updateTask(t.task_id, { status, planner: person, role, note });
       showToast({ title: `${t.task_id} marked ${STATUS[status][0].toLowerCase()}`, sub: "Logged in the audit trail" });
       reload();
       refreshCounts();
@@ -49,7 +56,11 @@ export function Tasks() {
       <div className="seg" role="group" aria-label="Team">
         {TEAMS.map((t) => <button key={t} type="button" className={team === t ? "on" : ""} onClick={() => setTeam(t)}>{t}{t === myTeam ? " (you)" : ""}</button>)}
       </div>
-      <Card title={`${tasks.length} task${tasks.length === 1 ? "" : "s"}`}>
+      <Card title={`${tasks.length} task${tasks.length === 1 ? "" : "s"}`}
+        right={tasks.length > 0 && <button type="button" className="btn btn-outline btn-sm" onClick={() => downloadCsv(`tasks_${team.toLowerCase()}.csv`,
+          ["task_id", "run_id", "option", "team", "task", "start_date", "end_date", "qty", "cost_inr", "status", "note", "updated_by", "updated"],
+          tasks.map((t) => [t.task_id, t.run_id, t.option, t.team, t.what, dayLabel(t.start_day), dayLabel(t.end_day), Math.round(t.qty), Math.round(t.cost), t.status, t.note ?? "", t.updated_by ?? "", t.updated ?? ""]))}>
+          Export CSV</button>}>
         {loading ? <div className="skel" style={{ height: 160, margin: 16 }} /> : tasks.length ? (
           <div className="tbl-wrap"><table className="t">
             <thead><tr><th scope="col">Task</th><th scope="col">Team</th><th scope="col">When</th><th scope="col" className="r">Qty</th><th scope="col" className="r">Cost</th><th scope="col">Status</th><th scope="col"><span className="sr-only">Actions</span></th></tr></thead>
@@ -61,7 +72,8 @@ export function Tasks() {
                   <td className="num">{range(t.start_day, t.end_day)}<div className="muted" style={{ fontSize: 12 }}>from {dayLabel(t.start_day)}</div></td>
                   <td className="r num">{t.qty ? int(t.qty) : "–"}</td>
                   <td className="r num">{t.cost ? lakh(t.cost, 2) : "–"}</td>
-                  <td><span className={STATUS[t.status][1]}>{STATUS[t.status][0]}</span></td>
+                  <td><span className={STATUS[t.status][1]}>{STATUS[t.status][0]}</span>
+                    {t.note && <div className="muted" style={{ fontSize: 12, maxWidth: 220 }}>“{t.note}”{t.updated_by ? ` · ${t.updated_by}` : ""}</div>}</td>
                   <td>
                     {canEdit(t) ? (
                       <select className="input" style={{ width: 140, height: 32 }} aria-label={`Update ${t.task_id}`} value={t.status} disabled={busy === t.task_id}

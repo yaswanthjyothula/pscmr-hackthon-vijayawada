@@ -4,6 +4,7 @@ import { METHOD_STYLE, Scatter } from "../components/charts";
 import { PageHead } from "../components/Shell";
 import { AiBadge, Card, Conf, Drawer, Modal, NeedsRun, Loading, StatusPill } from "../components/ui";
 import { api } from "../lib/api";
+import { downloadCsv } from "../lib/csv";
 import { dayLabel, int, lakh, nodeName, pct, range } from "../lib/format";
 import { canDecide, canHeadApprove, useApp } from "../lib/store";
 import type { Limits, PlanOption } from "../lib/types";
@@ -151,7 +152,14 @@ export function PlanOptions() {
           </div>
         </Card>
         <Card title={`Actions in option ${sel}`} sub={`${o.actions.length} actions · ${lakh(o.extra_cost_inr, 1, true)} · ${teams} teams · tasks created on approval`}
-          right={o.actions.length > 6 && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>{expanded ? "Collapse" : `Show all ${o.actions.length}`}</button>}>
+          right={<div className="row" style={{ gap: 6 }}>
+            {o.actions.length > 0 && <button type="button" className="btn btn-outline btn-sm" onClick={() => downloadCsv(`${run.run_id}_option_${sel}_r${run.revision}.csv`,
+              ["run_id", "revision", "option", "team", "action", "start_date", "end_date", "start_day", "end_day", "qty", "cost_inr", "lane"],
+              o.actions.map((a) => [run.run_id, run.revision, sel, a.team, a.what, dayLabel(a.start_day), dayLabel(a.end_day), a.start_day, a.end_day, Math.round(a.qty), Math.round(a.cost), a.lane_id ?? ""]))}>
+              Export CSV</button>}
+            {o.actions.length > 0 && <button type="button" className="btn btn-outline btn-sm" onClick={() => { setExpanded(true); setTimeout(() => window.print(), 50); }}>Print</button>}
+            {o.actions.length > 6 && <button type="button" className="btn btn-ghost btn-sm" onClick={() => setExpanded(!expanded)} aria-expanded={expanded}>{expanded ? "Collapse" : `Show all ${o.actions.length}`}</button>}
+          </div>}>
           <ol style={{ listStyle: "none", margin: 0, padding: 0 }}>
             {acts.map((a, i) => (
               <li key={i} className="list-row" style={{ gridTemplateColumns: "28px minmax(0,1fr) auto", padding: "10px 16px" }}>

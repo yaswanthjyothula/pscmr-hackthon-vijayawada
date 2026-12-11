@@ -139,7 +139,7 @@ export interface AuditEvent {
 export interface Task {
   task_id: string; run_id: string; option: string; team: string; what: string; start_day: number; end_day: number;
   qty: number; cost: number; status: "OPEN" | "IN_PROGRESS" | "DONE" | "BLOCKED"; created: string; created_by: string;
-  updated?: string;
+  updated?: string; updated_by?: string; note?: string | null;
 }
 
 export interface RunSummary {
@@ -153,4 +153,21 @@ export interface EvalSummary {
   available: boolean; hint?: string; generated?: string; seeds?: number[]; scenarios?: string[];
   runtime_s?: number; stability_perturbation?: number;
   summary?: Record<string, Record<string, Record<string, { mean: number | null; sd: number | null; n: number } | number | null>>>;
+}
+
+export interface StockCount {
+  count_id: string; batch_id: string; node_id: string; sku: string; counted: number; blocked: number; on_hand: number;
+  previous: number | null; counted_at: string; counted_by: string; counted_by_id?: string | null; role: string;
+  source: "form" | "csv"; note: string | null; flags: string[]; age_days?: number;
+}
+export interface StockRow {
+  node_id: string; node_name: string; node_type: "DC" | "PLANT"; sku: string; dataset_on_hand: number;
+  safety_stock: number; max_storage: number; count: StockCount | null; on_hand: number; source: "count" | "dataset";
+}
+export interface StockPosition { rows: StockRow[]; stale_after_days: number; my_nodes: string[] | null }
+export interface StockSaved { batch_id: string; saved: number; flagged: number; rows: StockCount[] }
+
+export interface AdminUser {
+  id: string; email: string; full_name: string; role: Role; active: boolean; created_at: string;
+  last_sign_in_at?: string | null; invited?: boolean; confirmed?: boolean;
 }

@@ -1,4 +1,4 @@
-﻿"""End-to-end run (SDD B1.2): load -> data quality -> detect -> agents -> coordinator -> baselines -> KPIs.
+"""End-to-end run (SDD B1.2): load -> data quality -> detect -> agents -> coordinator -> baselines -> KPIs.
 
 Used by the API, run_scenario.py and evaluate.py. Every number in the result comes from tools, the
 solver or the simulator.
@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import concurrent.futures as cf
 import csv
+import hashlib
 import json
 import time
 import uuid
@@ -24,12 +25,13 @@ from src.config import ROOT
 from src.coordinator import coordinator
 from src.data import quality
 from src.data.loader import Network, load_network
-from src.schemas import AgentContext, AgentResult, Limits, Scenario
+from src.schemas import AgentContext, AgentResult, DQIssue, Limits, Scenario
 from src.sim import kpis as kpi_mod
 from src.sim.simulator import PlanController, SimResult, simulate
 from src.tools.supply_tools import compute_shortage
 
 Progress = Optional[Callable[[str, float], None]]
+RUNS_DIR = ROOT / "runs"
 
 
 class BlockingDataError(Exception):
@@ -107,14 +109,37 @@ def run_baselines(net: Network) -> dict:
             "opt_only": {"kpis": o_k, "sim": opt_sim, "plan": plan, "solver": info}}
 
 
+def apply_stock_snapshot(net: Network, snap: dict) -> None:
+    """Replace the generated on-hand figures with counted stock (api/stock.py snapshot).
+
+    The count's age becomes last_updated, so DQ-06 flags counts older than the stale limit and the
+    agents lower their confidence for those sites. Large changes against the previous figure become a
+    DQ-09 warning for the planner. The data hash then covers the snapshot, keeping runs traceable."""
+    for r in snap["rows"]:
+        key = (r["node_id"], r["sku"])
+        if key not in net.inv:
+            continue
+        net.inv[key]["on_hand"] = float(r["on_hand"])
+        net.inv[key]["last_updated"] = -int(r["age_days"])
+        if "LARGE_CHANGE" in (r.get("flags") or []):
+            net.load_issues.append(DQIssue(
+                rule="DQ-09", severity="WARNING", file="stock_counts", node_id=r["node_id"],
+                message=f"{net.name(r['node_id'])} {r['sku']} count of {r['on_hand']:.0f} by {r['counted_by']} "
+                        f"is a large change from the previous figure",
+                handling="Value used; planner should confirm the count with the site."))
+    net.data_hash = hashlib.sha256(f"{net.data_hash}:{snap['hash']}".encode()).hexdigest()
+
+
 def run_full(seed: int, scenario: Scenario | str, llm_on: bool = True, limits: Limits | None = None,
              progress: Progress = None, run_id: str | None = None, save: bool = True,
-             demand_scale: float = 1.0, with_baselines: bool = True) -> dict:
+             demand_scale: float = 1.0, with_baselines: bool = True, stock_snapshot: dict | None = None) -> dict:
     run_id = run_id or f"run-{uuid.uuid4().hex[:8]}"
     t_start = time.perf_counter()
     stages = {}
     _stage(progress, "Validating data", 0.05)
     net = load_network(seed, scenario, demand_scale=demand_scale)
+    if stock_snapshot:
+        apply_stock_snapshot(net, stock_snapshot)
     issues = quality.check(net)
     blocking = quality.blocking(issues)
     if blocking:
@@ -157,6 +182,8 @@ def run_full(seed: int, scenario: Scenario | str, llm_on: bool = True, limits: L
         "options": [o.model_dump() for o in coord.options],
         "option_rule": coord.option_rule, "option_rule_text": coord.option_rule_text,
         "limits": (limits or Limits()).model_dump(),
+        "stock": ({"source": "counts", "taken_at": stock_snapshot["taken_at"], "hash": stock_snapshot["hash"],
+                   "rows": stock_snapshot["rows"]} if stock_snapshot else {"source": "dataset"}),
         "_net": net, "_coord": coord, "_baselines": baselines, "_proposals": proposals, "_shortage": shortage,
     }
     if save:
@@ -167,10 +194,12 @@ def run_full(seed: int, scenario: Scenario | str, llm_on: bool = True, limits: L
 
 def save_run(result: dict) -> Path:
     """runs/<run_id>/: proposals.json, plan_options.json, dq_report.json, sim_log.csv (DR-10..DR-15)."""
-    out = ROOT / "runs" / result["run_id"]
+    out = RUNS_DIR / result["run_id"]
     out.mkdir(parents=True, exist_ok=True)
     (out / "proposals.json").write_text(json.dumps(result["proposals"], indent=1, default=str), encoding="utf-8")
     (out / "plan_options.json").write_text(json.dumps(result["options"], indent=1, default=str), encoding="utf-8")
+    if result.get("stock", {}).get("source") == "counts":
+        (out / "stock_snapshot.json").write_text(json.dumps(result["stock"], indent=1), encoding="utf-8")
     (out / "dq_report.json").write_text(json.dumps(result["dq_issues"], indent=1, default=str), encoding="utf-8")
     sims = {f"openchain_{k}": v for k, v in result["_coord"].sims.items()}
     if result.get("_baselines"):

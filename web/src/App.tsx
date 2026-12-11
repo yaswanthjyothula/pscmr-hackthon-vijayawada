@@ -5,7 +5,7 @@ import { Shell, allowedPaths } from "./components/Shell";
 import { Empty } from "./components/ui";
 import { useApp } from "./lib/store";
 import { Landing } from "./pages/Landing";
-import { SignIn } from "./pages/SignIn";
+import { ResetPassword, SignIn } from "./pages/SignIn";
 import { ControlTower } from "./pages/ControlTower";
 import { Disruption } from "./pages/Disruption";
 import { NetworkMap } from "./pages/NetworkMap";
@@ -18,6 +18,7 @@ import { Approvals } from "./pages/Approvals";
 import { Audit } from "./pages/Audit";
 import { Notifications } from "./pages/Notifications";
 import { Viewer } from "./pages/Viewer";
+import { Stock } from "./pages/Stock";
 
 /** Unknown paths go to the site root with a full page load, where the server serves the 3D landing page. */
 function ToSiteRoot() {
@@ -27,7 +28,7 @@ function ToSiteRoot() {
 
 const PAGES: [string, () => JSX.Element][] = [
   ["control-tower", ControlTower], ["disruption", Disruption], ["network", NetworkMap], ["agents", Agents],
-  ["plans", PlanOptions], ["what-if", WhatIf], ["compare", Compare], ["tasks", Tasks], ["approvals", Approvals],
+  ["plans", PlanOptions], ["what-if", WhatIf], ["compare", Compare], ["tasks", Tasks], ["stock", Stock], ["approvals", Approvals],
   ["audit", Audit], ["notifications", Notifications], ["viewer", Viewer], ["data", DataSources], ["users", Users],
   ["policies", Policies], ["settings", Settings],
 ];
@@ -70,6 +71,7 @@ export function App() {
     <Routes>
       <Route path="/" element={<div className={dark ? "oc dark" : "oc"}><Landing /></div>} />
       <Route path="/signin" element={<div className={dark ? "oc dark" : "oc"}><SignIn /></div>} />
+      <Route path="/reset-password" element={<ResetPassword />} />
       {PAGES.map(([p, Page]) => (
         <Route key={p} path={`/app/${p}`} element={<RequireAuth><Shell><Guard path={p} Page={Page} /></Shell></RequireAuth>} />
       ))}

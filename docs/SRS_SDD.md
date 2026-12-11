@@ -997,6 +997,7 @@ Every failure has a defined fallback, so a run never ends in a crash or a silent
 | DQ-06 | Stale inventory (last\_updated older than 2 days) | WARNING | Use value; lower confidence of affected proposals by 0.15; ask planner to verify |
 | DQ-07 | Lead time = 0 | WARNING | Set to 1; flag |
 | DQ-08 | On hand above max storage | WARNING | Cap at max; flag |
+| DQ-09 | Staff stock count moves more than 50% and at least 200 units from the previous figure | WARNING | Use value; planner confirms with the site |
 
 ### B8.2 Failure modes and mitigations
 

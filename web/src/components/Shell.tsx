@@ -18,6 +18,7 @@ const NAV: { title: string; items: NavDef[] }[] = [
   ] },
   { title: "Execution & oversight", items: [
     ["tasks", "Execution tasks", "/app/tasks", "PHSX"],
+    ["data", "Stock update", "/app/stock", "PHSXD"],
     ["approvals", "Approvals inbox", "/app/approvals", "HS"],
     ["audit", "Audit log", "/app/audit", "PHSAD"],
     ["notifications", "Notifications", "/app/notifications", "PHSAXDV"],
@@ -152,6 +153,9 @@ function Topbar({ notifications }: { notifications: number }) {
             <span style={{ fontSize: 13, fontWeight: 600 }}>{person}</span>
             <span className="role-badge" style={{ height: 18, fontSize: 10 }}>{role}</span>
           </span>
+          {authEnabled && (
+            <Link className="btn btn-ghost" style={{ height: 32, padding: "0 10px" }} to="/reset-password">Password</Link>
+          )}
           {authEnabled && (
             <button type="button" className="btn btn-ghost" style={{ height: 32, padding: "0 10px" }}
               onClick={async () => { await signOut(); nav("/signin"); }}>Sign out</button>

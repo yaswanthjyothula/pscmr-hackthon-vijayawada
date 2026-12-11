@@ -25,19 +25,29 @@ export function stepIndex(stage?: string) {
 
 /** Scenario controls (spec UI sidebar): scenario, seed, LLM on/off, and the Run agents button. */
 export function RunControls({ compact = false }: { compact?: boolean }) {
-  const { seed, setSeed, scenarioId, setScenarioId, role, person, setRunId, run, meta, showToast } = useApp();
+  const { seed, setSeed, scenarioId, setScenarioId, role, person, setRunId, run, meta, showToast, stockTick } = useApp();
   const [scen, setScen] = useState<Scenario[]>([]);
   const [llm, setLlm] = useState(true);
+  const [useCounts, setUseCounts] = useState(true);
+  const [counts, setCounts] = useState<{ n: number; stale: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const nav = useNavigate();
   useEffect(() => { api.scenarios(seed).then(setScen).catch(() => setScen([])); }, [seed]);
+  useEffect(() => {
+    api.stock().then((s) => {
+      const c = s.rows.filter((r) => r.count);
+      setCounts({ n: c.length, stale: c.filter((r) => (r.count?.age_days ?? 0) > s.stale_after_days).length });
+    }).catch(() => setCounts(null));
+  }, [stockTick, run?.run_id]);
+  const withCounts = useCounts && !!counts?.n;
   const running = run?.status === "RUNNING";
   const allowed = canRun(role);
   const start = async () => {
     setBusy(true); setErr(null);
     try {
-      const r = await api.startRun({ seed, scenario_id: scenarioId, llm: llm && !!meta?.llm_available, planner: person, role });
+      const r = await api.startRun({ seed, scenario_id: scenarioId, llm: llm && !!meta?.llm_available, planner: person, role,
+        use_stock_counts: withCounts });
       setRunId(r.run_id);
       showToast({ title: `Run ${r.run_id} started`, sub: "Agents are proposing actions; options appear in a few seconds" });
       if (compact) nav("/app/disruption");
@@ -65,6 +75,12 @@ export function RunControls({ compact = false }: { compact?: boolean }) {
         <button type="button" role="switch" aria-checked={llm && !!meta?.llm_available} className={`switch${llm && meta?.llm_available ? " on" : ""}`}
           disabled={!meta?.llm_available} onClick={() => setLlm(!llm)} aria-label="LLM explanations" />
         LLM {meta?.llm_available ? (llm ? "on" : "off") : "unavailable"}
+      </label>
+      <label style={{ display: "flex", alignItems: "center", gap: 8, height: 38, fontSize: 13 }}
+        title={counts?.n ? "Plan from the latest physical counts (Stock update page), frozen when the run starts" : "No stock counts entered yet: runs use the generated inventory"}>
+        <button type="button" role="switch" aria-checked={withCounts} className={`switch${withCounts ? " on" : ""}`}
+          disabled={!counts?.n} onClick={() => setUseCounts(!useCounts)} aria-label="Plan from latest stock counts" />
+        {counts?.n ? `Stock counts ${withCounts ? "on" : "off"} (${counts.n}${counts.stale ? `, ${counts.stale} stale` : ""})` : "No stock counts yet"}
       </label>
       <button className="btn btn-primary btn-lg" type="button" onClick={start} disabled={!allowed || busy || running}
         title={allowed ? undefined : `${role} cannot run the agents`}>

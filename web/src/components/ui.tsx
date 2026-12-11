@@ -147,7 +147,7 @@ export function NeedsRun({ what }: { what: string }) {
     <div className="card">
       <Empty title={`No ${what} yet`} action={<Link className="btn btn-primary" to="/app/disruption">Go to the disruption and run the agents</Link>}>
         {what[0].toUpperCase() + what.slice(1)} appear after the agents and the optimizer have run for a scenario.
-        Runs are kept in server memory, so restarting the server clears them.
+        Runs are saved, so they are still here after a restart or on another device.
       </Empty>
     </div>
   );

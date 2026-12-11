@@ -27,6 +27,14 @@ from src import pipeline  # noqa: E402
 from src.data.generate_data import ensure_dataset  # noqa: E402
 from src.data.loader import custom_scenario, load_scenarios  # noqa: E402
 from src.governance import audit  # noqa: E402
+from api import auth as _auth  # noqa: E402  (loads .env; tells production from local demo)
+
+# This planner-only front end has no sign-in: names are typed, not verified. It must never take real
+# decisions, so a production instance refuses to start. Real users use the web app, which enforces sign-in.
+if _auth.production():
+    st.error("This demo front end is disabled in production because it has no sign-in. "
+             "Use the OpenChAIn web app, where every decision is tied to a signed-in account.")
+    st.stop()
 from src.schemas import Limits  # noqa: E402
 from src.sim import kpis as kpi_mod  # noqa: E402
 from src.ui import components as C  # noqa: E402

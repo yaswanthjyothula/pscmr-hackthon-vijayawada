@@ -1,12 +1,17 @@
-numpy>=1.26
-pydantic>=2
-pyyaml>=6
-pulp>=2.8,<3          # bundles the CBC solver; HiGHS (highspy) is used instead when it is installed
-fastapi>=0.110
-uvicorn>=0.29
-anthropic>=0.40       # optional at runtime: without LLM_API_KEY the system uses template explanations
-requests>=2.31
-pytest>=8
-httpx>=0.27           # FastAPI TestClient
-streamlit>=1.68         # second UI (app.py); tested on 1.68 (stateful tabs, keyed containers)
-plotly>=5.20
+# Exact versions tested together (Python 3.12). Upgrade deliberately: change a pin, run pytest, commit.
+numpy==2.5.5
+pydantic==2.14.4
+PyYAML==6.0.4
+PuLP==2.9.0           # bundles the CBC solver
+highspy==1.16.1       # HiGHS solver (used when it loads; Windows Smart App Control may block it, then CBC)
+fastapi==0.167.0
+starlette==1.10.0
+uvicorn==0.56.0
+anthropic==2.20.0     # optional at runtime: without LLM_API_KEY the system uses template explanations
+requests==2.34.2
+plotly==7.2.0
+streamlit==1.68.0     # second UI (app.py), local demos only; disabled when OPENCHAIN_ENV=production
+
+# tests
+pytest==9.2.0
+httpx==0.29.0         # FastAPI TestClient
