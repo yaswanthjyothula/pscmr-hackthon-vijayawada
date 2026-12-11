@@ -3,7 +3,7 @@ import { LineChart, METHOD_STYLE, StackedBars, TableToggle } from "../components
 import { PageHead } from "../components/Shell";
 import { Card, Loading, NeedsRun } from "../components/ui";
 import { useAsync } from "../lib/hooks";
-import { api } from "../lib/api";
+import { api, downloadAuditCsv } from "../lib/api";
 import { dateTimeOf, int, lakh, lakhBig, pct } from "../lib/format";
 import { useApp } from "../lib/store";
 import type { KPIs } from "../lib/types";
@@ -100,7 +100,7 @@ export function Compare() {
     <>
       <PageHead crumbs={[{ label: "Planner workspace", to: "/app/control-tower" }, { label: "Compare methods" }]} title="Compare methods"
         sub={`Same simulator, same data: ${run!.scenario.id} · seed ${run!.seed} · run ${run!.run_id} · 42-day horizon`}
-        actions={<a className="btn btn-outline" href={api.auditCsvUrl(run!.run_id)}>Export audit CSV</a>} />
+        actions={<button type="button" className="btn btn-outline" onClick={() => downloadAuditCsv(run!.run_id)}>Export audit CSV</button>} />
 
       <Card title="KPI comparison" sub="Best value among the three planning methods in bold green · no action shown for reference">
         <div className="tbl-wrap"><table className="t">

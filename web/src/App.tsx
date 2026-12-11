@@ -19,6 +19,12 @@ import { Audit } from "./pages/Audit";
 import { Notifications } from "./pages/Notifications";
 import { Viewer } from "./pages/Viewer";
 
+/** Unknown paths go to the site root with a full page load, where the server serves the 3D landing page. */
+function ToSiteRoot() {
+  useEffect(() => { window.location.replace("/"); }, []);
+  return null;
+}
+
 const PAGES: [string, () => JSX.Element][] = [
   ["control-tower", ControlTower], ["disruption", Disruption], ["network", NetworkMap], ["agents", Agents],
   ["plans", PlanOptions], ["what-if", WhatIf], ["compare", Compare], ["tasks", Tasks], ["approvals", Approvals],
@@ -26,15 +32,28 @@ const PAGES: [string, () => JSX.Element][] = [
   ["policies", Policies], ["settings", Settings],
 ];
 
+/** With sign-in on, /app pages need a session; the API also refuses calls without one. */
+function RequireAuth({ children }: { children: JSX.Element }) {
+  const { authEnabled, authReady, user, dark } = useApp();
+  const loc = useLocation();
+  if (!authReady) {
+    return <div className={dark ? "oc dark" : "oc"} style={{ minHeight: "100vh", display: "grid", placeItems: "center" }} aria-busy="true"><span className="muted">Checking your session…</span></div>;
+  }
+  if (authEnabled && !user) return <Navigate to="/signin" replace state={{ from: loc.pathname }} />;
+  return children;
+}
+
 function Guard({ path, Page }: { path: string; Page: () => JSX.Element }) {
-  const { role } = useApp();
+  const { role, authEnabled } = useApp();
   const ok = allowedPaths(role).includes(`/app/${path}`);
   if (!ok) {
     const home = allowedPaths(role)[0] ?? "/app/notifications";
     return (
       <div className="card">
         <Empty title={`${role} cannot open this page`} action={<Link className="btn btn-primary" to={home}>Go to your start page</Link>}>
-          Access follows the role matrix in Users and roles. Switch the demo role in the top bar to see other views.
+          {authEnabled
+            ? "Access follows the role matrix in Users and roles. Ask an administrator if you need a different role."
+            : "Access follows the role matrix in Users and roles. Switch the demo role in the top bar to see other views."}
         </Empty>
       </div>
     );
@@ -52,10 +71,10 @@ export function App() {
       <Route path="/" element={<div className={dark ? "oc dark" : "oc"}><Landing /></div>} />
       <Route path="/signin" element={<div className={dark ? "oc dark" : "oc"}><SignIn /></div>} />
       {PAGES.map(([p, Page]) => (
-        <Route key={p} path={`/app/${p}`} element={<Shell><Guard path={p} Page={Page} /></Shell>} />
+        <Route key={p} path={`/app/${p}`} element={<RequireAuth><Shell><Guard path={p} Page={Page} /></Shell></RequireAuth>} />
       ))}
       <Route path="/app" element={<Navigate to="/app/control-tower" replace />} />
-      <Route path="*" element={<Navigate to="/" replace />} />
+      <Route path="*" element={<ToSiteRoot />} />
     </Routes>
   );
 }

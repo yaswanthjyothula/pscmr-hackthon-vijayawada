@@ -185,7 +185,8 @@ with t_over:
     na = kpi_mod.compute(coord.no_action_sim)
     k1, k2, k3, k4 = st.columns(4)
     k1.markdown(C.kpi_tile("Shortfall without action", f"{short['total_shortfall_units']:,}", "coils",
-                           ("bad", "At risk") if short["total_shortfall_units"] else ("good", "Covered")), unsafe_allow_html=True)
+                           ("bad", "At risk") if short["total_shortfall_units"] else ("good", "Covered"), featured=True),
+                unsafe_allow_html=True)
     k2.markdown(C.kpi_tile("Fill rate if no action", f"{na.fill_rate * 100:.1f}", "%",
                            ("bad", "Below 92% target") if na.fill_rate < 0.92 else ("good", "On target")), unsafe_allow_html=True)
     k3.markdown(C.kpi_tile("Replacement need", f"{short['replacement_need_units']:,}", "coils", ("neutral", "From S2, S3"),
@@ -303,7 +304,8 @@ with t_plans:
         act, oid, note = st.session_state["decision"]
         kind = {"APPROVED": "success", "REJECTED": "critical", "AWAITING_HEAD": "warning"}.get(status, "info")
         C.render(C.alert_banner(f"Option {oid}: {status.replace('_', ' ').capitalize()}",
-                                f"by {planner}{' · ' + note if note else ''}. Logged to the audit trail.", kind))
+                                f"by {planner}{' · ' + note if note else ''}. Logged to the audit trail.", kind,
+                                {"APPROVED": "Approved", "REJECTED": "Rejected", "AWAITING_HEAD": "Awaiting approval"}.get(status)))
 
     st.write("")
     t = tokens(DARK)

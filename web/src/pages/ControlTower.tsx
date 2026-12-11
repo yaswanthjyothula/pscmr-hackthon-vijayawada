@@ -11,10 +11,10 @@ import { useApp } from "../lib/store";
 import { scenarioHeadline } from "./Disruption";
 
 export function ControlTower() {
-  const { seed, scenarioId, run, meta } = useApp();
+  const { seed, scenarioId, run, meta, auditTick } = useApp();
   const { data, error, loading } = useNetwork(seed, scenarioId);
   const counts = useCounts();
-  const audit = useAsync(() => api.audit(), [run?.status, run?.run_id]);
+  const audit = useAsync(() => api.audit(), [run?.status, run?.run_id, auditTick]);
   if (error) return <ErrorBox>Could not reach the OpenChAIn API: {error}. Start it with <span className="code">uvicorn api.server:app --port 8000</span>.</ErrorBox>;
   if (loading || !data) return <Loading label="Loading control tower" />;
   const s = data.scenario, d = s.disruptions?.[0], sh = data.shortage;

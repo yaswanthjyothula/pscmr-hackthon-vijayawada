@@ -20,6 +20,7 @@ Python 3.11+ and Node 18+.
 python -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 cd web; npm install; npm run build; cd ..
+cd landing; npm install; npm run build; cd ..   # 3D landing page served at /
 .venv\Scripts\python -m uvicorn api.server:app --port 8000
 ```
 
@@ -29,6 +30,25 @@ proxies `/api` to port 8000).
 The LLM is optional. Set `LLM_API_KEY` to let Claude write the rationale text; without it, template
 explanations are used and every number is identical either way. The key is read from the environment
 only and is never stored or logged.
+
+### Sign-in (optional, Supabase)
+
+Copy `.env.example` to `.env` and set `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` (both are public values;
+`.env` is git-ignored). With them set, the React app shows an email and password sign-in, every API call needs a
+Supabase session, and each person's role is read from the `public.profiles` table, so the role picker is gone and
+a browser cannot claim a role. Without them the app runs offline in demo mode with the role picker.
+
+- Database setup: `supabase/migrations/20261211000001_profiles_and_roles.sql` (profiles table, row-level security,
+  a trigger that gives every new account the Viewer role).
+- Roles are changed by an SAP admin or Super admin on Administration > Users and roles. Promote the first admin
+  once, in the Supabase SQL editor: `update public.profiles set role = 'Super admin' where email = '<you>';`
+- In Supabase, Authentication > URL Configuration: set Site URL to `http://localhost:8000` (or your deployed URL)
+  so email confirmation links come back to the app.
+- Every sign-in is written to the audit log (`SIGNED_IN`).
+- Demo staff (one account per role, same names as the demo people): add `SUPABASE_SECRET_KEY` to `.env`, then run
+  `.venv\Scripts\python scripts\seed_accounts.py`. Passwords are generated on your machine, printed once and saved to
+  the git-ignored `demo_accounts.local.csv`. The list lives in `supabase/seed_accounts.json`;
+  `tests/test_seed_accounts.py` keeps it in sync with the roles in the server, the database and the frontend.
 
 Other entry points:
 

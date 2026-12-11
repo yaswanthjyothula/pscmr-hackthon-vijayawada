@@ -3,8 +3,9 @@ import { PageHead } from "../components/Shell";
 import { Card, ErrorBox } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { useAsync } from "../lib/hooks";
-import { api } from "../lib/api";
+import { api, downloadAuditCsv } from "../lib/api";
 import { dateTimeOf } from "../lib/format";
+import { useApp } from "../lib/store";
 
 const KINDS: Record<string, (e: string) => boolean> = {
   all: () => true,
@@ -14,7 +15,9 @@ const KINDS: Record<string, (e: string) => boolean> = {
 };
 
 export function Audit() {
-  const { data, error, loading } = useAsync(() => api.audit(), []);
+  const { auditTick } = useApp();
+  const { data, error, loading } = useAsync(() => api.audit(), [auditTick]);
+  const exportCsv = () => { downloadAuditCsv().catch(() => {}); };
   const [q, setQ] = useState("");
   const [kind, setKind] = useState("all");
   const [open, setOpen] = useState<number | null>(null);
@@ -30,7 +33,7 @@ export function Audit() {
       <PageHead crumbs={[{ label: "Execution & oversight" }, { label: "Audit log" }]} title="Audit log"
         chips={<span className="chip chip-n"><Icon name="lock" size={14} />Read-only · append-only</span>}
         sub="Every run, decision, modification and task update, with config and data hashes for replay. Each entry carries the SHA-256 of the previous one."
-        actions={<a className="btn btn-outline" href={api.auditCsvUrl()} download><Icon name="download" size={16} />Export CSV</a>} />
+        actions={<button type="button" className="btn btn-outline" onClick={exportCsv}><Icon name="download" size={16} />Export CSV</button>} />
       {error && <ErrorBox>{error}</ErrorBox>}
       {chain && (
         <div className={chain.ok ? "banner banner-green" : "banner banner-red"} role="status">

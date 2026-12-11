@@ -1,8 +1,7 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { api } from "../lib/api";
 import { ROLES, roleCode, teamOf, useApp } from "../lib/store";
-import type { Role, RunSummary, Task } from "../lib/types";
+import type { Role } from "../lib/types";
 import { nodeName } from "../lib/format";
 import { Icon, Logo, Wordmark, type IconName } from "./Icon";
 
@@ -35,21 +34,9 @@ const NAV: { title: string; items: NavDef[] }[] = [
 export const allowedPaths = (role: Role) =>
   NAV.flatMap((g) => g.items).filter((i) => i[3].includes(roleCode(role))).map((i) => i[2]);
 
-/** Live counters for the sidebar badges (runs and tasks are polled; both live in server memory). */
+/** Live counters for the sidebar badges (shared from AppProvider via Supabase Realtime + fallback). */
 export function useCounts() {
-  const { role } = useApp();
-  const [runs, setRuns] = useState<RunSummary[]>([]);
-  const [tasks, setTasks] = useState<Task[]>([]);
-  useEffect(() => {
-    let alive = true;
-    const load = () => {
-      api.runs().then((r) => alive && setRuns(r)).catch(() => {});
-      api.tasks().then((t) => alive && setTasks(t)).catch(() => {});
-    };
-    load();
-    const t = setInterval(load, 4000);
-    return () => { alive = false; clearInterval(t); };
-  }, []);
+  const { role, runs, tasks } = useApp();
   const team = teamOf(role);
   const openTasks = tasks.filter((t) => t.status !== "DONE" && (!team || t.team === team)).length;
   const awaitingHead = runs.filter((r) => r.status === "AWAITING_HEAD").length;
@@ -58,15 +45,23 @@ export function useCounts() {
 }
 
 function Sidebar({ counts }: { counts: ReturnType<typeof useCounts> }) {
-  const { role, meta } = useApp();
+  const { role, meta, authEnabled, realtimeStatus } = useApp();
   const code = roleCode(role);
   const count: Record<string, number> = {
     "/app/tasks": counts.openTasks, "/app/approvals": counts.awaitingHead, "/app/notifications": counts.notifications,
     "/app/disruption": counts.awaiting,
   };
+  const liveSync = authEnabled && realtimeStatus === "subscribed" && !!meta?.sync?.tables_ready;
+  const syncLabel = !authEnabled
+    ? "Offline demo mode"
+    : liveSync
+      ? "Supabase Realtime live"
+      : meta?.sync?.enabled && !meta?.sync?.tables_ready
+        ? "Supabase auth · run sync SQL"
+        : "Supabase syncing (polling)";
   return (
     <nav aria-label="Main" className="sidebar">
-      <Link to="/" className="brand"><Logo /><Wordmark /></Link>
+      <a href="/" className="brand"><Logo /><Wordmark /></a>
       <div className="tenant">
         <span className="tenant-mark">VE</span>
         <span className="tenant-txt"><span className="tenant-name">VoltEdge Appliances</span><span className="muted" style={{ fontSize: 11 }}>Ceiling fans · India</span></span>
@@ -95,6 +90,10 @@ function Sidebar({ counts }: { counts: ReturnType<typeof useCounts> }) {
           <span style={{ fontSize: 11, color: "var(--text-2)" }}>
             MILP · CBC/HiGHS · LLM {meta?.llm_available ? "explanations on" : "off (templates)"}
           </span>
+          <span style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: liveSync ? "var(--teal)" : "var(--text-3)" }}>
+            <span style={{ width: 6, height: 6, borderRadius: "50%", background: liveSync ? "var(--green)" : authEnabled ? "var(--amber)" : "var(--text-3)" }} />
+            {syncLabel}
+          </span>
         </div>
         <span style={{ fontSize: 11, color: "var(--text-3)", padding: "0 4px" }}>Viewing as <strong style={{ color: "var(--text-2)" }}>{role}</strong></span>
       </div>
@@ -103,7 +102,7 @@ function Sidebar({ counts }: { counts: ReturnType<typeof useCounts> }) {
 }
 
 function Topbar({ notifications }: { notifications: number }) {
-  const { role, setRole, dark, toggleDark, person, initials, run, scenarioId } = useApp();
+  const { role, setRole, dark, toggleDark, person, initials, run, scenarioId, authEnabled, signOut } = useApp();
   const nav = useNavigate();
   const [q, setQ] = useState("");
   const scen = run?.scenario;
@@ -132,12 +131,14 @@ function Topbar({ notifications }: { notifications: number }) {
         <Link className="dpill" to="/app/disruption"><span className="dot-pulse" />1 active disruption · {nodeName(d.supplier_id)} · {scen?.id ?? scenarioId}</Link>
       ) : null}
       <div style={{ marginLeft: "auto", display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
-        <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "var(--text-3)" }}>
-          <span>Demo role</span>
-          <select className="input" style={{ width: 200, height: 34 }} value={role} onChange={(e) => setRole(e.target.value as Role)}>
-            {ROLES.map((r) => <option key={r}>{r}</option>)}
-          </select>
-        </label>
+        {!authEnabled && (
+          <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "var(--text-3)" }}>
+            <span>Demo role</span>
+            <select className="input" style={{ width: 200, height: 34 }} value={role} onChange={(e) => setRole(e.target.value as Role)}>
+              {ROLES.map((r) => <option key={r}>{r}</option>)}
+            </select>
+          </label>
+        )}
         <button className="icon-btn" type="button" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} onClick={toggleDark}>
           <Icon name={dark ? "sun" : "moon"} />
         </button>
@@ -151,6 +152,10 @@ function Topbar({ notifications }: { notifications: number }) {
             <span style={{ fontSize: 13, fontWeight: 600 }}>{person}</span>
             <span className="role-badge" style={{ height: 18, fontSize: 10 }}>{role}</span>
           </span>
+          {authEnabled && (
+            <button type="button" className="btn btn-ghost" style={{ height: 32, padding: "0 10px" }}
+              onClick={async () => { await signOut(); nav("/signin"); }}>Sign out</button>
+          )}
         </div>
       </div>
     </header>

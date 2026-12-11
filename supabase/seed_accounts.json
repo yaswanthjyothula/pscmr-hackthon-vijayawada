@@ -1,0 +1,56 @@
+{
+  "_comment": "VoltEdge Appliances demo staff: one account per OpenChAIn role. Names match the demo people in web/src/lib/store.tsx (PEOPLE); roles match api/server.py ROLES and the profiles.role check in supabase/migrations. Emails use the reserved .test domain, so no mail is ever sent to a real inbox.",
+  "email_domain": "voltedge.test",
+  "accounts": [
+    {
+      "full_name": "Arjun Kulkarni",
+      "role": "SAP admin",
+      "email": "arjun.kulkarni@voltedge.test"
+    },
+    {
+      "full_name": "Meera Joshi",
+      "role": "Super admin",
+      "email": "meera.joshi@voltedge.test"
+    },
+    {
+      "full_name": "Vikram Mehta",
+      "role": "Supply chain head",
+      "email": "vikram.mehta@voltedge.test"
+    },
+    {
+      "full_name": "Kavita Iyer",
+      "role": "Auditor",
+      "email": "kavita.iyer@voltedge.test"
+    },
+    {
+      "full_name": "Ananya Rao",
+      "role": "Supply chain planner",
+      "email": "ananya.rao@voltedge.test"
+    },
+    {
+      "full_name": "Priya Nair",
+      "role": "Execution – Procurement",
+      "email": "priya.nair@voltedge.test"
+    },
+    {
+      "full_name": "Rahul Desai",
+      "role": "Execution – Logistics",
+      "email": "rahul.desai@voltedge.test"
+    },
+    {
+      "full_name": "Sunil Patil",
+      "role": "Execution – Warehouse",
+      "email": "sunil.patil@voltedge.test"
+    },
+    {
+      "full_name": "Deepak Sharma",
+      "role": "Execution – Plant",
+      "email": "deepak.sharma@voltedge.test"
+    },
+    {
+      "full_name": "Neha Gupta",
+      "role": "Viewer",
+      "email": "neha.gupta@voltedge.test"
+    }
+  ]
+}

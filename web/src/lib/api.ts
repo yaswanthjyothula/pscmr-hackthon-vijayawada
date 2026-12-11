@@ -1,6 +1,7 @@
 import type {
   AuditEvent, EvalSummary, Limits, Meta, NetworkResponse, RunSummary, RunView, Scenario, Task,
 } from "./types";
+import { accessToken } from "./auth";
 
 export class ApiError extends Error {
   status: number;
@@ -10,11 +11,13 @@ export class ApiError extends Error {
   }
 }
 
+function headers(extra?: HeadersInit): HeadersInit {
+  const t = accessToken();
+  return { "Content-Type": "application/json", ...(t ? { Authorization: `Bearer ${t}` } : {}), ...(extra || {}) };
+}
+
 async function req<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(path, {
-    ...init,
-    headers: { "Content-Type": "application/json", ...(init?.headers || {}) },
-  });
+  const res = await fetch(path, { ...init, headers: headers(init?.headers) });
   if (!res.ok) {
     let msg = res.statusText;
     try {
@@ -61,6 +64,21 @@ export const api = {
   audit: (runId?: string) =>
     req<{ events: AuditEvent[]; chain: { ok: boolean; events: number; broken_at: number | null } }>(
       `/api/audit${runId ? `?run_id=${runId}` : ""}`),
-  auditCsvUrl: (runId?: string) => `/api/audit.csv${runId ? `?run_id=${runId}` : ""}`,
+  /** Fetched with the session token (a plain link cannot send it), returned as a Blob to save. */
+  auditCsv: async (runId?: string) => {
+    const res = await fetch(`/api/audit.csv${runId ? `?run_id=${runId}` : ""}`, { headers: headers() });
+    if (!res.ok) throw new ApiError(res.status, res.statusText);
+    return res.blob();
+  },
+  me: () => req<{ auth: boolean; user_id?: string; email?: string; name?: string; role?: string }>("/api/me"),
+  session: () => post<{ ok: boolean }>("/api/session", {}),
   evaluation: () => req<EvalSummary>("/api/evaluation"),
 };
+
+/** Save the audit CSV (optionally for one run) through the browser's download. */
+export async function downloadAuditCsv(runId?: string) {
+  const url = URL.createObjectURL(await api.auditCsv(runId));
+  const a = document.createElement("a");
+  a.href = url; a.download = runId ? `audit_${runId}.csv` : "audit_log.csv"; a.click();
+  URL.revokeObjectURL(url);
+}

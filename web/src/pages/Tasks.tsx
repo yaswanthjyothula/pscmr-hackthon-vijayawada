@@ -13,10 +13,10 @@ const STATUS: Record<Task["status"], [string, string]> = {
 };
 
 export function Tasks() {
-  const { role, person, showToast } = useApp();
+  const { role, person, showToast, tasksTick, refreshCounts } = useApp();
   const myTeam = teamOf(role);
   const [team, setTeam] = useState(myTeam ?? "All");
-  const { data, error, loading, reload } = useAsync(() => api.tasks(), []);
+  const { data, error, loading, reload } = useAsync(() => api.tasks(), [tasksTick]);
   const [busy, setBusy] = useState<string | null>(null);
   const tasks = (data ?? []).filter((t) => team === "All" || t.team === team);
   const canEdit = (t: Task) => canDecide(role) || (myTeam != null && t.team === myTeam);
@@ -27,6 +27,7 @@ export function Tasks() {
       await api.updateTask(t.task_id, { status, planner: person, role });
       showToast({ title: `${t.task_id} marked ${STATUS[status][0].toLowerCase()}`, sub: "Logged in the audit trail" });
       reload();
+      refreshCounts();
     } catch (e) { showToast({ title: "Could not update the task", sub: (e as Error).message }); } finally { setBusy(null); }
   };
 

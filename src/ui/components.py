@@ -51,7 +51,7 @@ def days(a: int, b: int) -> str:
 
 # ---------- primitives ----------
 def badge(text: str, kind: str = "neutral", dot: bool = False) -> str:
-    kind = kind if kind in {"ai", "critical", "warning", "success", "info", "neutral"} else "neutral"
+    kind = kind if kind in {"ai", "critical", "warning", "success", "info", "accent", "neutral"} else "neutral"
     label = f"AI · {escape(text)}" if kind == "ai" and text != "AI" else escape(text)
     return f'<span class="oc-badge {kind}">{"<span class=dot></span>" if dot else ""}{label}</span>'
 
@@ -66,21 +66,24 @@ def confidence_bar(value: float) -> str:
 
 
 def kpi_tile(label: str, value: str, unit: str = "", status: Optional[tuple[str, str]] = None,
-             delta: Optional[str] = None) -> str:
-    """status = (kind, text) with kind in good / bad / warn / neutral; shown as dot + text, never colour alone."""
+             delta: Optional[str] = None, featured: bool = False) -> str:
+    """status = (kind, text) with kind in good / bad / warn / neutral; shown as dot + text, never colour alone.
+    featured: the one hero tile per row (ink background, white value, orange label)."""
     st_html = ""
     if status:
         kind, text = status
         st_html = f'<span class="status {kind}"><span class="dot"></span>{escape(text)}</span>'
-    return (f'<div class="oc-kpi"><span class="label">{escape(label)}</span>'
+    return (f'<div class="oc-kpi{" featured" if featured else ""}"><span class="label">{escape(label)}</span>'
             f'<span class="value">{escape(str(value))}<span class="unit">{escape(unit)}</span></span>'
             f'{st_html}{f"<span class=delta>{escape(delta)}</span>" if delta else ""}</div>')
 
 
-def alert_banner(title: str, detail: str = "", kind: str = "critical") -> str:
+def alert_banner(title: str, detail: str = "", kind: str = "critical", tag: Optional[str] = None) -> str:
+    """Every banner carries a text label (tag) so status never relies on colour alone."""
     icon = {"critical": "!", "warning": "!", "success": "✓", "info": "i", "ai": "AI"}.get(kind, "i")
+    tag = tag or {"critical": "Critical", "warning": "Data warning", "success": "Passed", "info": "Info", "ai": "AI"}.get(kind, "Info")
     return (f'<div class="oc-banner {kind}" role="{"alert" if kind == "critical" else "status"}">'
-            f'<span class="icon" aria-hidden="true">{icon}</span><div><div class="t">{escape(title)}</div>'
+            f'<span class="icon" aria-hidden="true">{icon}</span><div><div class="lbl">{tag}</div><div class="t">{escape(title)}</div>'
             f'{f"<div class=d>{escape(detail)}</div>" if detail else ""}</div></div>')
 
 
@@ -168,7 +171,7 @@ def plan_option_card(o: dict, recommended: bool = False, disruption_start: Optio
     viol = badge(f"{len(o['violations'])} constraint violations", "critical") if o.get("violations") else ""
     return f"""<div class="oc-card{" rec" if recommended else ""}">
   <div class="hd"><h4>Option {o["option"]} · {escape(o["label"])}</h4>
-    <span>{badge("Recommended", "success") if recommended else ""} {badge("AI", "ai")}</span></div>
+    <span>{badge("Recommended", "accent") if recommended else ""} {badge("AI", "ai")}</span></div>
   <dl class="oc-facts">
     <div><dt>Extra cost vs no action</dt><dd class="big">{lakh(o["extra_cost_inr"], 1, True)}</dd></div>
     <div><dt>Fill rate</dt><dd class="big">{pct(k["fill_rate"], 1)}</dd></div>
@@ -186,7 +189,7 @@ def plan_option_card(o: dict, recommended: bool = False, disruption_start: Optio
 
 
 def approval_bar(option_id: str, disabled: bool = False, approve_label: str = "Approve") -> Optional[str]:
-    """Approve (charcoal solid), Modify (white, charcoal border), Reject (white, red border and text).
+    """Approve (ink solid, navy hover), Modify (white, ink border), Reject (white, orange border and text).
     Styled through the keyed containers st-key-btn-*; returns the clicked action or None."""
     c1, c2, c3 = st.columns([1.5, 1, 1], gap="small")
     clicked = None

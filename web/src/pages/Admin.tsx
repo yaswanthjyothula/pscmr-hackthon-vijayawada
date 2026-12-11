@@ -1,11 +1,13 @@
-import { Fragment } from "react";
+import { Fragment, useCallback, useEffect, useState } from "react";
 import { PageHead } from "../components/Shell";
 import { Card, ErrorBox } from "../components/ui";
 import { Icon } from "../components/Icon";
 import { useAsync } from "../lib/hooks";
 import { api } from "../lib/api";
 import { int, lakh, pct } from "../lib/format";
-import { PEOPLE, ROLES, useApp } from "../lib/store";
+import { PEOPLE, ROLES, roleCode, useApp } from "../lib/store";
+import { supabase } from "../lib/auth";
+import type { Role } from "../lib/types";
 
 const ConfigNote = () => (
   <div className="banner banner-teal" style={{ fontSize: 13 }}>
@@ -39,18 +41,74 @@ const MATRIX: [string, string][] = [
   ["Update execution tasks", "PHSX"], ["Read the audit log", "PHSAD"], ["Manage data, users and settings", "SD"], ["Viewer dashboard", "HSV"],
 ];
 
+interface ProfileRow { id: string; email: string; full_name: string; role: Role; created_at: string }
+
+/** Real accounts (Supabase). Row-level security returns all rows only to admins and lets only admins update. */
+function Accounts() {
+  const { user, role, profilesTick } = useApp();
+  const isAdmin = "DS".includes(roleCode(role));
+  const [rows, setRows] = useState<ProfileRow[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState<string | null>(null);
+
+  const load = useCallback(async () => {
+    const sb = supabase();
+    if (!sb) return;
+    const { data, error: err } = await sb.from("profiles").select("id,email,full_name,role,created_at").order("created_at");
+    if (err) setError(err.message); else setRows((data ?? []) as ProfileRow[]);
+  }, []);
+  useEffect(() => { load(); }, [load, profilesTick]);
+
+  const change = async (r: ProfileRow, next: Role) => {
+    const sb = supabase();
+    if (!sb || next === r.role) return;
+    setError(null); setSaved(null);
+    const { data, error: err } = await sb.from("profiles").update({ role: next }).eq("id", r.id).select("id");
+    if (err) setError(err.message);
+    else if (!data?.length) setError("Not saved: only SAP admin or Super admin can change roles.");
+    else { setSaved(`${r.full_name || r.email} is now ${next}. Synced in real time.`); load(); }
+  };
+
+  return (
+    <Card title="People" sub={isAdmin ? "Change a role to change what that person can see and approve." : "You can see your own account. Administrators manage roles."}>
+      {error && <div role="alert" className="banner banner-red" style={{ margin: 16, fontSize: 13 }}><Icon name="warn" color="var(--red)" />{error}</div>}
+      {saved && <div role="status" className="banner banner-green" style={{ margin: 16, fontSize: 13 }}><Icon name="checkCircle" color="var(--green)" />{saved}</div>}
+      {!rows ? <div className="skel" style={{ height: 120, margin: 16 }} /> : (
+        <div className="tbl-wrap"><table className="t">
+          <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Joined</th></tr></thead>
+          <tbody>{rows.map((r) => (
+            <tr key={r.id}>
+              <th scope="row">{r.full_name || "–"}{r.id === user?.userId ? <span className="muted"> (you)</span> : null}</th>
+              <td>{r.email}</td>
+              <td>{isAdmin && r.id !== user?.userId ? (
+                <select className="input" style={{ height: 32, width: 220 }} aria-label={`Role for ${r.full_name || r.email}`}
+                  value={r.role} onChange={(e) => change(r, e.target.value as Role)}>
+                  {ROLES.map((x) => <option key={x}>{x}</option>)}
+                </select>
+              ) : r.role}</td>
+              <td className="num">{r.created_at.slice(0, 10)}</td>
+            </tr>
+          ))}</tbody>
+        </table></div>
+      )}
+    </Card>
+  );
+}
+
 export function Users() {
-  const { meta } = useApp();
+  const { meta, authEnabled } = useApp();
   return (
     <>
       <PageHead crumbs={[{ label: "Administration" }, { label: "Users and roles" }]} title="Users and roles"
-        sub="Demo directory. Switch roles from the top bar to see each view; the server enforces the same rules on every request." />
-      <Card title="People">
+        sub={authEnabled
+          ? "Accounts from sign-in. New accounts start as Viewer; the server and the database enforce every role on every request."
+          : "Demo directory. Switch roles from the top bar to see each view; the server enforces the same rules on every request."} />
+      {authEnabled ? <Accounts /> : <Card title="People">
         <div className="tbl-wrap"><table className="t">
           <thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col" className="r">Level</th></tr></thead>
           <tbody>{ROLES.map((r) => <tr key={r}><th scope="row">{PEOPLE[r][0]}</th><td>{r}</td><td className="r num">{meta?.roles?.[r] ?? "–"}</td></tr>)}</tbody>
         </table></div>
-      </Card>
+      </Card>}
       <Card title="Permission matrix">
         <div className="tbl-wrap"><table className="t">
           <thead><tr><th scope="col">Permission</th>{["Planner", "Head", "Super admin", "Auditor", "Execution", "SAP admin", "Viewer"].map((h) => <th key={h} scope="col" style={{ textAlign: "center" }}>{h}</th>)}</tr></thead>
@@ -97,8 +155,9 @@ export function Policies() {
 }
 
 export function Settings() {
-  const { meta, dark, toggleDark } = useApp();
+  const { meta, dark, toggleDark, authEnabled, realtimeStatus } = useApp();
   if (!meta) return <div className="skel" style={{ height: 300 }} />;
+  const tablesReady = !!meta.sync?.tables_ready;
   return (
     <>
       <PageHead crumbs={[{ label: "Administration" }, { label: "System settings" }]} title="System settings" sub="Runtime configuration of this OpenChAIn instance." />
@@ -120,6 +179,14 @@ export function Settings() {
           </dl>
         </Card>
       </div>
+      <Card title="Supabase & real-time sync">
+        <dl className="kv" style={{ padding: 16, margin: 0 }}>
+          <dt>Sign-in</dt><dd>{authEnabled ? <span className="chip chip-ok">Connected</span> : <span className="chip chip-warn">Offline demo mode</span>}</dd>
+          <dt>Project URL</dt><dd className="code">{meta.auth?.url || "Not configured"}</dd>
+          <dt>Database sync</dt><dd>{meta.sync?.enabled ? (tablesReady ? <span className="chip chip-ok">Runs, tasks & audit synced</span> : <span className="chip chip-warn">Run migration 20261211000002_realtime_sync.sql</span>) : <span className="chip chip-warn">Secret key not configured</span>}</dd>
+          <dt>Realtime stream</dt><dd>{realtimeStatus === "subscribed" ? <span className="chip chip-ok">Subscribed</span> : <span className="chip chip-n">{realtimeStatus}</span>}</dd>
+        </dl>
+      </Card>
       <Card title="Appearance">
         <div className="spread" style={{ padding: 16 }}>
           <span>Dark theme</span>

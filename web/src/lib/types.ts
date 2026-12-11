@@ -125,6 +125,8 @@ export interface Meta {
   spend_limit_inr: number; service_targets: Record<string, number>; llm_available: boolean; llm_model: string;
   effort_model: Record<string, Record<string, number>>; costs: Record<string, number>;
   solver: Record<string, unknown>;
+  auth?: { enabled: boolean; url: string; publishable_key: string };
+  sync?: { enabled: boolean; tables_ready: boolean };
 }
 
 export interface AuditEvent {
