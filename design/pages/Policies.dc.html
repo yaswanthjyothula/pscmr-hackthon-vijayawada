@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Policies</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{theme}}" style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+  <div style="flex: 1 1 240px; background: var(--surface); border-right: 1px solid var(--border)">
+    <dc-import name="Sidebar" active="policies" role="{{role}}" dark="{{dark}}" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="{{role}}" dark="{{dark}}" on-role="{{setRole}}" on-dark="{{toggleDark}}" show-disruption="{{ true }}" hint-size="100%,64px"></dc-import>
+    <main style="padding: 20px 32px 48px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1440px; ">
+      <nav aria-label="Breadcrumb" style="font-size: 12px; color: var(--text-3)"><a href="DataSources.dc.html" style="color: var(--text-3)">Administration</a> / <span style="color: var(--text-2)">Policies</span></nav>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h1 style="font-size: 24px; letter-spacing: -0.02em">Policies</h1>
+          <p class="t2">Hard rules the coordinator must respect and limits on who can approve what. Version 14 · changed 20 Oct by Meera Joshi.</p>
+        </div>
+        <div style="display: flex; gap: 8px"><a class="btn btn-outline" href="Audit.dc.html">View change history</a><button type="button" class="btn btn-primary">Save as version 15</button></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px; align-items: start">
+        <section class="card" aria-label="Approval limits">
+          <div class="card-hd"><h3>Approval limits</h3></div>
+          <div style="padding: 16px; display: flex; flex-direction: column; gap: 16px">
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 16px; align-items: center">
+              <div><label class="lbl" for="pl-1" style="margin: 0">Planner spend limit per plan</label><span class="muted" style="font-size: 12px">Above this, plans go to the supply chain head</span></div>
+              <div style="position: relative"><span class="muted" style="position: absolute; left: 12px; top: 10px">₹</span><input class="input num" id="pl-1" type="number" value="3.0" step="0.5" style="padding-left: 26px; padding-right: 50px"><span class="muted" style="position: absolute; right: 12px; top: 10px; font-size: 12px">lakh</span></div>
+            </div>
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 180px; gap: 16px; align-items: center">
+              <div><label class="lbl" for="pl-2" style="margin: 0">Head spend limit per plan</label><span class="muted" style="font-size: 12px">Above this, a Super admin co-signs</span></div>
+              <div style="position: relative"><span class="muted" style="position: absolute; left: 12px; top: 10px">₹</span><input class="input num" id="pl-2" type="number" value="10.0" step="0.5" style="padding-left: 26px; padding-right: 50px"><span class="muted" style="position: absolute; right: 12px; top: 10px; font-size: 12px">lakh</span></div>
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; font-size: 13px"><span><strong style="display: block">Block approval when data is stale</strong><span class="muted" style="font-size: 12px">Off: approval allowed with a warning and an added stock-count task</span></span><button type="button" class="switch" role="switch" aria-checked="false" aria-label="Toggle setting"></button></div>
+          </div>
+        </section>
+        <section class="card" aria-label="Service-level targets">
+          <div class="card-hd"><h3>Service-level targets per customer class</h3></div>
+          <table class="t">
+            <thead><tr><th scope="col" style="width: 34%">Class</th><th scope="col" style="width: 22%" class="r">Target fill rate</th><th scope="col" style="width: 22%" class="r">Max delay</th><th scope="col" style="width: 22%" class="r">Customers</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Key</th><td class="r"><input class="input num" type="number" value="98" aria-label="Key target fill rate, percent" style="width: 80px; text-align: right"> %</td><td class="r num">0 days</td><td class="r num">23</td></tr>
+              <tr><th scope="row">Standard</th><td class="r"><input class="input num" type="number" value="92" aria-label="Standard target fill rate, percent" style="width: 80px; text-align: right"> %</td><td class="r num">4 days</td><td class="r num">1,140</td></tr>
+            </tbody>
+          </table>
+        </section>
+        <section class="card" aria-label="Approved suppliers">
+          <div class="card-hd"><h3>Approved suppliers</h3><button type="button" class="btn btn-outline btn-sm">Add supplier</button></div>
+          <table class="t">
+            <thead><tr><th scope="col" style="width: 30%">Supplier</th><th scope="col" style="width: 18%">Role</th><th scope="col" style="width: 18%" class="r">Max share</th><th scope="col" style="width: 18%" class="r">Premium cap</th><th scope="col" style="width: 16%">Status</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">S1 Pune Coil Works</th><td>Critical</td><td class="r num">85%</td><td class="r num">—</td><td><span class="pill rejected">Disrupted</span></td></tr>
+              <tr><th scope="row">S2 Coimbatore Motors</th><td>Alternate</td><td class="r num">40%</td><td class="r num">+30%</td><td><span class="pill approved">Approved</span></td></tr>
+              <tr><th scope="row">S3 Ahmedabad Electricals</th><td>Backup</td><td class="r num">25%</td><td class="r num">+15%</td><td><span class="pill approved">Approved</span></td></tr>
+            </tbody>
+          </table>
+          <p class="muted" style="padding: 12px 16px; font-size: 12px; border-top: 1px solid var(--border)">Agents may propose unapproved suppliers; the coordinator always rejects them with the reason “not on approved list”.</p>
+        </section>
+        <section class="card" aria-label="Expedite rules">
+          <div class="card-hd"><h3>Expedite rules</h3></div>
+          <div style="padding: 16px; display: flex; flex-direction: column; gap: 14px; font-size: 13px">
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 16px; align-items: center"><label for="ex-1">Cap per expedite action</label><div style="position: relative"><span class="muted" style="position: absolute; left: 12px; top: 10px">₹</span><input class="input num" id="ex-1" type="number" value="1.0" step="0.1" style="padding-left: 26px; padding-right: 50px"><span class="muted" style="position: absolute; right: 12px; top: 10px; font-size: 12px">lakh</span></div></div>
+            <div style="display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 16px; align-items: center"><label for="ex-2">Cap per disruption</label><div style="position: relative"><span class="muted" style="position: absolute; left: 12px; top: 10px">₹</span><input class="input num" id="ex-2" type="number" value="2.0" step="0.1" style="padding-left: 26px; padding-right: 50px"><span class="muted" style="position: absolute; right: 12px; top: 10px; font-size: 12px">lakh</span></div></div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px"><span>Allow air freight<span class="muted" style="display: block; font-size: 12px">Only when road misses a Key-customer date</span></span><button type="button" class="switch on" role="switch" aria-checked="true" aria-label="Toggle setting"></button></div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px"><span>Allow weekend shifts at plants<span class="muted" style="display: block; font-size: 12px">Needs plant head confirmation task</span></span><button type="button" class="switch on" role="switch" aria-checked="true" aria-label="Toggle setting"></button></div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px"><span>Allow inter-warehouse transfers<span class="muted" style="display: block; font-size: 12px">Only from stock above policy level</span></span><button type="button" class="switch on" role="switch" aria-checked="true" aria-label="Toggle setting"></button></div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["SAP admin","Super admin","Supply chain head","Auditor","Supply chain planner","Execution – Procurement","Execution – Logistics","Execution – Warehouse","Execution – Plant","Viewer"],"default":"Super admin"},"$preview":{"width":1440,"height":880}}'>
+class Component extends DCLogic {
+
+  renderVals() {
+    const s = this.state || {};
+    const dark = s.dark ?? !!this.props.dark;
+    const role = s.role ?? (this.props.role ?? 'Super admin');
+
+    return {
+      theme: dark ? 'oc dark' : 'oc', dark, role,
+      setRole: (r) => this.setState({ role: r }),
+      toggleDark: () => this.setState({ dark: !dark }),
+      ready: true
+
+    };
+  }
+}
+</script>
+</body>
+</html>

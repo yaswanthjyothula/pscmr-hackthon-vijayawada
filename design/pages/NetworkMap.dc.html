@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Network map</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{theme}}" style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+  <div style="flex: 1 1 240px; background: var(--surface); border-right: 1px solid var(--border)">
+    <dc-import name="Sidebar" active="map" role="{{role}}" dark="{{dark}}" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="{{role}}" dark="{{dark}}" on-role="{{setRole}}" on-dark="{{toggleDark}}" show-disruption="{{ true }}" hint-size="100%,64px"></dc-import>
+    <main style="padding: 20px 32px 48px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1440px; ">
+      <nav aria-label="Breadcrumb" style="font-size: 12px; color: var(--text-3)"><a href="ControlTower.dc.html" style="color: var(--text-3)">Planner workspace</a> / <span style="color: var(--text-2)">Network map</span></nav>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h1 style="font-size: 24px; letter-spacing: -0.02em">Network map</h1>
+          <p class="t2">Suppliers, plants and warehouses with live lanes. Select a node for stock, capacity and lead times.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center">
+          <div class="seg" role="group" aria-label="Filter nodes"><button type="button" class="on">All</button><button type="button">Suppliers</button><button type="button">Plants</button><button type="button">Warehouses</button></div>
+          <button type="button" class="btn btn-outline" onClick="{{toggleProposed}}" aria-pressed="{{proposed}}"><span class="{{switchCls}}" aria-hidden="true"></span>Plan C lanes</button>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: stretch">
+        <section class="card" aria-label="Map" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 12px; color: var(--text-2)">
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: var(--teal-bar)"></span>Supplier</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--chart-3)"></span>Plant</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; transform: rotate(45deg); background: var(--chart-1)"></span>Warehouse</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 50%; background: var(--red)"></span>Disrupted</span>
+            <span style="display: flex; align-items: center; gap: 6px"><svg width="22" height="6" aria-hidden="true"><path d="M0 3h22" stroke="var(--teal-bar)" stroke-width="2" stroke-dasharray="4 3"></path></svg>Proposed lane</span>
+            <span class="muted" style="margin-left: auto">Positions schematic near Mumbai–Pune–Nashik</span>
+          </div>
+          <div style="position: relative; width: 700px; max-width: 100%; height: 680px; margin: 0 auto">
+            <svg width="700" height="680" viewBox="0 0 700 680" role="img" aria-label="India map with VoltEdge network; S1 Pune lanes disrupted" style="position: absolute; inset: 0">
+              <path d="M31 307 L64 366 L121 360 L126 406 L141 472 L163 538 L196 604 L229 646 L244 626 L280 597 L288 538 L286 483 L335 459 L390 402 L434 366 L449 349 L473 344 L482 336 L480 252 L500 252 L548 239 L585 274 L605 267 L618 239 L662 208 L636 177 L596 182 L548 212 L502 232 L480 221 L462 210 L416 210 L372 221 L306 195 L288 160 L258 138 L262 111 L236 43 L185 23 L152 63 L163 107 L165 142 L139 168 L106 210 L73 223 L55 245 L77 265 L38 292 Z" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1.2"></path>
+              <g fill="none" stroke-width="2">
+                <path d="M160 425L150 376M160 425L236 544" stroke="var(--red)" stroke-dasharray="6 5"></path>
+                <path d="M217 582L236 544M121 318L150 376M150 376L110 400M150 376L223 195M236 544L110 400M236 544L468 327" stroke="var(--chart-4)"></path>
+              </g>
+              <sc-if value="{{proposed}}" hint-placeholder-val="{{true}}">
+                <g fill="none" stroke="var(--teal-bar)" stroke-width="2.5" stroke-dasharray="7 5">
+                  <path d="M217 582C170 520 150 450 150 376"></path>
+                  <path d="M468 327C350 360 200 390 110 400"></path>
+                  <path d="M468 327C400 260 300 210 223 195"></path>
+                </g>
+                <g font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--teal)">
+                  <text x="290" y="372">500 fans · 3 days</text>
+                  <text x="350" y="252">300 fans · 4 days</text>
+                  <text x="112" y="520">S2 → Nashik 200/day</text>
+                </g>
+              </sc-if>
+            </svg>
+            <sc-for list="{{nodes}}" as="n" hint-placeholder-count="8">
+              <button type="button" onClick="{{n.pick}}" aria-pressed="{{n.sel}}" aria-label="{{n.aria}}" style="position: absolute; left: {{n.x}}px; top: {{n.y}}px; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; min-height: 44px">
+                <span style="width: {{n.size}}px; height: {{n.size}}px; border-radius: {{n.radius}}; background: {{n.color}}; transform: rotate({{n.rot}}deg); box-shadow: 0 0 0 {{n.ring}}px var(--surface), 0 0 0 {{n.ring2}}px {{n.color}}; flex: none"></span>
+                <span style="font-size: 12px; font-weight: 600; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px; white-space: nowrap; color: var(--text)">{{n.short}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </section>
+        <aside class="card" aria-label="Node details" style="flex: 1 1 340px; max-width: 100%; display: flex; flex-direction: column">
+          <div class="card-hd" style="align-items: flex-start">
+            <div style="display: flex; flex-direction: column; gap: 4px"><span class="eyebrow">{{cur.type}}</span><h3 style="font-size: 18px">{{cur.name}}</h3></div>
+            <span class="{{cur.statusCls}}">{{cur.status}}</span>
+          </div>
+          <div style="padding: 16px; display: flex; flex-direction: column; gap: 16px">
+            <sc-if value="{{cur.alert}}" hint-placeholder-val="{{true}}"><div class="banner banner-red" style="padding: 10px 12px; font-size: 13px">{{cur.alert}}</div></sc-if>
+            <sc-if value="{{cur.warn}}" hint-placeholder-val="{{false}}"><span class="chip chip-warn">{{cur.warn}}</span></sc-if>
+            <dl style="margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px 16px; font-size: 13px">
+              <sc-for list="{{cur.facts}}" as="f" hint-placeholder-count="4"><dt class="muted">{{f.k}}</dt><dd class="num" style="margin: 0; font-weight: 600; text-align: right">{{f.v}}</dd></sc-for>
+            </dl>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <span class="eyebrow">Lanes and lead times</span>
+              <sc-for list="{{cur.lanes}}" as="l" hint-placeholder-count="3">
+                <div style="display: flex; justify-content: space-between; gap: 8px; font-size: 13px; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px"><span>{{l.to}}</span><span class="num t2">{{l.lt}}</span></div>
+              </sc-for>
+            </div>
+            <a class="btn btn-outline" href="Agents.dc.html">See agent proposals for this node</a>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["SAP admin","Super admin","Supply chain head","Auditor","Supply chain planner","Execution – Procurement","Execution – Logistics","Execution – Warehouse","Execution – Plant","Viewer"],"default":"Supply chain planner"},"selected":{"editor":"enum","options":["S1","S2","S3","P1","P2","DC1","DC2","DC3"],"default":"S1"},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+
+  renderVals() {
+    const s = this.state || {};
+    const dark = s.dark ?? !!this.props.dark;
+    const role = s.role ?? (this.props.role ?? 'Supply chain planner');
+    const sel = s.sel ?? (this.props.selected ?? 'S1');
+    const proposed = s.proposed ?? true;
+    const D = {
+      S1: { x: 160, y: 425, kind: 's', name: 'S1 · Pune Coil Works', short: 'S1 Pune', type: 'Supplier · critical', status: 'Shut down', statusCls: 'pill rejected', alert: 'Fire on day 10. Restart estimated day 17 (28 Oct).', facts: [['Normal output', '900 coils/day'], ['Current output', '0 coils/day'], ['Share of coil supply', '82%'], ['Open POs', '6,300 coils']], lanes: [['→ P1 Nashik', '1 day · road'], ['→ P2 Hosur', '2 days · road']] },
+      S2: { x: 217, y: 582, kind: 's', name: 'S2 · Coimbatore Motors', short: 'S2 Coimbatore', type: 'Supplier · alternate', status: 'Available', statusCls: 'pill approved', warn: 'Capacity not reconfirmed this month', facts: [['Spare capacity', '200 coils/day'], ['Unit cost', '+25% vs S1'], ['MOQ', '500 coils'], ['Booking lead time', '1 day']], lanes: [['→ P2 Hosur', '1 day · road'], ['→ P1 Nashik', '2 days · road']] },
+      S3: { x: 121, y: 318, kind: 's', name: 'S3 · Ahmedabad Electricals', short: 'S3 Ahmedabad', type: 'Supplier · backup', status: 'Available', statusCls: 'pill approved', facts: [['Current output', '100 coils/day'], ['Overtime uplift', '+50 coils/day'], ['Unit cost', '+12% vs S1'], ['MOQ', 'None']], lanes: [['→ P1 Nashik', '1 day · road'], ['→ P2 Hosur', '3 days · road']] },
+      P1: { x: 150, y: 376, kind: 'p', name: 'P1 · Nashik plant', short: 'P1 Nashik', type: 'Plant', status: 'At risk', statusCls: 'pill await', alert: 'Coil stockout Thu 22 Oct without action.', facts: [['Build rate', '650 fans/day'], ['Coils on hand', '1,100 coils'], ['Days of cover', '1.7 days'], ['Finished fans', '2,400 units']], lanes: [['→ DC1 Mumbai', '1 day · road'], ['→ DC2 Delhi', '3 days · road']] },
+      P2: { x: 236, y: 544, kind: 'p', name: 'P2 · Hosur plant', short: 'P2 Hosur', type: 'Plant', status: 'At risk', statusCls: 'pill await', warn: 'Inventory last updated 3 days ago', facts: [['Build rate', '450 fans/day'], ['Coils on hand', '1,500 coils'], ['Days of cover', '3.3 days'], ['Finished fans', '1,650 units']], lanes: [['→ DC1 Mumbai', '2 days · road'], ['→ DC3 Kolkata', '3 days · road']] },
+      DC1: { x: 110, y: 400, kind: 'w', name: 'DC1 · Mumbai warehouse', short: 'DC1 Mumbai', type: 'Warehouse', status: 'Short from Mon', statusCls: 'pill await', facts: [['On hand', '3,050 fans'], ['Daily demand', '620 fans/day (+20%)'], ['Days of cover', '4.9 days'], ['Key accounts', '14']], lanes: [['← DC3 Kolkata', '3 days · truck'], ['← P1 Nashik', '1 day · road']] },
+      DC2: { x: 223, y: 195, kind: 'w', name: 'DC2 · Delhi warehouse', short: 'DC2 Delhi', type: 'Warehouse', status: 'Short from Tue', statusCls: 'pill await', facts: [['On hand', '2,700 fans'], ['Daily demand', '480 fans/day (+20%)'], ['Days of cover', '5.6 days'], ['Key accounts', '9']], lanes: [['← DC3 Kolkata', '4 days · truck'], ['← P1 Nashik', '3 days · road']] },
+      DC3: { x: 468, y: 327, kind: 'w', name: 'DC3 · Kolkata warehouse', short: 'DC3 Kolkata', type: 'Warehouse', status: 'Surplus', statusCls: 'pill approved', facts: [['On hand', '3,400 fans'], ['Surplus over policy', '800 fans'], ['Daily demand', '260 fans/day'], ['Days of cover', '13.1 days']], lanes: [['→ DC1 Mumbai', '3 days · truck'], ['→ DC2 Delhi', '4 days · truck']] }
+    };
+    const nodes = Object.keys(D).map(k => {
+      const d = D[k], isSel = k === sel, bad = k === 'S1';
+      const color = bad ? 'var(--red)' : d.kind === 's' ? 'var(--teal-bar)' : d.kind === 'p' ? 'var(--chart-3)' : 'var(--chart-1)';
+      return { x: d.x, y: d.y, short: d.short, sel: isSel, aria: d.name + ', ' + d.status,
+        size: d.kind === 'w' ? 13 : 16, radius: d.kind === 's' ? '50%' : '3px', rot: d.kind === 'w' ? 45 : 0, color,
+        ring: isSel ? 3 : 2, ring2: isSel ? 6 : 2, pick: () => this.setState({ sel: k }) };
+    });
+    const c = D[sel];
+    const cur = { name: c.name, type: c.type, status: c.status, statusCls: c.statusCls, alert: c.alert || null, warn: c.warn || null,
+      facts: c.facts.map(f => ({ k: f[0], v: f[1] })), lanes: c.lanes.map(l => ({ to: l[0], lt: l[1] })) };
+    return {
+      theme: dark ? 'oc dark' : 'oc', dark, role,
+      setRole: (r) => this.setState({ role: r }),
+      toggleDark: () => this.setState({ dark: !dark }),
+      nodes, cur, proposed,
+      switchCls: proposed ? 'switch on' : 'switch',
+      toggleProposed: () => this.setState({ proposed: !proposed })
+
+    };
+  }
+}
+</script>
+</body>
+</html>

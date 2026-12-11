@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenChAIn — Sign in</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{theme}}" style="min-height: 100vh; display: flex; flex-wrap: wrap">
+  <main style="flex: 1 1 520px; display: flex; flex-direction: column; padding: 40px 48px; background: var(--surface); gap: 12px">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="var(--navy)"></rect><circle cx="9" cy="14" r="3.2" fill="none" stroke="#fff" stroke-width="2"></circle><circle cx="19" cy="9" r="3.2" fill="none" stroke="#fff" stroke-width="2"></circle><circle cx="19" cy="19" r="3.2" fill="#5FD3C3"></circle><path d="M12 12.6l4-2.2M12 15.4l4 2.2" stroke="#fff" stroke-width="2"></path></svg>
+      <span style="font-size: 18px; font-weight: 700">OpenCh<span style="color: var(--teal)">AI</span>n</span>
+    </a>
+    <form style="margin: auto 0; width: 100%; max-width: 400px; align-self: center; display: flex; flex-direction: column; gap: 20px; padding: 48px 0" action="ControlTower.dc.html">
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <h1 style="font-size: 28px; letter-spacing: -0.02em">Sign in to OpenChAIn</h1>
+        <p class="t2">Use your VoltEdge company account.</p>
+      </div>
+      <a class="btn btn-primary btn-lg" href="ControlTower.dc.html" style="width: 100%">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"></rect><path d="M7 11V7a5 5 0 0110 0v4"></path></svg>
+        Sign in with company account
+      </a>
+      <div style="display: flex; align-items: center; gap: 12px; color: var(--text-3); font-size: 12px"><span style="flex: 1; height: 1px; background: var(--border)"></span>or with email<span style="flex: 1; height: 1px; background: var(--border)"></span></div>
+      <div><label class="lbl" for="em">Work email</label><input class="input" id="em" type="email" placeholder="name@voltedge.in" autocomplete="username" style="height: 44px"></div>
+      <div>
+        <div style="display: flex; justify-content: space-between"><label class="lbl" for="pw">Password</label><a href="#" style="font-size: 12px">Forgot password?</a></div>
+        <input class="input" id="pw" type="password" autocomplete="current-password" style="height: 44px">
+      </div>
+      <label style="display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-2)"><input type="checkbox">Keep me signed in on this device</label>
+      <a class="btn btn-outline btn-lg" href="ControlTower.dc.html" style="width: 100%">Sign in</a>
+      <p class="muted" style="font-size: 12px">Access is managed by your SAP or Super admin. Sign-ins are recorded in the audit log.</p>
+    </form>
+    <p class="muted" style="font-size: 12px">© 2026 OpenChAIn · <a href="#">Privacy</a> · <a href="#">Security</a></p>
+  </main>
+  <aside style="flex: 1 1 520px; background: #13233F; color: #fff; padding: 48px; display: flex; flex-direction: column; justify-content: center; gap: 32px; position: relative; overflow: hidden">
+    <div style="display: flex; flex-direction: column; gap: 12px; max-width: 520px">
+      <span class="eyebrow" style="color: #A9BEDF">AI proposes · mathematics validates · humans decide</span>
+      <h2 style="font-size: 30px; line-height: 1.2; letter-spacing: -0.02em">From supplier alert to an approved recovery plan in minutes.</h2>
+    </div>
+    <div style="position: relative; width: 100%; max-width: 560px; height: 360px">
+      <svg width="100%" height="100%" viewBox="0 0 560 360" aria-hidden="true">
+        <g stroke="#3A5689" stroke-width="1.5" fill="none">
+          <path d="M80 80L250 150M80 180L250 150M80 280L250 210M250 150L430 90M250 150L430 190M250 210L430 190M250 210L430 290"></path>
+        </g>
+        <path d="M80 80L250 150" stroke="#F2726A" stroke-width="2" stroke-dasharray="5 5" fill="none"></path>
+        <path d="M80 180L250 150M80 280L250 210" stroke="#4CC9B8" stroke-width="2.5" fill="none"></path>
+        <g font-family="Inter, sans-serif" font-size="11" fill="#C9D5EA">
+          <circle cx="80" cy="80" r="14" fill="#3A1618" stroke="#F2726A" stroke-width="2"></circle><text x="80" y="112" text-anchor="middle">S1 Pune</text>
+          <circle cx="80" cy="180" r="12" fill="#18264A" stroke="#4CC9B8" stroke-width="2"></circle><text x="80" y="210" text-anchor="middle">S2 Coimbatore</text>
+          <circle cx="80" cy="280" r="12" fill="#18264A" stroke="#4CC9B8" stroke-width="2"></circle><text x="80" y="310" text-anchor="middle">S3 Ahmedabad</text>
+          <rect x="236" y="136" width="28" height="28" rx="6" fill="#18264A" stroke="#8FB0F0" stroke-width="2"></rect><text x="250" y="124" text-anchor="middle">P1 Nashik</text>
+          <rect x="236" y="196" width="28" height="28" rx="6" fill="#18264A" stroke="#8FB0F0" stroke-width="2"></rect><text x="250" y="244" text-anchor="middle">P2 Hosur</text>
+          <circle cx="430" cy="90" r="10" fill="#8FB0F0"></circle><text x="448" y="94">DC1 Mumbai</text>
+          <circle cx="430" cy="190" r="10" fill="#8FB0F0"></circle><text x="448" y="194">DC2 Delhi</text>
+          <circle cx="430" cy="290" r="10" fill="#8FB0F0"></circle><text x="448" y="294">DC3 Kolkata</text>
+        </g>
+      </svg>
+      <div style="position: absolute; right: 0; bottom: 0; width: 260px; background: #FFFFFF; color: #0E1726; border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 12px 32px rgba(0,0,0,.35)">
+        <div style="display: flex; justify-content: space-between; align-items: center"><strong style="font-size: 13px">Plan C · Balanced</strong><span class="ai-badge" style="background: #E5F3F1; color: #0D7066; border-color: #6FC2B7">AI</span></div>
+        <span style="font-size: 12px; color: #3F4B5C">96% fill rate · +₹2.1 lakh</span>
+        <span style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #3F4B5C"><span style="width: 90px; height: 5px; border-radius: 3px; background: #E7EAEF; display: block"><span style="width: 82%; height: 100%; background: #14998B; border-radius: 3px; display: block"></span></span>82% confidence</span>
+      </div>
+    </div>
+  </aside>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.dark ? 'oc dark' : 'oc' };
+  }
+}
+</script>
+</body>
+</html>

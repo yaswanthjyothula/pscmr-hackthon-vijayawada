@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Execution tasks</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{theme}}" style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+  <div style="flex: 1 1 240px; background: var(--surface); border-right: 1px solid var(--border)">
+    <dc-import name="Sidebar" active="tasks" role="{{role}}" dark="{{dark}}" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="{{role}}" dark="{{dark}}" on-role="{{setRole}}" on-dark="{{toggleDark}}" show-disruption="{{ true }}" hint-size="100%,64px"></dc-import>
+    <main style="padding: 20px 32px 48px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1440px; ">
+      <nav aria-label="Breadcrumb" style="font-size: 12px; color: var(--text-3)"><a href="Tasks.dc.html" style="color: var(--text-3)">Execution &amp; oversight</a> / <span style="color: var(--text-2)">Execution tasks</span></nav>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h1 style="font-size: 24px; letter-spacing: -0.02em">Execution tasks</h1>
+          <p class="t2">Created from approved plan <a href="PlanOptions.dc.html">PL-0142 · Option C Balanced</a>, approved by Ananya Rao at 09:42. OpenChAIn never executes; your team does, in your own systems.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Filter by team">
+          <sc-for list="{{teams}}" as="t" hint-placeholder-count="5"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}" aria-pressed="{{t.on}}">{{t.label}}</button></sc-for>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 12px">
+        <div class="card" style="padding: 12px 16px; display: flex; align-items: center; gap: 12px; flex: 1 1 200px"><span class="kpi-label">Progress</span><span style="flex: 1; height: 8px; border-radius: 4px; background: var(--surface-3); position: relative"><span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{pct}}%; border-radius: 4px; background: var(--green)"></span></span><strong class="num">{{doneN}} of {{total}}</strong></div>
+        <div class="card" style="padding: 12px 16px; display: flex; align-items: center; gap: 10px; flex: 1 1 200px"><span class="kpi-label">Due today</span><strong class="num">4 tasks</strong><span class="chip chip-warn" style="margin-left: auto">1 overdue risk</span></div>
+        <div class="card" style="padding: 12px 16px; display: flex; align-items: center; gap: 10px; flex: 1 1 200px"><span class="kpi-label">Linked plan</span><span class="pill approved">Approved</span><a href="PlanOptions.dc.html" class="mono" style="margin-left: auto">PL-0142</a></div>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; align-items: start">
+        <sc-for list="{{cols}}" as="c" hint-placeholder-count="3">
+          <section aria-label="{{c.title}}" style="background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; min-height: 420px">
+            <header style="display: flex; align-items: center; gap: 8px; padding: 2px 4px"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{c.dot}}"></span><h2 style="font-size: 13px">{{c.title}}</h2><span class="chip chip-n num" style="min-height: 20px; font-size: 11px">{{c.n}}</span></header>
+            <sc-for list="{{c.items}}" as="k" hint-placeholder-count="3">
+              <article class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 10px">
+                <div style="display: flex; justify-content: space-between; gap: 8px"><span class="role-badge">{{k.team}}</span><span class="mono muted">{{k.id}}</span></div>
+                <strong style="font-size: 14px; line-height: 1.35">{{k.title}}</strong>
+                <span class="t2" style="font-size: 12px">{{k.detail}}</span>
+                <sc-if value="{{k.warn}}" hint-placeholder-val="{{false}}"><span class="chip chip-warn" style="align-self: flex-start; font-size: 11px">{{k.warn}}</span></sc-if>
+                <div style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-3)">
+                  <span style="width: 24px; height: 24px; border-radius: 50%; background: var(--navy-tint); color: var(--navy-2); font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{k.ini}}</span>{{k.owner}}<span style="margin-left: auto" class="num">{{k.due}}</span>
+                </div>
+                <div style="display: flex; align-items: center; gap: 8px; padding-top: 10px; border-top: 1px solid var(--border)">
+                  <a href="PlanOptions.dc.html" style="font-size: 12px">PL-0142 · action {{k.act}}</a>
+                  <span class="chip chip-n" style="font-size: 11px; min-height: 20px">{{k.sys}}</span>
+                  <sc-if value="{{k.canMove}}" hint-placeholder-val="{{true}}"><button type="button" class="btn btn-solid btn-sm" style="margin-left: auto" onClick="{{k.move}}">{{k.moveLabel}}</button></sc-if>
+                </div>
+              </article>
+            </sc-for>
+          </section>
+        </sc-for>
+      </div>
+    </main>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["SAP admin","Super admin","Supply chain head","Auditor","Supply chain planner","Execution – Procurement","Execution – Logistics","Execution – Warehouse","Execution – Plant","Viewer"],"default":"Execution – Procurement"},"$preview":{"width":1440,"height":1020}}'>
+class Component extends DCLogic {
+
+  renderVals() {
+    const s = this.state || {};
+    const dark = s.dark ?? !!this.props.dark;
+    const role = s.role ?? (this.props.role ?? 'Execution – Procurement');
+    const st = s.st || {};
+    const team = s.team || 'All';
+    const T = [
+      ['T-311', 'Procurement', 'Book S2 for 200 coils/day', 'Create PO in SAP: 1,000 coils, days 11–15, ₹0.62 lakh premium. MOQ 500 met.', 'Priya Nair', 'PN', 'Today 12:00', 1, 'SAP MM', 'todo', null],
+      ['T-312', 'Procurement', 'Agree S3 Ahmedabad overtime, +50 coils/day', 'Amend scheduling agreement for 350 coils, days 10–16.', 'Priya Nair', 'PN', 'Today 15:00', 2, 'SAP MM', 'prog', null],
+      ['T-313', 'Logistics', 'Truck 500 fans Kolkata → Mumbai', 'Book 2 × 32 ft trucks from DC3, ship day 11, arrive day 14.', 'Rahul Desai', 'RD', 'Thu 22 Oct', 3, 'TMS', 'prog', null],
+      ['T-314', 'Logistics', 'Truck 300 fans Kolkata → Delhi', 'Book 1 truck from DC3, ship day 12, arrive day 16.', 'Rahul Desai', 'RD', 'Fri 23 Oct', 4, 'TMS', 'todo', null],
+      ['T-315', 'Logistics', 'Reserve express slots S2 → Hosur and Nashik', '2 trucks/day for days 11–15.', 'Rahul Desai', 'RD', 'Done 10:05', 5, 'TMS', 'done', null],
+      ['T-316', 'Warehouse', 'Confirm Hosur stock count', 'Cycle-count motor coils at P2 Hosur and post to WMS.', 'Sunil Patil', 'SP', 'Today 14:00', 9, 'WMS', 'todo', 'Data last updated 3 days ago'],
+      ['T-317', 'Plant', 'Reschedule Nashik line', 'Move line 2 to half shift, days 11–14; line 1 builds Key-account SKUs.', 'Deepak Sharma', 'DS', 'Today 18:00', 6, 'MES', 'prog', null],
+      ['T-318', 'Warehouse', 'Release 800 surplus fans at DC3 Kolkata', 'Pick and stage for trucks T-313 and T-314.', 'Sunil Patil', 'SP', 'Done 09:58', 3, 'WMS', 'done', null]
+    ];
+    const next = { todo: 'prog', prog: 'done' };
+    const tasks = T.map(t => ({ id: t[0], team: t[1], title: t[2], detail: t[3], owner: t[4], ini: t[5], due: t[6], act: t[7], sys: t[8], status: st[t[0]] || t[9], warn: t[10] }))
+      .filter(t => team === 'All' || t.team === team)
+      .map(t => Object.assign(t, { canMove: t.status !== 'done', moveLabel: t.status === 'todo' ? 'Start' : 'Mark done',
+        move: () => this.setState({ st: Object.assign({}, st, { [t.id]: next[t.status] }) }) }));
+    const col = (k, title, dot) => { const items = tasks.filter(t => t.status === k); return { title, dot, items, n: items.length }; };
+    const all = T.map(t => st[t[0]] || t[9]);
+    const doneN = all.filter(x => x === 'done').length;
+    return {
+      theme: dark ? 'oc dark' : 'oc', dark, role,
+      setRole: (r) => this.setState({ role: r }),
+      toggleDark: () => this.setState({ dark: !dark }),
+      cols: [col('todo', 'To do', 'var(--text-3)'), col('prog', 'In progress', 'var(--amber)'), col('done', 'Done', 'var(--green)')],
+      doneN, total: T.length, pct: Math.round(doneN / T.length * 100),
+      teams: ['All', 'Procurement', 'Logistics', 'Warehouse', 'Plant'].map(x => ({ label: x, on: x === team, cls: x === team ? 'on' : '', pick: () => this.setState({ team: x }) }))
+
+    };
+  }
+}
+</script>
+</body>
+</html>

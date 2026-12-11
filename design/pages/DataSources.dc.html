@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Data sources and data quality</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{theme}}" style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+  <div style="flex: 1 1 240px; background: var(--surface); border-right: 1px solid var(--border)">
+    <dc-import name="Sidebar" active="data" role="{{role}}" dark="{{dark}}" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="{{role}}" dark="{{dark}}" on-role="{{setRole}}" on-dark="{{toggleDark}}" show-disruption="{{ true }}" hint-size="100%,64px"></dc-import>
+    <main style="padding: 20px 32px 48px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1440px; ">
+      <nav aria-label="Breadcrumb" style="font-size: 12px; color: var(--text-3)"><a href="DataSources.dc.html" style="color: var(--text-3)">Administration</a> / <span style="color: var(--text-2)">Data sources</span></nav>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h1 style="font-size: 24px; letter-spacing: -0.02em">Data sources and data quality</h1>
+          <p class="t2">All connections are read-only. OpenChAIn never writes to your source systems.</p>
+        </div>
+        <div style="display: flex; gap: 8px"><button type="button" class="btn btn-outline">Sync all now</button><button type="button" class="btn btn-primary">Add connection</button></div>
+      </div>
+      <section aria-label="Connections" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+        <sc-for list="{{conns}}" as="c" hint-placeholder-count="5">
+          <article class="card" style="padding: 16px; display: flex; flex-direction: column; gap: 12px">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px">
+              <span style="display: flex; align-items: center; gap: 10px"><span style="width: 36px; height: 36px; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-size: 11px; font-weight: 800; color: var(--text-2); display: flex; align-items: center; justify-content: center">{{c.abbr}}</span><span style="display: flex; flex-direction: column"><strong style="font-size: 14px">{{c.name}}</strong><span class="muted" style="font-size: 12px">{{c.sys}}</span></span></span>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap"><span class="{{c.stCls}}">{{c.st}}</span><span class="chip chip-n" style="font-size: 11px; min-height: 22px"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg>Read-only</span></div>
+            <dl style="margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 12px; font-size: 12px">
+              <dt class="muted">Last sync</dt><dd class="num" style="margin: 0; text-align: right">{{c.sync}}</dd>
+              <dt class="muted">Objects</dt><dd class="num" style="margin: 0; text-align: right">{{c.obj}}</dd>
+            </dl>
+            <sc-if value="{{c.note}}" hint-placeholder-val="{{false}}"><span class="chip chip-warn" style="font-size: 11px">{{c.note}}</span></sc-if>
+            <div style="display: flex; gap: 8px; margin-top: auto"><button type="button" class="btn btn-outline btn-sm">Sync now</button><button type="button" class="btn btn-ghost btn-sm">Configure</button></div>
+          </article>
+        </sc-for>
+      </section>
+      <section class="card" aria-label="Data-quality issues">
+        <div class="card-hd" style="flex-wrap: wrap"><div style="display: flex; align-items: center; gap: 8px"><h3>Data-quality issues</h3><span class="chip chip-bad">0 blocking open</span><span class="chip chip-warn">3 warnings</span></div>
+          <div class="seg" role="group" aria-label="Severity"><button type="button" class="on">All</button><button type="button">Blocking</button><button type="button">Warning</button></div></div>
+        <div class="tbl-wrap"><table class="t">
+          <thead><tr><th scope="col" style="width: 11%">Severity</th><th scope="col" style="width: 22%">File and row</th><th scope="col" style="width: 24%">Rule</th><th scope="col" style="width: 31%">Suggested fix</th><th scope="col" style="width: 12%">Status</th></tr></thead>
+          <tbody>
+            <tr><td><span class="chip chip-warn">Warning</span></td><td><span class="mono">wms_inventory_hosur.csv</span><div class="muted" style="font-size: 12px">all rows · site HSR</div></td><td>Inventory freshness ≤ 24 h<div class="muted" style="font-size: 12px">Last update 18 Oct, 72 h old</div></td><td>Request a cycle count at Hosur and re-sync WMS site HSR.</td><td><span class="pill await">Open</span></td></tr>
+            <tr><td><span class="chip chip-warn">Warning</span></td><td><span class="mono">supplier_capacity.csv</span><div class="muted" style="font-size: 12px">row 3 · S2 Coimbatore</div></td><td>Capacity reconfirmed within 30 days<div class="muted" style="font-size: 12px">Last confirmed 4 Sep</div></td><td>Ask procurement to reconfirm 200 coils/day with S2.</td><td><span class="pill await">Open</span></td></tr>
+            <tr><td><span class="chip chip-warn">Warning</span></td><td><span class="mono">tms_lanes.csv</span><div class="muted" style="font-size: 12px">row 41 · Kolkata → Delhi</div></td><td>Lane cost present for every truck type</td><td>Use contract default ₹38/km for 32 ft trucks until TMS is updated.</td><td><span class="pill await">Open</span></td></tr>
+            <tr><td><span class="chip chip-bad">Blocking</span></td><td><span class="mono">bom_fan_48.csv</span><div class="muted" style="font-size: 12px">row 112 · FAN-48-BRN</div></td><td>Coil quantity per fan &gt; 0</td><td>Set coil quantity to 1 for SKU FAN-48-BRN in SAP BOM.</td><td><span class="pill approved">Resolved 08:30</span></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+    </main>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["SAP admin","Super admin","Supply chain head","Auditor","Supply chain planner","Execution – Procurement","Execution – Logistics","Execution – Warehouse","Execution – Plant","Viewer"],"default":"SAP admin"},"$preview":{"width":1440,"height":800}}'>
+class Component extends DCLogic {
+
+  renderVals() {
+    const s = this.state || {};
+    const dark = s.dark ?? !!this.props.dark;
+    const role = s.role ?? (this.props.role ?? 'SAP admin');
+
+    return {
+      theme: dark ? 'oc dark' : 'oc', dark, role,
+      setRole: (r) => this.setState({ role: r }),
+      toggleDark: () => this.setState({ dark: !dark }),
+      conns: [
+        { abbr: 'SAP', name: 'SAP ERP', sys: 'S/4HANA · MM, SD, PP', st: 'Connected', stCls: 'pill approved', sync: '09:40 IST', obj: '18,420 records', note: null },
+        { abbr: 'WMS', name: 'Warehouse management', sys: '3 DCs + 2 plant stores', st: 'Partial', stCls: 'pill await', sync: '09:38 IST', obj: '6,112 records', note: 'Hosur site last updated 3 days ago' },
+        { abbr: 'TMS', name: 'Transport management', sys: 'Lanes, carriers, rates', st: 'Connected', stCls: 'pill approved', sync: '09:30 IST', obj: '214 lanes', note: null },
+        { abbr: 'MES', name: 'Manufacturing execution', sys: 'Nashik, Hosur lines', st: 'Connected', stCls: 'pill approved', sync: '09:41 IST', obj: '4 lines', note: null },
+        { abbr: 'SUP', name: 'Supplier feed', sys: 'Status and ASN events', st: 'Connected', stCls: 'pill approved', sync: 'Live · 09:12 event', obj: '3 suppliers', note: null }
+      ]
+
+    };
+  }
+}
+</script>
+</body>
+</html>

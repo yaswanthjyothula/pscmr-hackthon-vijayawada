@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Top bar</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<header class="{{theme}}" style="width: 100%; min-height: 64px; background: var(--surface); border-bottom: 1px solid var(--border); display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 24px">
+  <label style="position: relative; flex: 1 1 280px; max-width: 420px; display: block">
+    <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</span>
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="2" aria-hidden="true" style="position: absolute; left: 12px; top: 11px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+    <input class="input" type="search" placeholder="Search plans, suppliers, SKUs, tasks…" style="padding-left: 36px; background: var(--surface-2)">
+    <span class="mono muted" style="position: absolute; right: 10px; top: 9px; font-size: 11px; border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; background: var(--surface)">⌘K</span>
+  </label>
+  <sc-if value="{{showDisruption}}" hint-placeholder-val="{{true}}">
+    <a class="dpill" href="Disruption.dc.html"><span class="dot-pulse"></span>1 active disruption · S1 Pune fire</a>
+  </sc-if>
+  <div style="margin-left: auto; display: flex; align-items: center; gap: 8px; flex-wrap: wrap">
+    <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-3)">
+      <span>Demo role</span>
+      <select class="input" style="width: 200px; height: 34px" onChange="{{pickRole}}" value="{{role}}">
+        <option>SAP admin</option><option>Super admin</option><option>Supply chain head</option><option>Auditor</option><option>Supply chain planner</option><option>Execution – Procurement</option><option>Execution – Logistics</option><option>Execution – Warehouse</option><option>Execution – Plant</option><option>Viewer</option>
+      </select>
+    </label>
+    <button class="icon-btn" type="button" aria-label="{{themeLabel}}" onClick="{{toggleDark}}">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"></path></svg>
+    </button>
+    <a class="icon-btn" href="Notifications.dc.html" aria-label="Notifications, 5 unread">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"></path></svg>
+      <span style="position: absolute; top: -4px; right: -4px; min-width: 18px; height: 18px; border-radius: 9px; background: var(--red); color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; border: 2px solid var(--surface)">5</span>
+    </a>
+    <div style="display: flex; align-items: center; gap: 10px; padding-left: 8px; border-left: 1px solid var(--border)">
+      <span style="width: 34px; height: 34px; border-radius: 50%; background: var(--navy); color: var(--on-navy); font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">{{initials}}</span>
+      <span style="display: flex; flex-direction: column; line-height: 1.25"><span style="font-size: 13px; font-weight: 600">{{person}}</span><span class="role-badge" style="height: 18px; font-size: 10px">{{role}}</span></span>
+    </div>
+  </div>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["SAP admin","Super admin","Supply chain head","Auditor","Supply chain planner","Execution – Procurement","Execution – Logistics","Execution – Warehouse","Execution – Plant","Viewer"],"default":"Supply chain planner"},"showDisruption":{"editor":"boolean","default":true},"onRole":{"editor":null},"onDark":{"editor":null},"$preview":{"width":1200,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const role = this.props.role ?? 'Supply chain planner';
+    const people = {
+      'SAP admin': ['Arjun Kulkarni', 'AK'], 'Super admin': ['Meera Joshi', 'MJ'], 'Supply chain head': ['Vikram Mehta', 'VM'],
+      'Auditor': ['Kavita Iyer', 'KI'], 'Supply chain planner': ['Ananya Rao', 'AR'], 'Execution – Procurement': ['Priya Nair', 'PN'],
+      'Execution – Logistics': ['Rahul Desai', 'RD'], 'Execution – Warehouse': ['Sunil Patil', 'SP'], 'Execution – Plant': ['Deepak Sharma', 'DS'], 'Viewer': ['Neha Gupta', 'NG']
+    };
+    const p = people[role] || people['Supply chain planner'];
+    const dark = !!this.props.dark;
+    return {
+      theme: dark ? 'oc dark' : 'oc', role, person: p[0], initials: p[1],
+      showDisruption: this.props.showDisruption ?? true,
+      themeLabel: dark ? 'Switch to light mode' : 'Switch to dark mode',
+      pickRole: (e) => { if (this.props.onRole) this.props.onRole(e.target.value); },
+      toggleDark: () => { if (this.props.onDark) this.props.onDark(); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Compare methods</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{theme}}" style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+  <div style="flex: 1 1 240px; background: var(--surface); border-right: 1px solid var(--border)">
+    <dc-import name="Sidebar" active="compare" role="{{role}}" dark="{{dark}}" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="{{role}}" dark="{{dark}}" on-role="{{setRole}}" on-dark="{{toggleDark}}" show-disruption="{{ true }}" hint-size="100%,64px"></dc-import>
+    <main style="padding: 20px 32px 48px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1440px; ">
+      <nav aria-label="Breadcrumb" style="font-size: 12px; color: var(--text-3)"><a href="ControlTower.dc.html" style="color: var(--text-3)">Planner workspace</a> / <span style="color: var(--text-2)">Compare methods</span></nav>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h1 style="font-size: 24px; letter-spacing: -0.02em">Compare methods</h1>
+          <p class="t2">Reorder-rule planning vs optimization-only vs OpenChAIn on the same simulated disruption.</p>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: flex-end">
+          <div><label class="lbl" for="cm-s">Scenario</label><select class="input" id="cm-s" style="width: 260px"><option>SC-1 · S1 fire 7 days + Diwali</option><option>SC-2 · S1 fire 14 days</option><option>SC-3 · S2 limited to 100/day</option><option>SC-4 · Demand shock +40%</option></select></div>
+          <div><label class="lbl" for="cm-r">Random seed</label><select class="input" id="cm-r" style="width: 150px"><option>Mean of 20 seeds</option><option>Seed 7</option><option>Seed 42</option></select></div>
+          <button type="button" class="btn btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>Export report</button>
+        </div>
+      </div>
+
+      <section class="card" aria-label="KPI comparison">
+        <div class="card-hd"><h3>KPI comparison · 42-day horizon</h3><span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-3)"><span style="width: 12px; height: 12px; border-radius: 3px; background: var(--green-bg); border: 1px solid var(--green-line)"></span>Best value</span></div>
+        <div class="tbl-wrap"><table class="t">
+          <thead><tr><th scope="col" style="width: 31%">KPI</th><th scope="col" style="width: 23%" class="r">Reorder rule</th><th scope="col" style="width: 23%" class="r">Optimization-only</th><th scope="col" style="width: 23%" class="r">OpenChAIn</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fill rate</th><td class="r num">78%</td><td class="r num">93%</td><td class="r num best">96%</td></tr>
+            <tr><th scope="row">Backorders</th><td class="r num">4,150 units</td><td class="r num">1,240 units</td><td class="r num best">760 units</td></tr>
+            <tr><th scope="row">Total landed cost</th><td class="r num">₹213.9 lakh</td><td class="r num">₹211.3 lakh</td><td class="r num best">₹210.6 lakh</td></tr>
+            <tr><th scope="row">Recovery time</th><td class="r num">14 days</td><td class="r num">9 days</td><td class="r num best">8 days</td></tr>
+            <tr><th scope="row">Average inventory</th><td class="r num">11.2 days</td><td class="r num best">8.4 days</td><td class="r num">9.1 days</td></tr>
+            <tr><th scope="row">Constraint violations</th><td class="r num">6</td><td class="r num best">0</td><td class="r num best">0</td></tr>
+            <tr><th scope="row">Planner effort per disruption</th><td class="r num">128 h</td><td class="r num">34 h</td><td class="r num best">9 h</td></tr>
+            <tr><th scope="row">Time to approved plan</th><td class="r num">2–3 days</td><td class="r num">6 h</td><td class="r num best">18 min</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 16px; font-size: 12px; color: var(--text-2)">
+        <span style="display: flex; align-items: center; gap: 6px"><svg width="22" height="8" aria-hidden="true"><path d="M0 4h22" stroke="var(--chart-4)" stroke-width="2.5" stroke-dasharray="5 3"></path></svg>Reorder rule</span>
+        <span style="display: flex; align-items: center; gap: 6px"><svg width="22" height="8" aria-hidden="true"><path d="M0 4h22" stroke="var(--chart-3)" stroke-width="2.5"></path></svg>Optimization-only</span>
+        <span style="display: flex; align-items: center; gap: 6px"><svg width="22" height="8" aria-hidden="true"><path d="M0 4h22" stroke="var(--teal-bar)" stroke-width="3"></path></svg>OpenChAIn</span>
+        <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; background: var(--red-bg); border: 1px solid var(--red-line)"></span>S1 outage, days 10–16</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 20px">
+        <section class="card" aria-label="Warehouse inventory over 42 days">
+          <div class="card-hd"><div><h3>Warehouse inventory</h3><p class="muted" style="font-size: 12px">Fans on hand across DC1–DC3, units</p></div></div>
+          <div style="padding: 12px 16px">
+            <svg width="100%" height="260" viewBox="0 0 600 250" role="img" aria-label="Line chart of warehouse inventory. Reorder rule drops to about 2,000 units around day 17 then overshoots to 11,000 around day 33. OpenChAIn dips to about 6,500 and recovers by day 21.">
+              <rect x="169" y="20" width="79" height="200" fill="var(--red-bg)"></rect>
+              <g stroke="var(--border)"><path d="M50 220H590M50 170H590M50 120H590M50 70H590M50 20H590"></path></g>
+              <g font-family="Inter, sans-serif" font-size="11" fill="var(--text-3)"><g text-anchor="end"><text x="42" y="224">0</text><text x="42" y="174">3,000</text><text x="42" y="124">6,000</text><text x="42" y="74">9,000</text><text x="42" y="24">12,000</text></g><g text-anchor="middle"><text x="50" y="240">Day 1</text><text x="169" y="240">10</text><text x="300" y="240">20</text><text x="432" y="240">30</text><text x="590" y="240">42</text></g></g>
+              <polyline fill="none" stroke="var(--chart-4)" stroke-width="2" stroke-dasharray="5 3" points="50,69 63,68 76,70 90,69 103,68 116,70 129,69 142,68 155,70 169,80 182,90 195,104 208,123 221,145 234,166 248,181 261,187 274,181 287,166 300,145 313,123 327,104 340,90 353,80 366,75 379,72 392,70 406,68 419,64 432,57 445,46 458,37 471,33 485,37 498,46 511,57 524,64 537,68 550,69 564,70 577,70 590,70"></polyline>
+              <polyline fill="none" stroke="var(--chart-3)" stroke-width="2.5" points="50,69 63,68 76,70 90,69 103,68 116,70 129,69 142,68 155,70 169,75 182,80 195,89 208,101 221,114 234,124 248,128 261,124 274,114 287,101 300,89 313,80 327,75 340,72 353,71 366,70 379,70 392,70 406,70 419,70 432,70 445,70 458,70 471,70 485,70 498,70 511,70 524,70 537,70 550,70 564,70 577,70 590,70"></polyline>
+              <polyline fill="none" stroke="var(--teal-bar)" stroke-width="3" points="50,69 63,68 76,70 90,69 103,68 116,70 129,69 142,68 155,70 169,74 182,79 195,87 208,98 221,108 234,112 248,108 261,98 274,87 287,79 300,74 313,71 327,70 340,70 353,70 366,70 379,70 392,70 406,70 419,70 432,70 445,70 458,70 471,70 485,70 498,70 511,70 524,70 537,70 550,70 564,70 577,70 590,70"></polyline>
+              <text x="474" y="26" font-family="Inter, sans-serif" font-size="10" fill="var(--text-3)">Bullwhip overshoot</text>
+            </svg>
+          </div>
+        </section>
+        <section class="card" aria-label="Backlog over 42 days">
+          <div class="card-hd"><div><h3>Customer backlog</h3><p class="muted" style="font-size: 12px">Open backorders, units</p></div></div>
+          <div style="padding: 12px 16px">
+            <svg width="100%" height="260" viewBox="0 0 600 250" role="img" aria-label="Line chart of backlog. Reorder rule peaks at 4,150 units on day 20; optimization-only peaks at 1,240 on day 17; OpenChAIn peaks at 760 on day 16 and clears by day 21.">
+              <rect x="169" y="20" width="79" height="200" fill="var(--red-bg)"></rect>
+              <g stroke="var(--border)"><path d="M50 220H590M50 180H590M50 140H590M50 100H590M50 60H590M50 20H590"></path></g>
+              <g font-family="Inter, sans-serif" font-size="11" fill="var(--text-3)"><g text-anchor="end"><text x="42" y="224">0</text><text x="42" y="184">1,000</text><text x="42" y="144">2,000</text><text x="42" y="104">3,000</text><text x="42" y="64">4,000</text><text x="42" y="24">5,000</text></g><g text-anchor="middle"><text x="50" y="240">Day 1</text><text x="169" y="240">10</text><text x="300" y="240">20</text><text x="432" y="240">30</text><text x="590" y="240">42</text></g></g>
+              <polyline fill="none" stroke="var(--chart-4)" stroke-width="2" stroke-dasharray="5 3" points="50,220 63,220 76,220 90,220 103,220 116,220 129,220 142,220 155,220 169,220 182,215 195,210 208,200 221,185 234,164 248,137 261,108 274,80 287,61 300,54 313,61 327,80 340,108 353,137 366,164 379,185 392,200 406,210 419,215 432,218 445,219 458,220 471,220 485,220 498,220 511,220 524,220 537,220 550,220 564,220 577,220 590,220"></polyline>
+              <polyline fill="none" stroke="var(--chart-3)" stroke-width="2.5" points="50,220 63,220 76,220 90,220 103,220 116,220 129,220 142,220 155,220 169,220 182,218 195,214 208,208 221,197 234,185 248,175 261,170 274,175 287,185 300,197 313,208 327,214 340,218 353,219 366,220 379,220 392,220 406,220 419,220 432,220 445,220 458,220 471,220 485,220 498,220 511,220 524,220 537,220 550,220 564,220 577,220 590,220"></polyline>
+              <polyline fill="none" stroke="var(--teal-bar)" stroke-width="3" points="50,220 63,220 76,220 90,220 103,220 116,220 129,220 142,220 155,220 169,220 182,218 195,215 208,210 221,201 234,193 248,190 261,193 274,201 287,210 300,215 313,218 327,220 340,220 353,220 366,220 379,220 392,220 406,220 419,220 432,220 445,220 458,220 471,220 485,220 498,220 511,220 524,220 537,220 550,220 564,220 577,220 590,220"></polyline>
+              <g font-family="Inter, sans-serif" font-size="11" font-weight="600"><text x="306" y="48" fill="var(--text-2)">4,150 peak</text><text x="262" y="164" fill="var(--chart-3)">1,240</text><text x="228" y="184" fill="var(--teal)">760</text></g>
+            </svg>
+          </div>
+        </section>
+      </div>
+
+      <section class="card" aria-label="Cost breakdown">
+        <div class="card-hd" style="flex-wrap: wrap"><div><h3>Disruption cost breakdown</h3><p class="muted" style="font-size: 12px">Added cost vs no disruption, ₹ lakh, including lost margin on backorders</p></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 14px; font-size: 12px; color: var(--text-2)">
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 2px; background: var(--chart-1)"></span>Supplier premium</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 2px; background: var(--chart-2)"></span>Expedite and freight</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 2px; background: var(--chart-3)"></span>Holding</span>
+            <span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 2px; background: var(--chart-4)"></span>Lost margin</span>
+          </div>
+        </div>
+        <div style="padding: 20px 16px; display: flex; flex-direction: column; gap: 18px">
+          <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 90px; gap: 14px; align-items: center">
+            <span style="font-weight: 600; font-size: 13px">Reorder rule</span>
+            <div style="display: flex; height: 26px; gap: 2px" role="img" aria-label="Reorder rule: expedite 0.15, holding 0.25, lost margin 6.4 lakh"><span style="width: 2.1%; background: var(--chart-2); border-radius: 3px 0 0 3px"></span><span style="width: 3.6%; background: var(--chart-3)"></span><span style="width: 91.4%; background: var(--chart-4); border-radius: 0 3px 3px 0"></span></div>
+            <span class="num" style="font-weight: 600; text-align: right">₹6.8 lakh</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 90px; gap: 14px; align-items: center">
+            <span style="font-weight: 600; font-size: 13px">Optimization-only</span>
+            <div style="display: flex; height: 26px; gap: 2px" role="img" aria-label="Optimization-only: supplier 0.62, expedite 1.4, holding 0.38, lost margin 1.8 lakh"><span style="width: 8.9%; background: var(--chart-1); border-radius: 3px 0 0 3px"></span><span style="width: 20%; background: var(--chart-2)"></span><span style="width: 5.4%; background: var(--chart-3)"></span><span style="width: 25.7%; background: var(--chart-4); border-radius: 0 3px 3px 0"></span></div>
+            <span class="num" style="font-weight: 600; text-align: right">₹4.2 lakh</span>
+          </div>
+          <div style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 90px; gap: 14px; align-items: center">
+            <span style="font-weight: 700; font-size: 13px; color: var(--teal)">OpenChAIn</span>
+            <div style="display: flex; height: 26px; gap: 2px" role="img" aria-label="OpenChAIn: supplier 0.83, expedite 0.92, holding 0.35, lost margin 1.1 lakh"><span style="width: 11.9%; background: var(--chart-1); border-radius: 3px 0 0 3px"></span><span style="width: 13.1%; background: var(--chart-2)"></span><span style="width: 5%; background: var(--chart-3)"></span><span style="width: 15.7%; background: var(--chart-4); border-radius: 0 3px 3px 0"></span></div>
+            <span class="num" style="font-weight: 700; text-align: right; color: var(--teal)">₹3.2 lakh</span>
+          </div>
+          <div class="muted num" style="display: grid; grid-template-columns: 150px minmax(0, 1fr) 90px; gap: 14px; font-size: 11px"><span></span><span style="display: flex; justify-content: space-between"><span>₹0</span><span>₹1.75</span><span>₹3.5</span><span>₹5.25</span><span>₹7 lakh</span></span><span></span></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["SAP admin","Super admin","Supply chain head","Auditor","Supply chain planner","Execution – Procurement","Execution – Logistics","Execution – Warehouse","Execution – Plant","Viewer"],"default":"Supply chain planner"},"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+
+  renderVals() {
+    const s = this.state || {};
+    const dark = s.dark ?? !!this.props.dark;
+    const role = s.role ?? (this.props.role ?? 'Supply chain planner');
+
+    return {
+      theme: dark ? 'oc dark' : 'oc', dark, role,
+      setRole: (r) => this.setState({ role: r }),
+      toggleDark: () => this.setState({ dark: !dark }),
+      ready: true
+
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+{
+ "v": 3,
+ "attachments": {},
+ "createdOnFiles": {
+  "at": "2026-12-11T05:08:42.325Z",
+  "v": 1
+ },
+ "title": "OpenChAIn",
+ "launch": {
+  "view": "canvas",
+  "page": "public"
+ },
+ "pages": [
+  {
+   "id": "public",
+   "name": "Public"
+  },
+  {
+   "id": "workspace",
+   "name": "Planner workspace"
+  },
+  {
+   "id": "execution",
+   "name": "Execution & oversight"
+  },
+  {
+   "id": "admin",
+   "name": "Administration"
+  },
+  {
+   "id": "system",
+   "name": "States & components"
+  }
+ ],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 5400,
+   "title": "01 Landing page",
+   "page": "public",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Sidebar.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 240,
+   "h": 1000,
+   "title": "Component · Sidebar",
+   "page": "system"
+  },
+  "Topbar.dc.html": {
+   "x": 3360,
+   "y": 0,
+   "w": 1200,
+   "h": 64,
+   "title": "Component · Top bar",
+   "page": "system",
+   "is_interactive": true
+  },
+  "SignIn.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "02 Sign in",
+   "page": "public",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ControlTower.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1240,
+   "title": "03 Control tower",
+   "page": "workspace",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "ControlTowerDark.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1240,
+   "title": "03b Control tower · dark mode",
+   "page": "workspace",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Disruption.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1200,
+   "title": "04 Disruption detail",
+   "page": "workspace",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DisruptionRunning.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 1320,
+   "title": "04b Disruption · loading state while agents run",
+   "page": "workspace",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "NetworkMap.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1000,
+   "title": "05 Network map",
+   "page": "workspace",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Agents.dc.html": {
+   "x": 0,
+   "y": 1440,
+   "w": 1440,
+   "h": 2050,
+   "title": "06 Agent workspace",
+   "page": "workspace",
+   "expand": "fill"
+  },
+  "PlanOptions.dc.html": {
+   "x": 1520,
+   "y": 1440,
+   "w": 1440,
+   "h": 1320,
+   "title": "07 Plan options and approval",
+   "page": "workspace",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PlanApprove.dc.html": {
+   "x": 3040,
+   "y": 1440,
+   "w": 1440,
+   "h": 1320,
+   "title": "07b Approve confirmation modal",
+   "page": "workspace",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PlanModify.dc.html": {
+   "x": 4560,
+   "y": 1440,
+   "w": 1440,
+   "h": 1320,
+   "title": "07c Modify drawer",
+   "page": "workspace",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PlanReject.dc.html": {
+   "x": 6080,
+   "y": 1440,
+   "w": 1440,
+   "h": 1320,
+   "title": "07d Reject modal (reason required)",
+   "page": "workspace",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "PlanApproved.dc.html": {
+   "x": 7600,
+   "y": 1440,
+   "w": 1440,
+   "h": 1320,
+   "title": "07e Approved · success toast",
+   "page": "workspace",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "WhatIf.dc.html": {
+   "x": 0,
+   "y": 3610,
+   "w": 1440,
+   "h": 960,
+   "title": "08 What-if scenario builder",
+   "page": "workspace",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Compare.dc.html": {
+   "x": 1520,
+   "y": 3610,
+   "w": 1440,
+   "h": 1400,
+   "title": "09 Compare methods",
+   "page": "workspace",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Tasks.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1020,
+   "title": "10 Execution tasks (as Procurement)",
+   "page": "execution",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Approvals.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "11 Approvals inbox (as Supply chain head)",
+   "page": "execution",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Audit.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "12 Audit log (as Auditor)",
+   "page": "execution",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "AuditReplay.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "12b Audit log · decision replay drawer",
+   "page": "execution",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Notifications.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1020,
+   "title": "13 Notifications",
+   "page": "execution",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Viewer.dc.html": {
+   "x": 7600,
+   "y": 0,
+   "w": 1440,
+   "h": 980,
+   "title": "18 Viewer dashboard (as Viewer)",
+   "page": "execution",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "DataSources.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 800,
+   "title": "14 Data sources and data quality (as SAP admin)",
+   "page": "admin",
+   "expand": "fill"
+  },
+  "Users.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 1220,
+   "title": "15 Users and roles (as Super admin)",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "UsersInvite.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 1440,
+   "h": 1220,
+   "title": "15b Invite user modal",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "Policies.dc.html": {
+   "x": 4560,
+   "y": 0,
+   "w": 1440,
+   "h": 880,
+   "title": "16 Policies (as Super admin)",
+   "page": "admin",
+   "expand": "fill"
+  },
+  "Settings.dc.html": {
+   "x": 6080,
+   "y": 0,
+   "w": 1440,
+   "h": 1060,
+   "title": "17 System settings (as Super admin)",
+   "page": "admin",
+   "expand": "fill",
+   "is_interactive": true
+  },
+  "States.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 1120,
+   "title": "19 System states",
+   "page": "system",
+   "expand": "fill"
+  },
+  "Components.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2340,
+   "title": "20 Components and tokens",
+   "page": "system",
+   "expand": "fill"
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "Sidebar.dc.html",
+  "Topbar.dc.html",
+  "SignIn.dc.html",
+  "ControlTower.dc.html",
+  "ControlTowerDark.dc.html",
+  "Disruption.dc.html",
+  "DisruptionRunning.dc.html",
+  "NetworkMap.dc.html",
+  "Agents.dc.html",
+  "PlanOptions.dc.html",
+  "PlanApprove.dc.html",
+  "PlanModify.dc.html",
+  "PlanReject.dc.html",
+  "PlanApproved.dc.html",
+  "WhatIf.dc.html",
+  "Compare.dc.html",
+  "Tasks.dc.html",
+  "Approvals.dc.html",
+  "Audit.dc.html",
+  "AuditReplay.dc.html",
+  "Notifications.dc.html",
+  "Viewer.dc.html",
+  "DataSources.dc.html",
+  "Users.dc.html",
+  "UsersInvite.dc.html",
+  "Policies.dc.html",
+  "Settings.dc.html",
+  "States.dc.html",
+  "Components.dc.html"
+ ],
+ "notes": {},
+ "designSystems": []
+}

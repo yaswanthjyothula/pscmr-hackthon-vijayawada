@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Audit log</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{theme}}" style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+  <div style="flex: 1 1 240px; background: var(--surface); border-right: 1px solid var(--border)">
+    <dc-import name="Sidebar" active="audit" role="{{role}}" dark="{{dark}}" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="{{role}}" dark="{{dark}}" on-role="{{setRole}}" on-dark="{{toggleDark}}" show-disruption="{{ true }}" hint-size="100%,64px"></dc-import>
+    <main style="padding: 20px 32px 48px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1440px; ">
+      <nav aria-label="Breadcrumb" style="font-size: 12px; color: var(--text-3)"><a href="Tasks.dc.html" style="color: var(--text-3)">Execution &amp; oversight</a> / <span style="color: var(--text-2)">Audit log</span></nav>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; align-items: center; gap: 8px"><h1 style="font-size: 24px; letter-spacing: -0.02em">Audit log</h1><span class="chip chip-n"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 018 0v4"></path></svg>Read-only · append-only</span></div>
+          <p class="t2">Every detection, run, decision and configuration change, with config and data hashes for replay.</p>
+        </div>
+        <button type="button" class="btn btn-primary"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>Export CSV</button>
+      </div>
+      <section class="card" aria-label="Audit events">
+        <form style="display: flex; flex-wrap: wrap; gap: 10px; padding: 14px 16px; border-bottom: 1px solid var(--border)" onSubmit="{{noop}}">
+          <label style="flex: 1 1 260px; position: relative"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-3)" stroke-width="2" aria-hidden="true" style="position: absolute; left: 12px; top: 11px"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><input class="input" type="search" placeholder="Search user, plan, reason or hash" style="padding-left: 36px"></label>
+          <label style="flex: 0 1 180px"><span class="lbl" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Event type</span><select class="input"><option>All events</option><option>Decisions</option><option>Agent runs</option><option>Configuration</option><option>Data syncs</option></select></label>
+          <label style="flex: 0 1 180px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Role</span><select class="input"><option>All roles</option><option>Supply chain planner</option><option>Supply chain head</option><option>Super admin</option><option>System</option></select></label>
+          <label style="flex: 0 1 200px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Date range</span><select class="input"><option>Last 7 days</option><option>Today</option><option>Last 30 days</option><option>Custom…</option></select></label>
+        </form>
+        <div class="tbl-wrap"><table class="t" style="min-width: 1100px">
+          <thead><tr><th scope="col" style="width: 9%">Time (IST)</th><th scope="col" style="width: 12%">User</th><th scope="col" style="width: 10%">Role</th><th scope="col" style="width: 13%">Event</th><th scope="col" style="width: 8%">Plan</th><th scope="col" style="width: 6%">Option</th><th scope="col" style="width: 9%">Decision</th><th scope="col" style="width: 17%">Reason</th><th scope="col" style="width: 8%">Config</th><th scope="col" style="width: 8%">Data</th></tr></thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="10">
+              <tr class="{{r.cls}}" onClick="{{r.open}}" style="cursor: pointer">
+                <td class="num muted" style="font-size: 12px">{{r.t}}</td>
+                <td><button type="button" onClick="{{r.open}}" style="border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--text); cursor: pointer; text-align: left">{{r.u}}</button></td>
+                <td><span class="role-badge">{{r.role}}</span></td>
+                <td>{{r.e}}</td>
+                <td class="mono">{{r.p}}</td>
+                <td>{{r.o}}</td>
+                <td><span class="{{r.dCls}}">{{r.d}}</span></td>
+                <td class="t2" style="font-size: 12px">{{r.why}}</td>
+                <td class="mono muted">{{r.cfg}}</td>
+                <td class="mono muted">{{r.data}}</td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table></div>
+        <div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-top: 1px solid var(--border); font-size: 12px; color: var(--text-3)"><span>Showing 10 of 1,284 events · retained 7 years</span><span style="display: flex; gap: 6px"><button type="button" class="btn btn-outline btn-sm">Previous</button><button type="button" class="btn btn-outline btn-sm">Next</button></span></div>
+      </section>
+    </main>
+  </div>
+  <sc-if value="{{showDrawer}}" hint-placeholder-val="{{false}}">
+    <div class="scrim" onClick="{{close}}"></div>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="au-t" style="width: min(520px, 100%)">
+      <div style="padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 4px"><span class="mono muted">AUD-88213 · {{cur.t}}</span><h2 id="au-t" style="font-size: 18px">{{cur.e}} · {{cur.p}}</h2><span class="t2" style="font-size: 13px">{{cur.u}} · {{cur.role}}</span></div>
+        <button type="button" class="icon-btn" aria-label="Close" onClick="{{close}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <div style="padding: 20px; display: flex; flex-direction: column; gap: 18px; overflow-y: auto; flex: 1">
+        <dl style="margin: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; font-size: 13px">
+          <dt class="muted">Decision</dt><dd style="margin: 0"><span class="{{cur.dCls}}">{{cur.d}}</span> Option {{cur.o}}</dd>
+          <dt class="muted">Reason</dt><dd style="margin: 0">{{cur.why}}</dd>
+          <dt class="muted">Disruption</dt><dd style="margin: 0" class="mono">DS-2026-031</dd>
+          <dt class="muted">Agent run</dt><dd style="margin: 0" class="mono">R-0142 · optimizer v2.4 · LLM on</dd>
+          <dt class="muted">Config hash</dt><dd style="margin: 0" class="mono">3a91f07b…c2d8</dd>
+          <dt class="muted">Data hash</dt><dd style="margin: 0" class="mono">9f3c22e0…e41a</dd>
+        </dl>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <span class="eyebrow">Options shown at decision time</span>
+          <table class="t" style="border: 1px solid var(--border); border-radius: 8px">
+            <thead><tr><th scope="col" style="width: 20%">Option</th><th scope="col" style="width: 28%" class="r">Cost</th><th scope="col" style="width: 22%" class="r">Fill</th><th scope="col" style="width: 30%" class="r">Confidence</th></tr></thead>
+            <tbody>
+              <tr><td>A</td><td class="r num">+₹1.2 lakh</td><td class="r num">90%</td><td class="r num">86%</td></tr>
+              <tr><td>B</td><td class="r num">+₹3.5 lakh</td><td class="r num">98%</td><td class="r num">74%</td></tr>
+              <tr class="sel"><td><strong>C · chosen</strong></td><td class="r num">+₹2.1 lakh</td><td class="r num">96%</td><td class="r num">82%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span class="eyebrow">Data warnings at decision time</span>
+          <span class="chip chip-warn" style="align-self: flex-start">Hosur inventory last updated 3 days ago</span>
+        </div>
+        <sc-if value="{{replayed}}" hint-placeholder-val="{{false}}">
+          <div class="banner banner-green" style="font-size: 13px; padding: 10px 12px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Replay matches: same config and data produce the same three options (Δ ₹0, Δ 0 pts).</div>
+        </sc-if>
+      </div>
+      <div style="display: flex; justify-content: space-between; gap: 8px; padding: 16px 20px; border-top: 1px solid var(--border)"><button type="button" class="btn btn-outline">Copy event JSON</button><button type="button" class="btn btn-primary" onClick="{{replay}}">Replay decision</button></div>
+    </aside>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["SAP admin","Super admin","Supply chain head","Auditor","Supply chain planner","Execution – Procurement","Execution – Logistics","Execution – Warehouse","Execution – Plant","Viewer"],"default":"Auditor"},"drawer":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+
+  renderVals() {
+    const s = this.state || {};
+    const dark = s.dark ?? !!this.props.dark;
+    const role = s.role ?? (this.props.role ?? 'Auditor');
+    const R = [
+      ['21 Oct 09:42:18', 'Ananya Rao', 'Planner', 'Plan approved', 'PL-0142', 'C', 'Approved', 'Protects Key accounts; B escalated to head', '3a91…c2d8', '9f3c…e41a'],
+      ['21 Oct 09:41:55', 'Ananya Rao', 'Planner', 'Sent for approval', 'PL-0141', 'B', 'Escalated', 'Above ₹3.0 lakh planner limit', '3a91…c2d8', '9f3c…e41a'],
+      ['21 Oct 09:31:40', 'Coordinator', 'System', 'Options generated', 'PL-0142', 'A, B, C', '—', 'MILP gap 0.4% in 38 s', '3a91…c2d8', '9f3c…e41a'],
+      ['21 Oct 09:28:02', 'Ananya Rao', 'Planner', 'Agent run started', 'R-0142', '—', '—', '2 data warnings acknowledged', '3a91…c2d8', '9f3c…e41a'],
+      ['21 Oct 09:12:07', 'Detector', 'System', 'Disruption detected', 'DS-031', '—', '—', 'S1 feed status SHUTDOWN', '3a91…c2d8', '7b20…19fe'],
+      ['21 Oct 09:05:44', 'Arjun Kulkarni', 'SAP admin', 'Data sync', '—', '—', 'Warning', 'Hosur WMS snapshot is 3 days old', '3a91…c2d8', '7b20…19fe'],
+      ['20 Oct 17:20:31', 'Vikram Mehta', 'SC head', 'Plan rejected', 'PL-0137', 'A', 'Rejected', 'Service level too low', '3a91…c2d8', '51aa…0c7e'],
+      ['20 Oct 16:02:10', 'Meera Joshi', 'Super admin', 'Policy changed', '—', '—', 'Changed', 'Planner limit ₹2.5 → ₹3.0 lakh', '3a91…c2d8', '—'],
+      ['20 Oct 11:15:03', 'Kavita Iyer', 'Auditor', 'Report exported', '—', '—', '—', 'Audit CSV, last 30 days', '—', '—'],
+      ['19 Oct 18:40:22', 'Meera Joshi', 'Super admin', 'Agent toggled', '—', '—', 'Changed', 'Logistics agent re-enabled', 'e04d…a913', '—']
+    ];
+    const selI = ('sel' in s) ? s.sel : (this.props.drawer ? 0 : null);
+    const dc = (d) => d === 'Approved' ? 'pill approved' : d === 'Rejected' ? 'pill rejected' : d === 'Escalated' || d === 'Warning' ? 'pill await' : d === 'Changed' ? 'pill info' : 'pill draft';
+    const rows = R.map((r, i) => ({ t: r[0], u: r[1], role: r[2], e: r[3], p: r[4], o: r[5], d: r[6], dCls: dc(r[6]), why: r[7], cfg: r[8], data: r[9], cls: i === selI ? 'sel' : '', open: () => this.setState({ sel: i, replayed: false }) }));
+    return {
+      theme: dark ? 'oc dark' : 'oc', dark, role,
+      setRole: (r) => this.setState({ role: r }),
+      toggleDark: () => this.setState({ dark: !dark }),
+      rows, cur: rows[selI ?? 0], showDrawer: selI !== null && selI !== undefined, replayed: !!s.replayed,
+      close: () => this.setState({ sel: null }),
+      replay: () => this.setState({ replayed: true }),
+      noop: (e) => e.preventDefault()
+
+    };
+  }
+}
+</script>
+</body>
+</html>

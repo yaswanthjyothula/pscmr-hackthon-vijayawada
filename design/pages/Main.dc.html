@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenChAIn — Landing</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+details summary{cursor:pointer;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details[open] .faq-plus{transform:rotate(45deg)}
+</style>
+</helmet>
+<div class="{{theme}}" style="min-height: 100vh; background: var(--bg)">
+
+<header style="position: sticky; top: 0; z-index: 10; background: var(--surface); border-bottom: 1px solid var(--border)">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 0 24px; height: 68px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+    <a href="#top" style="display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="var(--navy)"></rect><circle cx="9" cy="14" r="3.2" fill="none" stroke="#fff" stroke-width="2"></circle><circle cx="19" cy="9" r="3.2" fill="none" stroke="#fff" stroke-width="2"></circle><circle cx="19" cy="19" r="3.2" fill="#5FD3C3"></circle><path d="M12 12.6l4-2.2M12 15.4l4 2.2" stroke="#fff" stroke-width="2"></path></svg>
+      <span style="font-size: 18px; font-weight: 700; letter-spacing: -0.01em">OpenCh<span style="color: var(--teal)">AI</span>n</span>
+    </a>
+    <nav aria-label="Primary" style="display: flex; gap: 24px; font-size: 14px; flex-wrap: wrap">
+      <a href="#how" style="color: var(--text-2)">How it works</a>
+      <a href="#agents" style="color: var(--text-2)">Agents</a>
+      <a href="#results" style="color: var(--text-2)">Results</a>
+      <a href="#trust" style="color: var(--text-2)">Governance</a>
+      <a href="#faq" style="color: var(--text-2)">FAQ</a>
+    </nav>
+    <div style="margin-left: auto; display: flex; gap: 10px">
+      <a class="btn btn-outline" href="SignIn.dc.html">Sign in</a>
+      <a class="btn btn-primary" href="#demo">Request demo</a>
+    </div>
+  </div>
+</header>
+
+<section id="top" style="max-width: 1240px; margin: 0 auto; padding: 80px 24px 56px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 24px">
+  <span class="chip chip-n" style="border-radius: 999px; padding: 4px 12px"><span class="ai-badge">AI</span>Multi-agent disruption response for supply-chain planners</span>
+  <h1 style="font-size: 60px; line-height: 1.05; letter-spacing: -0.035em; font-weight: 700; max-width: 920px">AI proposes, mathematics validates, humans decide.</h1>
+  <p class="t2" style="font-size: 19px; max-width: 720px; line-height: 1.55">When a critical supplier goes down, OpenChAIn detects it, four specialist agents propose recovery actions, an optimizer reconciles them into costed plans, and your planner approves, modifies or rejects. Every decision is logged.</p>
+  <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center">
+    <a class="btn btn-primary btn-lg" href="#demo">Request demo</a>
+    <a class="btn btn-outline btn-lg" href="SignIn.dc.html">Sign in</a>
+  </div>
+  <p class="muted" style="font-size: 13px">Read-only ERP access · No auto-execution · Full audit trail</p>
+
+  <div class="card" style="margin-top: 32px; width: 100%; max-width: 1120px; padding: 0; overflow: hidden; text-align: left; box-shadow: var(--shadow-lg)">
+    <div style="height: 36px; background: var(--surface-2); border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 6px; padding: 0 14px">
+      <span style="width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong)"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong)"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--border-strong)"></span>
+      <span class="muted" style="margin-left: 12px; font-size: 12px">app.openchain.ai / control-tower</span>
+    </div>
+    <div style="display: grid; grid-template-columns: 180px minmax(0, 1fr)">
+      <div style="background: var(--surface); border-right: 1px solid var(--border); padding: 16px 12px; display: flex; flex-direction: column; gap: 4px">
+        <span class="nav-item active">Control tower</span><span class="nav-item">Disruptions</span><span class="nav-item">Network map</span><span class="nav-item">Agent workspace</span><span class="nav-item">Plan options</span><span class="nav-item">Compare methods</span>
+      </div>
+      <div style="padding: 20px; display: flex; flex-direction: column; gap: 14px; background: var(--bg)">
+        <div class="banner banner-red"><span class="dot-pulse"></span><strong>Fire at S1 Pune</strong><span class="t2">Supplier shut 7 days · shortage ≈ 4,900 coils · Nashik stockout Thu</span><span class="btn btn-primary btn-sm" style="margin-left: auto">Run agents</span></div>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+          <div class="card kpi"><span class="kpi-label">Fill rate (projected)</span><span class="kpi-val">78<span class="kpi-unit">%</span></span><span class="delta-bad">−18 pts vs target</span></div>
+          <div class="card kpi"><span class="kpi-label">Backorders</span><span class="kpi-val">4,150<span class="kpi-unit">units</span></span><span class="delta-bad">Diwali +20% demand</span></div>
+          <div class="card kpi"><span class="kpi-label">Plan C cost</span><span class="kpi-val">+₹2.1<span class="kpi-unit">lakh</span></span><span class="delta-good">96% fill rate</span></div>
+          <div class="card kpi"><span class="kpi-label">Time to decision</span><span class="kpi-val">18<span class="kpi-unit">min</span></span><span class="delta-good">was 2–3 days</span></div>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+          <div class="card-ai" style="padding: 12px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between"><strong style="font-size: 13px">Option A · Lowest cost</strong><span class="ai-badge">AI</span></div><span class="muted" style="font-size: 12px">90% fill · +₹1.2 lakh</span></div>
+          <div class="card-ai" style="padding: 12px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between"><strong style="font-size: 13px">Option B · Highest service</strong><span class="ai-badge">AI</span></div><span class="muted" style="font-size: 12px">98% fill · +₹3.5 lakh</span></div>
+          <div class="card-ai" style="padding: 12px; display: flex; flex-direction: column; gap: 6px; border-width: 2px"><div style="display: flex; justify-content: space-between"><strong style="font-size: 13px">Option C · Balanced</strong><span class="tag-rec">Recommended</span></div><span class="muted" style="font-size: 12px">96% fill · +₹2.1 lakh · 82% confidence</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border)">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+    <div style="max-width: 680px; display: flex; flex-direction: column; gap: 12px">
+      <span class="eyebrow">The problem</span>
+      <h2 style="font-size: 36px; letter-spacing: -0.025em; line-height: 1.15">Disruptions move in hours. Planning still moves in days.</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: none">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>
+        <h3 style="font-size: 18px">Late detection</h3>
+        <p class="t2">Supplier problems surface through emails and phone calls, often after the plant has already started burning safety stock.</p>
+      </div>
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: none">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="7" height="7" rx="1.5"></rect><rect x="14" y="13" width="7" height="7" rx="1.5"></rect><path d="M10 7.5h4M17 11v-1"></path></svg>
+        <h3 style="font-size: 18px">Siloed teams</h3>
+        <p class="t2">Demand, procurement, inventory and logistics each optimise their own spreadsheet. Nobody sees the trade-offs end to end.</p>
+      </div>
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 10px; box-shadow: none">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+        <h3 style="font-size: 18px">2–3 days to respond</h3>
+        <p class="t2">By the time a recovery plan is agreed, the cheap options are gone and customers are already on backorder.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how" style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+  <div style="max-width: 680px; display: flex; flex-direction: column; gap: 12px">
+    <span class="eyebrow">How it works</span>
+    <h2 style="font-size: 36px; letter-spacing: -0.025em; line-height: 1.15">Five steps from alert to approved plan</h2>
+  </div>
+  <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px">
+    <li class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: none"><span class="num" style="width: 32px; height: 32px; border-radius: 8px; background: var(--red-bg); color: var(--red); display: flex; align-items: center; justify-content: center; font-weight: 700">1</span><h3 style="font-size: 16px">Detect</h3><p class="t2" style="font-size: 13px">Supplier feeds and ERP signals flag a disruption and size the shortage per plant.</p></li>
+    <li class="card-ai" style="padding: 20px; display: flex; flex-direction: column; gap: 10px"><span class="num" style="width: 32px; height: 32px; border-radius: 8px; background: var(--teal-bg); color: var(--teal); display: flex; align-items: center; justify-content: center; font-weight: 700">2</span><h3 style="font-size: 16px">Propose</h3><p class="t2" style="font-size: 13px">Four specialist agents suggest actions with quantities, costs and confidence.</p></li>
+    <li class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: none"><span class="num" style="width: 32px; height: 32px; border-radius: 8px; background: var(--navy-tint); color: var(--navy-2); display: flex; align-items: center; justify-content: center; font-weight: 700">3</span><h3 style="font-size: 16px">Reconcile</h3><p class="t2" style="font-size: 13px">The coordinator resolves conflicts with a mathematical optimizer under hard constraints.</p></li>
+    <li class="card-ai" style="padding: 20px; display: flex; flex-direction: column; gap: 10px"><span class="num" style="width: 32px; height: 32px; border-radius: 8px; background: var(--teal-bg); color: var(--teal); display: flex; align-items: center; justify-content: center; font-weight: 700">4</span><h3 style="font-size: 16px">Explain</h3><p class="t2" style="font-size: 13px">Plain-language rationale, assumptions and data flags for every option.</p></li>
+    <li class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: none; border-color: var(--navy)"><span class="num" style="width: 32px; height: 32px; border-radius: 8px; background: var(--navy); color: var(--on-navy); display: flex; align-items: center; justify-content: center; font-weight: 700">5</span><h3 style="font-size: 16px">Decide</h3><p class="t2" style="font-size: 13px">A planner approves, modifies or rejects. Nothing executes without a human.</p></li>
+  </ol>
+</section>
+
+<section id="agents" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border)">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+    <div style="max-width: 680px; display: flex; flex-direction: column; gap: 12px">
+      <span class="eyebrow">The agents</span>
+      <h2 style="font-size: 36px; letter-spacing: -0.025em; line-height: 1.15">Four specialists and a coordinator that does the maths</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px">
+      <sc-for list="{{agents}}" as="a" hint-placeholder-count="5">
+        <div class="card-ai" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+          <div style="display: flex; align-items: center; justify-content: space-between"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="{{a.icon}}"></path></svg><span class="ai-badge">AI</span></div>
+          <h3 style="font-size: 16px">{{a.name}}</h3>
+          <p class="t2" style="font-size: 13px">{{a.desc}}</p>
+          <p class="muted" style="font-size: 12px; margin-top: auto">{{a.out}}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="results" style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+  <div style="max-width: 680px; display: flex; flex-direction: column; gap: 12px">
+    <span class="eyebrow">Before vs after</span>
+    <h2 style="font-size: 36px; letter-spacing: -0.025em; line-height: 1.15">Same disruption, very different week</h2>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px">
+    <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 12px"><span class="kpi-label">Planner effort per disruption</span><div style="display: flex; align-items: baseline; gap: 12px"><span class="num muted" style="font-size: 24px; text-decoration: line-through">128 h</span><span class="num" style="font-size: 40px; font-weight: 700; letter-spacing: -0.03em">9 h</span></div><span class="delta-good">−93% hands-on time</span></div>
+    <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 12px"><span class="kpi-label">Fill rate during disruption</span><div style="display: flex; align-items: baseline; gap: 12px"><span class="num muted" style="font-size: 24px; text-decoration: line-through">78%</span><span class="num" style="font-size: 40px; font-weight: 700; letter-spacing: -0.03em">96%</span></div><span class="delta-good">+18 percentage points</span></div>
+    <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 12px"><span class="kpi-label">Time to a costed plan</span><div style="display: flex; align-items: baseline; gap: 12px"><span class="num muted" style="font-size: 24px; text-decoration: line-through">Days</span><span class="num" style="font-size: 40px; font-weight: 700; letter-spacing: -0.03em">Minutes</span></div><span class="delta-good">Options A, B, C side by side</span></div>
+  </div>
+  <p class="muted" style="font-size: 12px">Based on the VoltEdge Appliances simulation: 42-day horizon, S1 shutdown days 10–16, reorder-rule baseline.</p>
+</section>
+
+<section style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border)">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 32px">
+    <div style="max-width: 760px; display: flex; flex-direction: column; gap: 12px">
+      <span class="eyebrow">Case story · VoltEdge Appliances</span>
+      <h2 style="font-size: 36px; letter-spacing: -0.025em; line-height: 1.15">A fire at the coil supplier, three weeks before Diwali</h2>
+      <p class="t2" style="font-size: 16px">VoltEdge makes ceiling fans in Nashik and Hosur. Its critical motor-coil supplier in Pune (900 coils/day) shuts for 7 days, leaving a shortage of about 4,900 coils while Diwali demand runs 20% above normal.</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px">
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: none">
+        <div style="display: flex; align-items: center; gap: 8px"><span class="pill rejected">Without OpenChAIn</span></div>
+        <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
+          <li style="display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px"><span class="num muted" style="font-size: 13px; font-weight: 600">Day 10</span><span>Fire at S1. Procurement hears about it by phone in the afternoon.</span></li>
+          <li style="display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px"><span class="num muted" style="font-size: 13px; font-weight: 600">Day 11</span><span>Nashik line stops. Teams start trading spreadsheets.</span></li>
+          <li style="display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px"><span class="num muted" style="font-size: 13px; font-weight: 600">Day 13</span><span>Hosur stocks out. Reorder rule fires orders that arrive too late.</span></li>
+          <li style="display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px"><span class="num muted" style="font-size: 13px; font-weight: 600">Day 24</span><span>Recovery. Fill rate for the period: 78%. 128 planner hours spent.</span></li>
+        </ol>
+      </div>
+      <div class="card" style="padding: 24px; display: flex; flex-direction: column; gap: 16px; box-shadow: none; border-color: var(--green-line)">
+        <div style="display: flex; align-items: center; gap: 8px"><span class="pill approved">With OpenChAIn</span></div>
+        <ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
+          <li style="display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px"><span class="num muted" style="font-size: 13px; font-weight: 600">Day 10, 09:12</span><span>Supplier feed flags S1. Shortage sized per plant within minutes.</span></li>
+          <li style="display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px"><span class="num muted" style="font-size: 13px; font-weight: 600">09:30</span><span>Agents propose S2 Coimbatore, S3 overtime and 800 surplus fans from Kolkata.</span></li>
+          <li style="display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px"><span class="num muted" style="font-size: 13px; font-weight: 600">09:42</span><span>Planner approves Plan C: 96% fill rate for +₹2.1 lakh. Tasks go to execution.</span></li>
+          <li style="display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px"><span class="num muted" style="font-size: 13px; font-weight: 600">Day 19</span><span>Network fully recovered. 9 planner hours, every decision in the audit log.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 64px 24px; display: flex; flex-direction: column; gap: 20px; align-items: center">
+  <span class="eyebrow">Connects read-only to the systems you already run</span>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center">
+    <span class="card" style="padding: 14px 28px; font-weight: 700; font-size: 18px; color: var(--text-2); box-shadow: none">SAP ERP</span>
+    <span class="card" style="padding: 14px 28px; font-weight: 700; font-size: 18px; color: var(--text-2); box-shadow: none">Oracle</span>
+    <span class="card" style="padding: 14px 28px; font-weight: 700; font-size: 18px; color: var(--text-2); box-shadow: none">WMS</span>
+    <span class="card" style="padding: 14px 28px; font-weight: 700; font-size: 18px; color: var(--text-2); box-shadow: none">TMS</span>
+    <span class="card" style="padding: 14px 28px; font-weight: 700; font-size: 18px; color: var(--text-2); box-shadow: none">MES</span>
+    <span class="card" style="padding: 14px 28px; font-weight: 700; font-size: 18px; color: var(--text-2); box-shadow: none">Supplier feeds</span>
+  </div>
+</section>
+
+<section id="trust" style="background: var(--navy); color: #fff">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+    <div style="max-width: 680px; display: flex; flex-direction: column; gap: 12px">
+      <span class="eyebrow" style="color: #A9BEDF">Trust and governance</span>
+      <h2 style="font-size: 36px; letter-spacing: -0.025em; line-height: 1.15">Built so a planner can sign their name to it</h2>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 24px">
+      <div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid rgba(255,255,255,.2); padding-top: 20px"><h3 style="font-size: 17px">Human approval</h3><p style="color: #C9D5EA">Every plan needs a named approver. Plans above the spend limit go to the supply chain head.</p></div>
+      <div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid rgba(255,255,255,.2); padding-top: 20px"><h3 style="font-size: 17px">Complete audit log</h3><p style="color: #C9D5EA">Who decided what, when and why — with config and data hashes so any decision can be replayed.</p></div>
+      <div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid rgba(255,255,255,.2); padding-top: 20px"><h3 style="font-size: 17px">No auto-execution</h3><p style="color: #C9D5EA">OpenChAIn creates tasks for your teams. It never places a PO or books a truck by itself.</p></div>
+      <div style="display: flex; flex-direction: column; gap: 8px; border-top: 1px solid rgba(255,255,255,.2); padding-top: 20px"><h3 style="font-size: 17px">Read-only ERP access</h3><p style="color: #C9D5EA">Connectors read from SAP, WMS, TMS and MES. Write-back stays with your existing processes.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="max-width: 880px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 28px">
+  <h2 style="font-size: 36px; letter-spacing: -0.025em">Frequently asked questions</h2>
+  <div class="card" style="box-shadow: none">
+    <sc-for list="{{faqs}}" as="f" hint-placeholder-count="5">
+      <details style="border-bottom: 1px solid var(--border); padding: 18px 20px">
+        <summary style="display: flex; justify-content: space-between; gap: 16px; font-weight: 600; font-size: 15px">{{f.q}}<svg class="faq-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><path d="M12 5v14M5 12h14"></path></svg></summary>
+        <p class="t2" style="margin-top: 10px">{{f.a}}</p>
+      </details>
+    </sc-for>
+  </div>
+</section>
+
+<section id="demo" style="max-width: 1240px; margin: 0 auto; padding: 0 24px 88px">
+  <div class="card" style="padding: 40px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between">
+    <div style="display: flex; flex-direction: column; gap: 8px; max-width: 640px"><h2 style="font-size: 28px; letter-spacing: -0.02em">See the VoltEdge scenario end to end</h2><p class="t2">A 30-minute walkthrough with your own suppliers, plants and service targets.</p></div>
+    <div style="display: flex; gap: 10px"><a class="btn btn-primary btn-lg" href="#demo">Request demo</a><a class="btn btn-outline btn-lg" href="SignIn.dc.html">Sign in</a></div>
+  </div>
+</section>
+
+<footer style="border-top: 1px solid var(--border); background: var(--surface)">
+  <div style="max-width: 1240px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; font-size: 13px">
+    <span style="font-weight: 700">OpenCh<span style="color: var(--teal)">AI</span>n</span>
+    <nav aria-label="Footer" style="display: flex; gap: 20px; flex-wrap: wrap"><a href="#how" style="color: var(--text-2)">Product</a><a href="#trust" style="color: var(--text-2)">Security</a><a href="#faq" style="color: var(--text-2)">FAQ</a><a href="#demo" style="color: var(--text-2)">Contact</a></nav>
+    <span class="muted">© 2026 OpenChAIn</span>
+  </div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":5400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      theme: this.props.dark ? 'oc dark' : 'oc',
+      agents: [
+        { name: 'Demand Intelligence', icon: 'M3 17l5-5 4 4 8-9M14 7h6v6', desc: 'Re-forecasts demand by DC and customer class, including the Diwali uplift.', out: 'Outputs: demand at risk, priority customers' },
+        { name: 'Supplier Risk', icon: 'M12 3l8 4v5c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V7l8-4zM12 8v4M12 16h.01', desc: 'Sizes the shortage and finds alternate capacity, MOQs and lead times.', out: 'Outputs: S2 and S3 sourcing actions' },
+        { name: 'Inventory', icon: 'M3 8l9-5 9 5v8l-9 5-9-5V8zM3 8l9 5 9-5M12 13v8', desc: 'Finds surplus stock and proposes rebalancing between warehouses.', out: 'Outputs: transfers, safety-stock draws' },
+        { name: 'Logistics', icon: 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z', desc: 'Checks lanes, truck capacity and expedite options for every move.', out: 'Outputs: bookings, expedite costs' },
+        { name: 'Coordinator', icon: 'M12 3v4M12 17v4M3 12h4M17 12h4M12 9a3 3 0 110 6 3 3 0 010-6z', desc: 'Resolves conflicts between agents with a mathematical optimizer and builds options A, B, C.', out: 'Outputs: costed, validated plan options' }
+      ],
+      faqs: [
+        { q: 'Does OpenChAIn execute actions in our ERP?', a: 'No. It reads from your systems and creates tasks for procurement, logistics, warehouse and plant teams after a human approves a plan.' },
+        { q: 'What if the AI is wrong?', a: 'Agents only propose. The optimizer checks every proposal against hard constraints such as capacity, MOQs and lead times, and the planner makes the final call. Rejected proposals are shown with reasons.' },
+        { q: 'What happens if the language model is unavailable?', a: 'Explanations fall back to templates. The numbers come from the optimizer, so they are unaffected.' },
+        { q: 'How long does a typical run take?', a: 'In the VoltEdge scenario, from Run agents to three costed options takes a few minutes, with a configurable solver time limit.' },
+        { q: 'Which systems do you integrate with?', a: 'SAP ERP, Oracle, and standard WMS, TMS and MES platforms, plus supplier status feeds, all with read-only access.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

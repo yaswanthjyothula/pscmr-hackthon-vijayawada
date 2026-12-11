@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Control tower</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{theme}}" style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch">
+  <div style="flex: 1 1 240px; background: var(--surface); border-right: 1px solid var(--border)">
+    <dc-import name="Sidebar" active="ct" role="{{role}}" dark="{{dark}}" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="{{role}}" dark="{{dark}}" on-role="{{setRole}}" on-dark="{{toggleDark}}" hint-size="100%,64px"></dc-import>
+    <main style="padding: 20px 32px 48px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1440px">
+      <nav aria-label="Breadcrumb" style="font-size: 12px; color: var(--text-3)"><a href="ControlTower.dc.html" style="color: var(--text-3)">Planner workspace</a> / <span style="color: var(--text-2)">Control tower</span></nav>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h1 style="font-size: 24px; letter-spacing: -0.02em">Control tower</h1>
+          <p class="t2">Live health of the VoltEdge network · as of 09:42 IST, Wed 21 Oct 2026 (simulation day 10 of 42)</p>
+        </div>
+        <div style="display: flex; gap: 8px"><button class="btn btn-outline" type="button">Export snapshot</button><a class="btn btn-primary" href="Disruption.dc.html">Review disruption</a></div>
+      </div>
+
+      <section class="banner banner-red" aria-label="Active disruption" style="flex-wrap: wrap; padding: 16px 18px">
+        <span class="dot-pulse"></span>
+        <div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 520px; min-width: 0">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px"><strong style="font-size: 15px">Fire at S1 Pune — critical coil supplier shut for 7 days</strong><span class="chip chip-bad">Severity: critical</span><span class="chip chip-warn">Hosur inventory last updated 3 days ago</span></div>
+          <span class="t2" style="font-size: 13px">Days 10–16 (21–27 Oct) · shortage ≈ <strong class="num">4,900 coils</strong> · Nashik stockout <strong>Thu 22 Oct</strong> · Hosur stockout <strong>Sat 24 Oct</strong> · Diwali demand +20%</span>
+        </div>
+        <div style="display: flex; gap: 8px"><a class="btn btn-solid" href="Disruption.dc.html">View details</a><a class="btn btn-primary" href="Agents.dc.html">Run agents</a></div>
+      </section>
+
+      <section aria-label="Key indicators" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px">
+        <sc-for list="{{kpis}}" as="k" hint-placeholder-count="6">
+          <div class="card kpi">
+            <div style="display: flex; justify-content: space-between; align-items: center"><span class="kpi-label">{{k.label}}</span><span class="{{k.tagCls}}" style="font-size: 10px; height: 18px">{{k.tag}}</span></div>
+            <span class="kpi-val num">{{k.val}}<span class="kpi-unit">{{k.unit}}</span></span>
+            <svg width="100%" height="28" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="{{k.spark}}" fill="none" stroke="{{k.color}}" stroke-width="2" vector-effect="non-scaling-stroke"></polyline></svg>
+            <span class="{{k.deltaCls}}">{{k.delta}}</span>
+          </div>
+        </sc-for>
+      </section>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px">
+        <section class="card" aria-label="Network health">
+          <div class="card-hd"><h3>Network health</h3><a href="NetworkMap.dc.html" style="font-size: 12px">Open network map →</a></div>
+          <div style="display: flex; flex-wrap: wrap; gap: 16px; padding: 16px">
+            <svg width="320" height="320" viewBox="0 0 320 310" role="img" aria-label="Map of India with VoltEdge suppliers, plants and warehouses; S1 Pune disrupted" style="flex: none">
+              <path d="M15 145 L30 172 L56 169 L58 190 L65 220 L75 250 L90 280 L105 299 L112 290 L128 277 L132 250 L131 225 L153 214 L178 188 L198 172 L205 164 L216 162 L220 158 L219 120 L228 120 L250 114 L267 130 L276 127 L282 114 L302 100 L290 86 L272 88 L250 102 L229 111 L219 106 L211 101 L190 101 L170 106 L140 94 L132 78 L118 68 L120 56 L108 25 L85 16 L70 34 L75 54 L76 70 L64 82 L49 101 L34 107 L26 117 L36 126 L18 138 Z" fill="var(--surface-2)" stroke="var(--border-strong)" stroke-width="1"></path>
+              <g fill="none" stroke-width="1.5">
+                <path d="M69 195L68 180" stroke="var(--red)" stroke-dasharray="3 3"></path>
+                <path d="M100 270L108 253M100 270L68 180M56 150L68 180M68 180L59 189M68 180L102 94M108 253L59 189" stroke="var(--chart-4)"></path>
+                <path d="M214 154L59 189M214 154L102 94" stroke="var(--teal-bar)" stroke-dasharray="4 3"></path>
+              </g>
+              <circle cx="69" cy="195" r="9" fill="var(--red)" opacity=".25"></circle><circle cx="69" cy="195" r="5" fill="var(--red)"></circle>
+              <circle cx="100" cy="270" r="5" fill="var(--teal-bar)"></circle><circle cx="56" cy="150" r="5" fill="var(--teal-bar)"></circle>
+              <rect x="63" y="175" width="10" height="10" rx="2" fill="var(--amber)"></rect><rect x="103" y="248" width="10" height="10" rx="2" fill="var(--amber)"></rect>
+              <circle cx="59" cy="189" r="4" fill="var(--chart-1)"></circle><circle cx="102" cy="94" r="4" fill="var(--chart-1)"></circle><circle cx="214" cy="154" r="4" fill="var(--chart-1)"></circle>
+              <g font-size="10" fill="var(--text-2)" font-family="Inter, sans-serif"><text x="78" y="205">S1 Pune</text><text x="112" y="278">S2</text><text x="40" y="146">S3</text><text x="78" y="178">P1</text><text x="118" y="256">P2</text><text x="22" y="194">DC1</text><text x="110" y="92">DC2</text><text x="222" y="152">DC3</text></g>
+            </svg>
+            <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+              <div style="display: flex; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--red)"></span>Suppliers</span><span class="num t2">1 down · 2 up</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 2px; background: var(--amber)"></span>Plants</span><span class="num t2">2 at risk</span></div>
+              <div style="display: flex; justify-content: space-between; gap: 8px"><span style="display: flex; align-items: center; gap: 8px"><span style="width: 10px; height: 10px; border-radius: 50%; background: var(--chart-1)"></span>Warehouses</span><span class="num t2">3 operating</span></div>
+              <div class="divider"></div>
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <div style="display: flex; justify-content: space-between"><span>P1 Nashik coils</span><span class="num" style="color: var(--red); font-weight: 600">1.7 days</span></div>
+                <div style="display: flex; justify-content: space-between"><span>P2 Hosur coils</span><span class="num" style="color: var(--amber); font-weight: 600">3.3 days</span></div>
+                <div style="display: flex; justify-content: space-between"><span>DC3 Kolkata surplus</span><span class="num" style="color: var(--green); font-weight: 600">800 fans</span></div>
+                <div style="display: flex; justify-content: space-between"><span>S2 Coimbatore spare capacity</span><span class="num">200 coils/day</span></div>
+              </div>
+              <span class="chip chip-warn" style="align-self: flex-start">1 data warning</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Upcoming stockout risks">
+          <div class="card-hd"><h3>Upcoming stockout risks</h3><span class="muted" style="font-size: 12px">Next 14 days · no action</span></div>
+          <ul style="list-style: none; margin: 0; padding: 0">
+            <sc-for list="{{risks}}" as="r" hint-placeholder-count="5">
+              <li style="display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--border)">
+                <span style="display: flex; flex-direction: column; align-items: center; padding: 6px 0; border-radius: 8px; background: {{r.bg}}; color: {{r.fg}}"><span style="font-size: 11px; font-weight: 600">{{r.dow}}</span><span class="num" style="font-size: 16px; font-weight: 700">{{r.d}}</span></span>
+                <span style="display: flex; flex-direction: column; min-width: 0"><strong style="font-size: 13px">{{r.what}}</strong><span class="muted" style="font-size: 12px">{{r.detail}}</span></span>
+                <span class="num" style="font-size: 13px; font-weight: 600; color: {{r.fg}}">{{r.qty}}</span>
+              </li>
+            </sc-for>
+          </ul>
+        </section>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 20px">
+        <section class="card" aria-label="Plans awaiting approval">
+          <div class="card-hd"><h3>Open plans awaiting approval</h3><a href="PlanOptions.dc.html" style="font-size: 12px">All plans →</a></div>
+          <div class="tbl-wrap">
+            <table class="t">
+              <thead><tr><th scope="col" style="width: 34%">Plan</th><th scope="col" style="width: 18%">Status</th><th scope="col" style="width: 16%" class="r">Cost</th><th scope="col" style="width: 12%" class="r">Fill</th><th scope="col" style="width: 20%">Confidence</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><a href="PlanOptions.dc.html">PL-0142 · Option C Balanced</a><div class="muted" style="font-size: 12px; font-weight: 400">S1 fire · created 09:31</div></th><td><span class="pill await">Awaiting approval</span></td><td class="r num">+₹2.1 lakh</td><td class="r num">96%</td><td><span class="conf"><span class="conf-track"><span class="conf-fill" style="width: 82%"></span></span>82%</span></td></tr>
+                <tr><th scope="row"><a href="Approvals.dc.html">PL-0141 · Option B Service</a><div class="muted" style="font-size: 12px; font-weight: 400">Above ₹3 lakh limit · head</div></th><td><span class="pill await">Awaiting head</span></td><td class="r num">+₹3.5 lakh</td><td class="r num">98%</td><td><span class="conf"><span class="conf-track"><span class="conf-fill" style="width: 74%"></span></span>74%</span></td></tr>
+                <tr><th scope="row">PL-0138 · Monsoon lane delay<div class="muted" style="font-size: 12px; font-weight: 400">TMS alert · created yesterday</div></th><td><span class="pill draft">Draft</span></td><td class="r num">+₹0.4 lakh</td><td class="r num">97%</td><td><span class="conf"><span class="conf-track"><span class="conf-fill" style="width: 88%"></span></span>88%</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Recent agent activity">
+          <div class="card-hd"><h3>Recent agent activity</h3><span class="ai-badge">AI</span></div>
+          <ol style="list-style: none; margin: 0; padding: 8px 16px 12px">
+            <sc-for list="{{feed}}" as="f" hint-placeholder-count="5">
+              <li style="display: grid; grid-template-columns: 52px 10px minmax(0, 1fr); gap: 10px; padding: 8px 0; align-items: start">
+                <span class="num muted" style="font-size: 12px">{{f.t}}</span>
+                <span style="width: 8px; height: 8px; margin-top: 6px; border-radius: 50%; background: {{f.c}}"></span>
+                <span style="font-size: 13px"><strong>{{f.who}}</strong> <span class="t2">{{f.what}}</span></span>
+              </li>
+            </sc-for>
+          </ol>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["SAP admin","Super admin","Supply chain head","Auditor","Supply chain planner","Execution – Procurement","Execution – Logistics","Execution – Warehouse","Execution – Plant","Viewer"],"default":"Supply chain planner"},"$preview":{"width":1440,"height":1240}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.state || {};
+    const dark = s.dark ?? !!this.props.dark;
+    const role = s.role ?? (this.props.role ?? 'Supply chain planner');
+    const red = 'var(--red)', amb = 'var(--amber)', grn = 'var(--green)', nav = 'var(--chart-1)';
+    return {
+      theme: dark ? 'oc dark' : 'oc', dark, role,
+      setRole: (r) => this.setState({ role: r }),
+      toggleDark: () => this.setState({ dark: !dark }),
+      kpis: [
+        { label: 'Fill rate', val: '81', unit: '%', tag: 'Projected', tagCls: 'pill await', delta: '−15 pts vs 96% target', deltaCls: 'delta-bad', color: red, spark: '0,4 20,5 40,4 60,6 80,14 100,22 120,24' },
+        { label: 'Backorders', val: '3,620', unit: 'units', tag: 'Projected', tagCls: 'pill await', delta: '+3,410 vs last week', deltaCls: 'delta-bad', color: red, spark: '0,25 20,25 40,24 60,22 80,14 100,7 120,4' },
+        { label: 'Total landed cost', val: '₹207.5', unit: 'lakh', tag: 'MTD', tagCls: 'pill draft', delta: 'On budget (₹210 lakh)', deltaCls: 'delta-good', color: nav, spark: '0,20 20,18 40,17 60,15 80,14 100,12 120,11' },
+        { label: 'Recovery time', val: '14', unit: 'days', tag: 'No action', tagCls: 'pill rejected', delta: 'Plan C: 8 days', deltaCls: 'delta-warn', color: amb, spark: '0,20 20,20 40,18 60,12 80,8 100,6 120,6' },
+        { label: 'Inventory days (coils)', val: '2.4', unit: 'days', tag: 'Live', tagCls: 'pill info', delta: 'Below 5-day policy', deltaCls: 'delta-bad', color: red, spark: '0,6 20,7 40,6 60,9 80,15 100,20 120,23' },
+        { label: 'Constraint violations', val: '2', unit: '', tag: 'Live', tagCls: 'pill info', delta: 'Nashik min stock, Hosur min stock', deltaCls: 'delta-bad', color: red, spark: '0,24 20,24 40,24 60,24 80,16 100,8 120,8' }
+      ],
+      risks: [
+        { dow: 'THU', d: '22', what: 'P1 Nashik · motor coils', detail: 'Line stops at 14:00 without S1 supply', qty: '−650/day', bg: 'var(--red-bg)', fg: 'var(--red)' },
+        { dow: 'SAT', d: '24', what: 'P2 Hosur · motor coils', detail: 'Stock count is 3 days old', qty: '−450/day', bg: 'var(--red-bg)', fg: 'var(--red)' },
+        { dow: 'MON', d: '26', what: 'DC1 Mumbai · 48" fans', detail: 'Key accounts, Diwali promotions', qty: '1,120 units', bg: 'var(--amber-bg)', fg: 'var(--amber)' },
+        { dow: 'TUE', d: '27', what: 'DC2 Delhi · 52" fans', detail: 'Standard customers', qty: '860 units', bg: 'var(--amber-bg)', fg: 'var(--amber)' },
+        { dow: 'FRI', d: '30', what: 'DC3 Kolkata', detail: 'Surplus 800 fans available to rebalance', qty: '+800 units', bg: 'var(--green-bg)', fg: 'var(--green)' }
+      ],
+      feed: [
+        { t: '09:31', who: 'Coordinator', what: 'produced options A, B, C · solver gap 0.4% in 38 s', c: 'var(--teal-bar)' },
+        { t: '09:29', who: 'Logistics agent', what: 'proposed truck 500 fans Kolkata → Mumbai, 3 days', c: 'var(--teal-bar)' },
+        { t: '09:27', who: 'Inventory agent', what: 'found 800 surplus fans at DC3 Kolkata', c: 'var(--teal-bar)' },
+        { t: '09:26', who: 'Supplier Risk agent', what: 'flagged S2 MOQ 500 and +25% unit cost', c: amb },
+        { t: '09:24', who: 'Demand agent', what: 'raised Diwali forecast +20% for DC1 and DC2', c: 'var(--teal-bar)' },
+        { t: '09:12', who: 'Detector', what: 'S1 Pune status changed to SHUTDOWN (supplier feed)', c: red }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plan options and approval</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{theme}}" style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+  <div style="flex: 1 1 240px; background: var(--surface); border-right: 1px solid var(--border)">
+    <dc-import name="Sidebar" active="plans" role="{{role}}" dark="{{dark}}" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="{{role}}" dark="{{dark}}" on-role="{{setRole}}" on-dark="{{toggleDark}}" show-disruption="{{ true }}" hint-size="100%,64px"></dc-import>
+    <main style="padding: 20px 32px 48px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1440px; ">
+      <nav aria-label="Breadcrumb" style="font-size: 12px; color: var(--text-3)"><a href="Disruption.dc.html" style="color: var(--text-3)">DS-2026-031 · S1 Pune fire</a> / <span style="color: var(--text-2)">Plan options</span></nav>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><h1 style="font-size: 24px; letter-spacing: -0.02em">Plan options</h1><span class="chip chip-n mono">PL-0142</span><span class="{{statusCls}}">{{status}}</span></div>
+          <p class="t2">Three optimizer-validated options for the S1 Pune outage. Compare, then approve, modify or reject.</p>
+        </div>
+        <div style="display: flex; gap: 8px"><a class="btn btn-outline" href="Agents.dc.html">View agent proposals</a><a class="btn btn-outline" href="Compare.dc.html">Compare methods</a></div>
+      </div>
+
+      <section aria-label="Options" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+        <sc-for list="{{opts}}" as="o" hint-placeholder-count="3">
+          <article class="card-ai" style="padding: 0; display: flex; flex-direction: column; border-width: {{o.bw}}px; border-color: {{o.bc}}; background: var(--surface)">
+            <div style="padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 6px">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px">
+                <span style="display: flex; align-items: center; gap: 8px"><span style="width: 28px; height: 28px; border-radius: 7px; background: var(--navy-tint); color: var(--navy-2); font-weight: 700; display: flex; align-items: center; justify-content: center">{{o.id}}</span><strong style="font-size: 15px">{{o.name}}</strong></span>
+                <span style="display: flex; gap: 6px; align-items: center"><sc-if value="{{o.rec}}" hint-placeholder-val="{{false}}"><span class="tag-rec">Recommended</span></sc-if><span class="ai-badge">AI</span></span>
+              </div>
+              <span class="muted" style="font-size: 12px">{{o.sub}}</span>
+            </div>
+            <dl style="margin: 0; padding: 0 16px 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+              <div><dt class="kpi-label">Added cost</dt><dd class="num" style="margin: 0; font-size: 22px; font-weight: 650">{{o.cost}}</dd></div>
+              <div><dt class="kpi-label">Fill rate</dt><dd class="num" style="margin: 0; font-size: 22px; font-weight: 650; color: {{o.fillColor}}">{{o.fill}}</dd></div>
+              <div><dt class="kpi-label">Backorders</dt><dd class="num" style="margin: 0; font-weight: 600">{{o.bo}}</dd></div>
+              <div><dt class="kpi-label">Recovery</dt><dd class="num" style="margin: 0; font-weight: 600">{{o.rec_day}}</dd></div>
+            </dl>
+            <div style="padding: 0 16px 12px; display: flex; flex-direction: column; gap: 6px">
+              <span class="kpi-label">Confidence</span>
+              <span class="conf"><span class="conf-track" style="width: 100%; flex: 1; height: 6px"><span class="conf-fill" style="width: {{o.conf}}%"></span></span><strong class="num" style="color: var(--text)">{{o.conf}}%</strong></span>
+            </div>
+            <p class="t2" style="padding: 12px 16px; font-size: 13px; line-height: 1.5; border-top: 1px solid var(--border)"><span class="ai-badge" style="margin-right: 6px">AI</span>{{o.why}}</p>
+            <div style="padding: 0 16px 12px; display: flex; flex-direction: column; gap: 6px">
+              <sc-if value="{{o.stale}}" hint-placeholder-val="{{false}}"><span class="chip chip-warn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l9 16H3zM12 10v4M12 17h.01"></path></svg>Relies on stale data: Hosur inventory last updated 3 days ago</span></sc-if>
+              <sc-if value="{{o.viol}}" hint-placeholder-val="{{false}}"><span class="chip chip-bad">{{o.viol}}</span></sc-if>
+              <sc-if value="{{o.limit}}" hint-placeholder-val="{{false}}"><span class="chip chip-n">{{o.limit}}</span></sc-if>
+            </div>
+            <div style="margin-top: auto; padding: 12px 16px; border-top: 1px solid var(--border)">
+              <button type="button" class="{{o.btnCls}}" style="width: 100%" onClick="{{o.pick}}" aria-pressed="{{o.sel}}">{{o.btn}}</button>
+            </div>
+          </article>
+        </sc-for>
+      </section>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 20px">
+        <section class="card" aria-label="Cost versus fill rate">
+          <div class="card-hd"><div><h3>Cost vs fill rate</h3><p class="muted" style="font-size: 12px">Added cost in ₹ lakh vs fill rate %, including baseline methods</p></div></div>
+          <div style="padding: 12px 16px">
+            <svg width="100%" height="320" viewBox="0 0 540 320" role="img" aria-label="Scatter chart. Reorder rule: ₹0.4 lakh, 78%. Optimization-only: ₹2.4 lakh, 93%. Option A: ₹1.2 lakh, 90%. Option C: ₹2.1 lakh, 96%. Option B: ₹3.5 lakh, 98%.">
+              <g stroke="var(--border)"><path d="M60 20H500M60 68H500M60 116H500M60 164H500M60 212H500M60 260H500"></path></g>
+              <g font-family="Inter, sans-serif" font-size="11" fill="var(--text-3)">
+                <g text-anchor="end"><text x="52" y="24">100%</text><text x="52" y="72">95%</text><text x="52" y="120">90%</text><text x="52" y="168">85%</text><text x="52" y="216">80%</text><text x="52" y="264">75%</text></g>
+                <g text-anchor="middle"><text x="60" y="280">₹0</text><text x="170" y="280">₹1</text><text x="280" y="280">₹2</text><text x="390" y="280">₹3</text><text x="500" y="280">₹4 lakh</text><text x="280" y="304">Added cost vs no action</text></g>
+              </g>
+              <path d="M60 58H500" stroke="var(--green)" stroke-dasharray="3 4"></path>
+              <text x="496" y="52" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="var(--green)">96% blended target</text>
+              <path d="M192 116L291 58L445 39" stroke="var(--teal-bar)" stroke-width="1.5" stroke-dasharray="5 4" fill="none"></path>
+              <g font-family="Inter, sans-serif" font-size="12" font-weight="600">
+                <circle cx="104" cy="231" r="7" fill="var(--chart-4)"></circle><text x="116" y="235" fill="var(--text-2)">Reorder rule</text>
+                <rect x="317" y="80" width="14" height="14" fill="var(--chart-3)" transform="rotate(45 324 87)"></rect><text x="336" y="104" fill="var(--text-2)">Optimization-only</text>
+                <circle cx="192" cy="116" r="8" fill="var(--chart-1)"></circle><text x="204" y="132" fill="var(--text)">A</text>
+                <circle cx="445" cy="39" r="8" fill="var(--chart-1)"></circle><text x="440" y="66" fill="var(--text)">B</text>
+                <circle cx="291" cy="58" r="11" fill="var(--teal-bar)" stroke="var(--surface)" stroke-width="3"></circle><text x="250" y="44" fill="var(--teal)">C · recommended</text>
+              </g>
+            </svg>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Actions in the selected option">
+          <div class="card-hd">
+            <div><h3>Actions in Option {{selId}}</h3><p class="muted" style="font-size: 12px">{{actCount}} actions · {{selCost}} · tasks created on approval</p></div>
+            <button type="button" class="btn btn-ghost btn-sm" onClick="{{toggleExpand}}" aria-expanded="{{expanded}}">{{expandLabel}}</button>
+          </div>
+          <ol style="list-style: none; margin: 0; padding: 0">
+            <sc-for list="{{acts}}" as="a" hint-placeholder-count="5">
+              <li style="display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 16px; border-bottom: 1px solid var(--border)">
+                <span class="num muted" style="font-weight: 600">{{a.n}}</span>
+                <span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 13px; font-weight: 600">{{a.t}}</span><span class="muted" style="font-size: 12px">{{a.team}} · {{a.when}}</span></span>
+                <span class="num" style="font-size: 13px; font-weight: 600">{{a.cost}}</span>
+              </li>
+            </sc-for>
+          </ol>
+        </section>
+      </div>
+
+      <div style="position: sticky; bottom: 16px; z-index: 5">
+        <div class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 18px; box-shadow: var(--shadow-lg); border-color: var(--border-strong)">
+          <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 320px; min-width: 0">
+            <strong style="font-size: 14px">Selected: Option {{selId}} · {{selName}}</strong>
+            <span class="muted num" style="font-size: 12px">{{selCost}} · {{selFill}} fill rate · {{selConf}}% confidence · {{gate}}</span>
+          </div>
+          <sc-if value="{{canAct}}" hint-placeholder-val="{{true}}">
+            <div style="display: flex; gap: 8px; flex-wrap: wrap">
+              <button type="button" class="btn btn-danger btn-lg" onClick="{{openReject}}">Reject</button>
+              <button type="button" class="btn btn-solid btn-lg" onClick="{{openModify}}">Modify</button>
+              <button type="button" class="btn btn-primary btn-lg" onClick="{{openApprove}}">{{approveLabel}}</button>
+            </div>
+          </sc-if>
+          <sc-if value="{{cannotAct}}" hint-placeholder-val="{{false}}">
+            <span class="chip chip-n">View only · {{role}} cannot approve plans</span>
+          </sc-if>
+        </div>
+      </div>
+    </main>
+  </div>
+  <sc-if value="{{isApprove}}" hint-placeholder-val="{{false}}">
+    <div class="scrim" onClick="{{close}}"></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="ap-t">
+      <div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 6px"><h2 id="ap-t" style="font-size: 18px">{{approveLabel}} Option {{selId}} · {{selName}}?</h2><p class="t2" style="font-size: 13px">Approval is logged with your name, the plan version and data hash. Tasks are created for execution teams; nothing is executed automatically.</p></div>
+      <dl style="margin: 16px 20px; padding: 12px; border-radius: 8px; background: var(--surface-2); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; font-size: 13px">
+        <dt class="muted">Added cost</dt><dd class="num" style="margin: 0; font-weight: 600">{{selCost}}</dd>
+        <dt class="muted">Fill rate · backorders</dt><dd class="num" style="margin: 0; font-weight: 600">{{selFill}} · {{selBo}}</dd>
+        <dt class="muted">Tasks to create</dt><dd class="num" style="margin: 0; font-weight: 600">{{actCount}} tasks · 4 teams</dd>
+      </dl>
+      <sc-if value="{{selStale}}" hint-placeholder-val="{{true}}"><div class="banner banner-amber" style="margin: 0 20px 16px; padding: 10px 12px; font-size: 12px">This option relies on Hosur inventory last updated 3 days ago. A stock-count task will be added.</div></sc-if>
+      <div style="padding: 0 20px"><label class="lbl" for="ap-n">Note (optional)</label><textarea class="input" id="ap-n" rows="3" placeholder="e.g. Approved given Diwali Key-account commitments"></textarea></div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 16px 20px; margin-top: 16px; border-top: 1px solid var(--border)"><button type="button" class="btn btn-outline" onClick="{{close}}">Cancel</button><button type="button" class="btn btn-primary" onClick="{{confirmApprove}}">{{approveLabel}}</button></div>
+    </div>
+  </sc-if>
+  <sc-if value="{{isReject}}" hint-placeholder-val="{{false}}">
+    <div class="scrim" onClick="{{close}}"></div>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="rj-t">
+      <div style="padding: 20px 20px 0; display: flex; flex-direction: column; gap: 6px"><h2 id="rj-t" style="font-size: 18px">Reject Option {{selId}}?</h2><p class="t2" style="font-size: 13px">Your reason is logged and used to tune agent proposals. The disruption stays open.</p></div>
+      <fieldset style="border: 0; margin: 16px 0 0; padding: 0 20px; display: flex; flex-direction: column; gap: 8px">
+        <legend class="lbl" style="padding: 0; margin-bottom: 8px">Reason <span style="color: var(--red)">*</span> (required)</legend>
+        <sc-for list="{{reasons}}" as="r" hint-placeholder-count="6">
+          <label style="display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid {{r.bc}}; border-radius: 8px; font-size: 13px; cursor: pointer; background: {{r.bg}}"><input type="radio" name="rj" checked="{{r.on}}" onChange="{{r.pick}}">{{r.label}}</label>
+        </sc-for>
+      </fieldset>
+      <div style="padding: 12px 20px 0"><label class="lbl" for="rj-c">Comments</label><textarea class="input" id="rj-c" rows="3" placeholder="What would make this plan acceptable?"></textarea></div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 16px 20px; margin-top: 16px; border-top: 1px solid var(--border)"><button type="button" class="btn btn-outline" onClick="{{close}}">Cancel</button><button type="button" class="btn btn-danger" disabled="{{noReason}}" onClick="{{confirmReject}}" style="opacity: {{rejOp}}">Reject plan</button></div>
+    </div>
+  </sc-if>
+  <sc-if value="{{isModify}}" hint-placeholder-val="{{false}}">
+    <div class="scrim" onClick="{{close}}"></div>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="md-t">
+      <div style="padding: 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+        <div style="display: flex; flex-direction: column; gap: 4px"><h2 id="md-t" style="font-size: 18px">Modify Option {{selId}}</h2><p class="t2" style="font-size: 13px">Change constraints and re-run the coordinator. Creates PL-0142 v2.</p></div>
+        <button type="button" class="icon-btn" aria-label="Close" onClick="{{close}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+      </div>
+      <div style="padding: 20px; display: flex; flex-direction: column; gap: 22px; overflow-y: auto; flex: 1">
+        <div>
+          <div style="display: flex; justify-content: space-between"><label class="lbl" for="md-b">Expedite budget cap</label><strong class="num" style="font-size: 13px">₹{{budget}} lakh</strong></div>
+          <input id="md-b" type="range" min="0" max="2" step="0.1" value="{{budget}}" onChange="{{setBudget}}">
+          <div class="muted num" style="display: flex; justify-content: space-between; font-size: 11px"><span>₹0</span><span>Policy max ₹2.0 lakh</span></div>
+        </div>
+        <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+          <legend class="lbl" style="padding: 0; margin-bottom: 8px">Exclude suppliers</legend>
+          <label style="display: flex; align-items: center; gap: 10px; font-size: 13px"><input type="checkbox">S2 Coimbatore <span class="muted">(+25% cost)</span></label>
+          <label style="display: flex; align-items: center; gap: 10px; font-size: 13px"><input type="checkbox">S3 Ahmedabad <span class="muted">(overtime)</span></label>
+        </fieldset>
+        <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px">
+          <legend class="lbl" style="padding: 0; margin-bottom: 8px">Exclude lanes</legend>
+          <label style="display: flex; align-items: center; gap: 10px; font-size: 13px"><input type="checkbox">DC3 Kolkata → DC1 Mumbai</label>
+          <label style="display: flex; align-items: center; gap: 10px; font-size: 13px"><input type="checkbox" checked>DC3 Kolkata → DC2 Delhi <span class="chip chip-warn" style="min-height: 18px; font-size: 10px">Festival congestion</span></label>
+          <label style="display: flex; align-items: center; gap: 10px; font-size: 13px"><input type="checkbox">Air freight (all lanes)</label>
+        </fieldset>
+        <div>
+          <span class="lbl">Service-level targets</span>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+            <div><label class="lbl" for="md-k" style="font-weight: 500">Key customers (%)</label><input class="input num" id="md-k" type="number" value="98" min="80" max="100"></div>
+            <div><label class="lbl" for="md-s" style="font-weight: 500">Standard customers (%)</label><input class="input num" id="md-s" type="number" value="92" min="80" max="100"></div>
+          </div>
+        </div>
+        <div class="banner banner-teal" style="padding: 10px 12px; font-size: 12px"><span class="ai-badge">AI</span>Agents keep their proposals; only the coordinator re-solves. About 40 seconds.</div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 16px 20px; border-top: 1px solid var(--border)"><button type="button" class="btn btn-outline" onClick="{{close}}">Cancel</button><button type="button" class="btn btn-primary" onClick="{{close}}">Re-run coordinator</button></div>
+    </aside>
+  </sc-if>
+  <sc-if value="{{toast}}" hint-placeholder-val="{{false}}">
+    <div role="status" class="toast" style="position: absolute; right: 24px; top: 84px; z-index: 50; max-width: 440px">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l3 3 5-6"></path></svg>
+      <span style="display: flex; flex-direction: column"><strong>{{toastTitle}}</strong><span style="opacity: .8; font-size: 12px">{{toastSub}}</span></span>
+      <a href="Tasks.dc.html" style="color: inherit; text-decoration: underline; margin-left: 8px; white-space: nowrap">View tasks</a>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["SAP admin","Super admin","Supply chain head","Auditor","Supply chain planner","Execution – Procurement","Execution – Logistics","Execution – Warehouse","Execution – Plant","Viewer"],"default":"Supply chain planner"},"open":{"editor":"enum","options":["none","approve","modify","reject","approved"],"default":"none"},"$preview":{"width":1440,"height":1320}}'>
+class Component extends DCLogic {
+
+  renderVals() {
+    const s = this.state || {};
+    const dark = s.dark ?? !!this.props.dark;
+    const role = s.role ?? (this.props.role ?? 'Supply chain planner');
+    const propOpen = this.props.open ?? 'none';
+    const open = s.open !== undefined ? s.open : (propOpen === 'approved' ? 'none' : propOpen);
+    const approved = s.approved ?? (propOpen === 'approved');
+    const rejected = s.rejected ?? false;
+    const sel = s.sel ?? 'C';
+    const expanded = s.expanded ?? true;
+    const budget = s.budget ?? '1.0';
+    const reason = s.reason ?? null;
+    const code = role.indexOf('Execution') === 0 ? 'X' : ({ 'SAP admin': 'D', 'Super admin': 'S', 'Supply chain head': 'H', 'Auditor': 'A', 'Supply chain planner': 'P', 'Viewer': 'V' })[role] || 'P';
+    const O = {
+      A: { name: 'Lowest cost', sub: 'S3 overtime and Kolkata transfers, no S2 premium', cost: '+₹1.2 lakh', fill: '90%', bo: '1,840 units', rec_day: 'Day 22 · 2 Nov', conf: 86, fillColor: 'var(--amber)', why: 'Cheapest feasible plan, but Key customers fall to 95%, below their 98% target, during Diwali week.', stale: false, viol: 'Key class 95% < 98% target', limit: null },
+      B: { name: 'Highest service', sub: 'Full S2 capacity, express lanes and partial air freight', cost: '+₹3.5 lakh', fill: '98%', bo: '380 units', rec_day: 'Day 18 · 29 Oct', conf: 74, fillColor: 'var(--green)', why: 'Meets every service target, but costs 67% more than C for 2 extra points and depends on Hosur weekend shifts.', stale: true, viol: null, limit: 'Above ₹3.0 lakh planner limit · needs Supply chain head' },
+      C: { name: 'Balanced', sub: 'S2 at 200/day, S3 overtime, 800 fans rebalanced', cost: '+₹2.1 lakh', fill: '96%', bo: '760 units', rec_day: 'Day 19 · 30 Oct', conf: 82, fillColor: 'var(--green)', why: 'Keeps Key customers at 98% and Standard at 93% for ₹1.4 lakh less than B. Main risk: S2 capacity not reconfirmed.', stale: true, viol: null, limit: null, rec: true }
+    };
+    const A = {
+      A: [['S3 Ahmedabad overtime, +50 coils/day (350 coils)', 'Procurement', 'Days 10–16', '₹0.21 lakh'], ['Truck 500 fans DC3 Kolkata → DC1 Mumbai', 'Logistics', 'Ship day 11', '₹0.38 lakh'], ['Truck 300 fans DC3 Kolkata → DC2 Delhi', 'Logistics', 'Ship day 12', '₹0.24 lakh'], ['Reschedule Nashik line 2 to half shift', 'Plant', 'Days 11–14', '₹0.15 lakh'], ['Defer 400 Standard orders by 4 days', 'Sales', 'Days 12–16', '₹0.12 lakh'], ['Holding and handling', 'Warehouse', 'Days 10–22', '₹0.10 lakh']],
+      B: [['Book S2 Coimbatore 200 coils/day (1,000 coils)', 'Procurement', 'Days 11–15', '₹0.62 lakh'], ['S3 Ahmedabad overtime, +50 coils/day', 'Procurement', 'Days 10–16', '₹0.21 lakh'], ['Truck 800 fans DC3 Kolkata → DC1 / DC2', 'Logistics', 'Days 11–12', '₹0.62 lakh'], ['Express trucks S2 → Hosur and Nashik', 'Logistics', 'Days 11–15', '₹0.30 lakh'], ['Air-freight 600 coils Coimbatore → Nashik', 'Logistics', 'Day 11', '₹0.84 lakh'], ['Weekend shifts at Hosur', 'Plant', 'Days 13–14', '₹0.55 lakh'], ['Saturday overtime at Nashik', 'Plant', 'Day 13', '₹0.26 lakh'], ['Holding and handling', 'Warehouse', 'Days 10–18', '₹0.10 lakh']],
+      C: [['Book S2 Coimbatore 200 coils/day (1,000 coils)', 'Procurement', 'Days 11–15', '₹0.62 lakh'], ['S3 Ahmedabad overtime, +50 coils/day (350 coils)', 'Procurement', 'Days 10–16', '₹0.21 lakh'], ['Truck 500 fans DC3 Kolkata → DC1 Mumbai', 'Logistics', 'Ship day 11', '₹0.38 lakh'], ['Truck 300 fans DC3 Kolkata → DC2 Delhi', 'Logistics', 'Ship day 12', '₹0.24 lakh'], ['Express trucks S2 → Hosur and Nashik', 'Logistics', 'Days 11–15', '₹0.30 lakh'], ['Reschedule Nashik line 2 to half shift', 'Plant', 'Days 11–14', '₹0.15 lakh'], ['Defer 400 Standard orders by 4 days', 'Sales', 'Days 12–16', '₹0.12 lakh'], ['Holding and handling', 'Warehouse', 'Days 10–19', '₹0.08 lakh']]
+    };
+    const so = O[sel];
+    const needsHead = sel === 'B' && code === 'P';
+    const canAct = 'PHS'.indexOf(code) >= 0 && !approved && !rejected;
+    const allActs = A[sel].map((a, i) => ({ n: i + 1, t: a[0], team: a[1], when: a[2], cost: a[3] }));
+    const opts = ['A', 'B', 'C'].map(k => { const o = O[k], on = k === sel; return Object.assign({}, o, { id: k, rec: !!o.rec, sel: on,
+      bw: on ? 2 : 1, bc: on ? 'var(--teal-bar)' : 'var(--teal-line)', btnCls: on ? 'btn btn-primary' : 'btn btn-ai', btn: on ? 'Selected' : 'Select option ' + k,
+      pick: () => this.setState({ sel: k }) }); });
+    const R = ['Cost too high', 'Service level too low', 'Relies on stale data', 'Supplier or lane not acceptable', 'Business context not in the model', 'Other'];
+    return {
+      theme: dark ? 'oc dark' : 'oc', dark, role,
+      setRole: (r) => this.setState({ role: r }),
+      toggleDark: () => this.setState({ dark: !dark }),
+      opts, expanded, budget,
+      acts: expanded ? allActs : allActs.slice(0, 3),
+      actCount: allActs.length,
+      expandLabel: expanded ? 'Collapse' : 'Show all ' + allActs.length,
+      toggleExpand: () => this.setState({ expanded: !expanded }),
+      selId: sel, selName: so.name, selCost: so.cost, selFill: so.fill, selBo: so.bo, selConf: so.conf, selStale: so.stale,
+      status: approved ? 'Approved' : rejected ? 'Rejected' : 'Awaiting approval',
+      statusCls: approved ? 'pill approved' : rejected ? 'pill rejected' : 'pill await',
+      gate: approved ? 'Approved by ' + role + ' at 09:42' : rejected ? 'Rejected · reason logged' : needsHead ? 'requires Supply chain head (above ₹3.0 lakh)' : 'within your ₹3.0 lakh limit',
+      canAct, cannotAct: !canAct && !approved && !rejected,
+      approveLabel: needsHead ? 'Send for approval' : 'Approve',
+      isApprove: open === 'approve', isModify: open === 'modify', isReject: open === 'reject',
+      openApprove: () => this.setState({ open: 'approve' }),
+      openModify: () => this.setState({ open: 'modify' }),
+      openReject: () => this.setState({ open: 'reject' }),
+      close: () => this.setState({ open: 'none' }),
+      confirmApprove: () => this.setState({ open: 'none', approved: true }),
+      confirmReject: () => { if (reason) this.setState({ open: 'none', rejected: true }); },
+      setBudget: (e) => this.setState({ budget: Number(e.target.value).toFixed(1) }),
+      noReason: !reason, rejOp: reason ? 1 : 0.5,
+      reasons: R.map(r => ({ label: r, on: r === reason, bc: r === reason ? 'var(--red)' : 'var(--border)', bg: r === reason ? 'var(--red-bg)' : 'transparent', pick: () => this.setState({ reason: r }) })),
+      toast: approved && open === 'none',
+      toastTitle: needsHead ? 'Option B sent to Vikram Mehta for approval' : 'Option ' + sel + ' approved · ' + allActs.length + ' tasks sent to execution',
+      toastSub: 'Logged as AUD-88213 · data hash 9f3c…e41a'
+
+    };
+  }
+}
+</script>
+</body>
+</html>

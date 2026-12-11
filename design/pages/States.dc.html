@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenChAIn — system states</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{theme}}" style="min-height: 100vh; padding: 48px; display: flex; flex-direction: column; gap: 32px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span class="eyebrow">OpenChAIn · system states</span>
+    <h1 style="font-size: 32px; letter-spacing: -0.02em">States to design for</h1>
+    <p class="t2">Empty, loading, error, AI offline, solver warning and success. Each block is shown at its real size inside the app content area.</p>
+  </div>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 28px">
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 class="eyebrow">1 · Empty state · Control tower, no active disruptions</h2>
+      <div class="card" style="padding: 48px 32px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 14px">
+        <span style="width: 56px; height: 56px; border-radius: 16px; background: var(--green-bg); display: flex; align-items: center; justify-content: center"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></span>
+        <h3 style="font-size: 20px">All suppliers operating normally</h3>
+        <p class="t2" style="max-width: 420px">3 suppliers, 2 plants and 3 warehouses checked 2 minutes ago. We'll alert you the moment something changes.</p>
+        <div style="display: flex; gap: 8px"><a class="btn btn-outline" href="NetworkMap.dc.html">View network map</a><a class="btn btn-primary" href="WhatIf.dc.html">Run a what-if scenario</a></div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 class="eyebrow">2 · Loading state · agents running</h2>
+      <div class="card-ai" style="padding: 20px; display: flex; flex-direction: column; gap: 16px" aria-busy="true">
+        <div style="display: flex; align-items: center; gap: 10px"><svg class="spin" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--teal)" stroke-width="3" aria-hidden="true"><path d="M21 12a9 9 0 11-6.2-8.6"></path></svg><strong>Running agents 1–4</strong><span class="muted num" style="font-size: 12px">Step 2 of 6 · 0:42 elapsed</span><span class="ai-badge" style="margin-left: auto">AI</span></div>
+        <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px">
+          <li style="height: 4px; border-radius: 2px; background: var(--teal-bar)"></li><li style="height: 4px; border-radius: 2px; background: var(--navy-2)"></li><li style="height: 4px; border-radius: 2px; background: var(--surface-3)"></li><li style="height: 4px; border-radius: 2px; background: var(--surface-3)"></li><li style="height: 4px; border-radius: 2px; background: var(--surface-3)"></li><li style="height: 4px; border-radius: 2px; background: var(--surface-3)"></li>
+        </ol>
+        <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+          <div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: none"><span class="skel" style="height: 12px; width: 70%"></span><span class="skel" style="height: 10px; width: 90%"></span><span class="skel" style="height: 10px; width: 55%"></span><span class="muted" style="font-size: 11px">Demand · done</span></div>
+          <div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: none"><span class="skel" style="height: 12px; width: 60%"></span><span class="skel" style="height: 10px; width: 85%"></span><span class="skel" style="height: 10px; width: 40%"></span><span class="muted" style="font-size: 11px">Supplier · thinking</span></div>
+          <div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: none"><span class="skel" style="height: 12px; width: 75%"></span><span class="skel" style="height: 10px; width: 80%"></span><span class="skel" style="height: 10px; width: 50%"></span><span class="muted" style="font-size: 11px">Inventory · thinking</span></div>
+          <div class="card" style="padding: 12px; display: flex; flex-direction: column; gap: 8px; box-shadow: none"><span class="skel" style="height: 12px; width: 65%"></span><span class="skel" style="height: 10px; width: 90%"></span><span class="skel" style="height: 10px; width: 45%"></span><span class="muted" style="font-size: 11px">Logistics · queued</span></div>
+        </div>
+        <span class="muted" style="font-size: 12px">You can leave this page. We'll notify you when options are ready.</span>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 class="eyebrow">3 · Error state · blocking data error</h2>
+      <div class="card" role="alert" style="border-color: var(--red-line); overflow: hidden">
+        <div style="padding: 16px 18px; background: var(--red-bg); display: flex; gap: 12px; align-items: flex-start">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="10"></circle><path d="M12 7v6M12 16.5h.01"></path></svg>
+          <div style="display: flex; flex-direction: column; gap: 4px"><strong style="font-size: 15px">Can't run agents: 1 blocking data error</strong><span class="t2" style="font-size: 13px">Fix the error below, or ask your SAP admin. No plan was created.</span></div>
+        </div>
+        <dl style="margin: 0; padding: 16px 18px; display: grid; grid-template-columns: 90px minmax(0, 1fr); gap: 8px 14px; font-size: 13px">
+          <dt class="muted">File</dt><dd style="margin: 0" class="mono">bom_fan_48.csv</dd>
+          <dt class="muted">Row</dt><dd style="margin: 0" class="mono">112 · SKU FAN-48-BRN</dd>
+          <dt class="muted">Rule</dt><dd style="margin: 0">Coil quantity per fan must be greater than 0 (found 0)</dd>
+          <dt class="muted">Fix</dt><dd style="margin: 0">Set coil quantity to 1 in the SAP bill of materials, then re-sync.</dd>
+        </dl>
+        <div style="display: flex; justify-content: flex-end; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--border)"><a class="btn btn-outline" href="DataSources.dc.html">Open data quality</a><button type="button" class="btn btn-primary">Re-sync and retry</button></div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 class="eyebrow">4 · Banners · AI offline and solver time limit</h2>
+      <div style="display: flex; flex-direction: column; gap: 12px">
+        <div class="banner banner-amber" role="status" style="flex-wrap: wrap">
+          <span class="ai-badge" style="opacity: .6; text-decoration: line-through">AI</span>
+          <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 300px"><strong>AI offline – explanations from templates, numbers unaffected</strong><span class="t2" style="font-size: 12px">The language model did not respond at 09:30. Costs, fill rates and constraints come from the optimizer as usual.</span></div>
+          <button type="button" class="btn btn-outline btn-sm">Retry explanations</button>
+        </div>
+        <div class="banner banner-amber" role="status" style="flex-wrap: wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l2 2M9 2h6"></path></svg>
+          <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 300px"><strong>Solver hit the 60 s time limit</strong><span class="t2 num" style="font-size: 12px">Showing the best plans found. Gap 3.8% vs 1.0% target: costs may be up to ₹0.08 lakh higher than optimal.</span></div>
+          <button type="button" class="btn btn-outline btn-sm">Re-run with 180 s</button>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <span class="chip chip-warn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l9 16H3zM12 10v4M12 17h.01"></path></svg>Hosur inventory last updated 3 days ago</span>
+          <span class="chip chip-bad">Constraint violation · Key class 95% &lt; 98%</span>
+        </div>
+      </div>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 class="eyebrow">5 · Success toast after approval</h2>
+      <div style="padding: 24px; border-radius: 12px; background: var(--surface-2); border: 1px dashed var(--border-strong); display: flex; justify-content: flex-end">
+        <div role="status" class="toast" style="max-width: 460px">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="10"></circle><path d="M8 12l3 3 5-6"></path></svg>
+          <span style="display: flex; flex-direction: column"><strong>Option C approved · 8 tasks sent to execution</strong><span style="opacity: .8; font-size: 12px">Logged as AUD-88213 · data hash 9f3c…e41a</span></span>
+          <a href="Tasks.dc.html" style="color: inherit; text-decoration: underline; margin-left: 8px; white-space: nowrap">View tasks</a>
+        </div>
+      </div>
+      <p class="muted" style="font-size: 12px">Top-right of the content area, auto-dismiss after 8 s, stays while hovered. Undo is not offered: approvals are reversed by a new decision in the audit log.</p>
+    </section>
+
+    <section style="display: flex; flex-direction: column; gap: 10px">
+      <h2 class="eyebrow">6 · Permission state · role cannot act</h2>
+      <div class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 18px">
+        <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 280px"><strong style="font-size: 14px">Selected: Option C · Balanced</strong><span class="muted num" style="font-size: 12px">+₹2.1 lakh · 96% fill rate · 82% confidence</span></div>
+        <span class="chip chip-n">View only · Auditor cannot approve plans</span>
+      </div>
+      <p class="muted" style="font-size: 12px">Actions are hidden, not disabled, for roles that can never perform them. Switch roles in the top bar to see each view.</p>
+    </section>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":1120}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.dark ? 'oc dark' : 'oc' };
+  }
+}
+</script>
+</body>
+</html>

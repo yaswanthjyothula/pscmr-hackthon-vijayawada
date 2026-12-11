@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OpenChAIn — component library</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{theme}}" style="min-height: 100vh; padding: 48px; display: flex; flex-direction: column; gap: 36px">
+  <div style="display: flex; flex-direction: column; gap: 6px">
+    <span class="eyebrow">OpenChAIn · design system</span>
+    <h1 style="font-size: 32px; letter-spacing: -0.02em">Components and tokens</h1>
+    <p class="t2" style="max-width: 820px">Inter with tabular figures; every number carries its unit. Teal is reserved for AI, red for disruptions and violations, amber for warnings, green for on-target. Human actions are solid buttons; AI suggestions are outlined cards with an AI badge and a confidence bar.</p>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 class="eyebrow">Colour tokens</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
+      <div class="card" style="overflow: hidden"><div style="height: 56px; background: var(--navy)"></div><div style="padding: 10px; font-size: 12px"><strong>--navy</strong><div class="muted">Primary, human actions</div></div></div>
+      <div class="card" style="overflow: hidden"><div style="height: 56px; background: var(--teal-bar)"></div><div style="padding: 10px; font-size: 12px"><strong>--teal</strong><div class="muted">AI content only</div></div></div>
+      <div class="card" style="overflow: hidden"><div style="height: 56px; background: var(--red)"></div><div style="padding: 10px; font-size: 12px"><strong>--red</strong><div class="muted">Disruptions, violations</div></div></div>
+      <div class="card" style="overflow: hidden"><div style="height: 56px; background: var(--amber)"></div><div style="padding: 10px; font-size: 12px"><strong>--amber</strong><div class="muted">Warnings, stale data</div></div></div>
+      <div class="card" style="overflow: hidden"><div style="height: 56px; background: var(--green)"></div><div style="padding: 10px; font-size: 12px"><strong>--green</strong><div class="muted">On target, approved</div></div></div>
+      <div class="card" style="overflow: hidden"><div style="height: 56px; background: var(--bg); border-bottom: 1px solid var(--border)"></div><div style="padding: 10px; font-size: 12px"><strong>--bg / --surface</strong><div class="muted">Canvas and cards</div></div></div>
+    </div>
+  </section>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(620px, 1fr)); gap: 32px">
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="eyebrow">Type scale</h2>
+      <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; align-items: baseline; gap: 16px"><span class="muted mono" style="width: 90px">Display 60</span><span style="font-size: 36px; font-weight: 700; letter-spacing: -0.03em">AI proposes</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span class="muted mono" style="width: 90px">Page 24</span><span style="font-size: 24px; font-weight: 600; letter-spacing: -0.02em">Plan options</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span class="muted mono" style="width: 90px">KPI 26</span><span class="num" style="font-size: 26px; font-weight: 650">₹2.1<span class="kpi-unit">lakh</span></span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span class="muted mono" style="width: 90px">Body 14</span><span>Nashik stockout Thursday, 22 Oct.</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span class="muted mono" style="width: 90px">Label 12</span><span class="kpi-label">Backorders</span></div>
+        <div style="display: flex; align-items: baseline; gap: 16px"><span class="muted mono" style="width: 90px">Mono 12</span><span class="mono">9f3c22e0…e41a</span></div>
+      </div>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="eyebrow">Buttons</h2>
+      <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 14px">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px"><button type="button" class="btn btn-primary">Approve</button><button type="button" class="btn btn-solid">Modify</button><button type="button" class="btn btn-danger">Reject</button><button type="button" class="btn btn-outline">Export CSV</button><button type="button" class="btn btn-ghost">Cancel</button></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><button type="button" class="btn btn-ai">Select option C</button><span class="muted" style="font-size: 12px">Outlined teal = acting on an AI suggestion</span></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><button type="button" class="btn btn-primary btn-lg">Large 44</button><button type="button" class="btn btn-primary">Default 36</button><button type="button" class="btn btn-primary btn-sm">Small 30</button></div>
+      </div>
+    </section>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 class="eyebrow">Badges, pills, chips, confidence</h2>
+    <div class="card" style="padding: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+      <div style="display: flex; flex-direction: column; gap: 8px"><span class="kpi-label">AI badge</span><span style="display: flex; gap: 8px; align-items: center"><span class="ai-badge">AI</span><span class="t2" style="font-size: 12px">On every AI-generated block</span></span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span class="kpi-label">Status pill</span><span style="display: flex; flex-wrap: wrap; gap: 6px"><span class="pill draft">Draft</span><span class="pill await">Awaiting approval</span><span class="pill approved">Approved</span><span class="pill rejected">Rejected</span></span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span class="kpi-label">Data-warning chip</span><span style="display: flex; flex-wrap: wrap; gap: 6px"><span class="chip chip-warn">Hosur inventory last updated 3 days ago</span><span class="chip chip-bad">Blocking</span></span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span class="kpi-label">Role badge</span><span style="display: flex; flex-wrap: wrap; gap: 6px"><span class="role-badge">Supply chain planner</span><span class="role-badge">Auditor</span><span class="role-badge">Execution · Logistics</span></span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span class="kpi-label">Confidence bar</span><span style="display: flex; flex-direction: column; gap: 6px"><span class="conf"><span class="conf-track"><span class="conf-fill" style="width: 92%"></span></span>92% high</span><span class="conf"><span class="conf-track"><span class="conf-fill" style="width: 74%"></span></span>74% medium</span><span class="conf"><span class="conf-track"><span class="conf-fill" style="width: 48%"></span></span>48% low</span></span></div>
+      <div style="display: flex; flex-direction: column; gap: 8px"><span class="kpi-label">Disruption pill</span><span><span class="dpill"><span class="dot-pulse"></span>1 active disruption</span></span><span class="tag-rec" style="align-self: flex-start">Recommended</span></div>
+    </div>
+  </section>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="eyebrow">KPI tile</h2>
+      <div class="card kpi"><div style="display: flex; justify-content: space-between"><span class="kpi-label">Fill rate</span><span class="pill await" style="font-size: 10px; height: 18px">Projected</span></div><span class="kpi-val num">81<span class="kpi-unit">%</span></span><svg width="100%" height="28" viewBox="0 0 120 28" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,4 20,5 40,4 60,6 80,14 100,22 120,24" fill="none" stroke="var(--red)" stroke-width="2" vector-effect="non-scaling-stroke"></polyline></svg><span class="delta-bad">−15 pts vs 96% target</span></div>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="eyebrow">Agent proposal card</h2>
+      <article class="card-ai" style="padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; gap: 8px"><strong style="font-size: 13px">Book S2 Coimbatore at 200 coils/day</strong><span class="pill approved">Used</span></div>
+        <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; font-size: 12px"><div><dt class="muted">Quantity</dt><dd class="num" style="margin: 0; font-weight: 600">1,000 coils</dd></div><div><dt class="muted">Est. cost</dt><dd class="num" style="margin: 0; font-weight: 600">₹0.62 lakh</dd></div></dl>
+        <span class="conf"><span class="conf-track" style="flex: 1"><span class="conf-fill" style="width: 84%"></span></span>84% conf.</span>
+        <span class="chip chip-warn" style="align-self: flex-start; font-size: 11px">S2 capacity not reconfirmed</span>
+      </article>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="eyebrow">Plan option card</h2>
+      <article class="card-ai" style="border-width: 2px; border-color: var(--teal-bar); padding: 14px; display: flex; flex-direction: column; gap: 10px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><strong>C · Balanced</strong><span style="display: flex; gap: 6px"><span class="tag-rec">Recommended</span><span class="ai-badge">AI</span></span></div>
+        <div style="display: flex; gap: 20px"><span><span class="kpi-label">Cost</span><div class="num" style="font-size: 20px; font-weight: 650">+₹2.1 lakh</div></span><span><span class="kpi-label">Fill rate</span><div class="num" style="font-size: 20px; font-weight: 650; color: var(--green)">96%</div></span></div>
+        <span class="conf"><span class="conf-track" style="flex: 1"><span class="conf-fill" style="width: 82%"></span></span>82%</span>
+        <span class="chip chip-warn" style="font-size: 11px">Relies on stale data</span>
+      </article>
+    </section>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 24px">
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="eyebrow">Network nodes and lanes</h2>
+      <div class="card" style="padding: 20px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; font-size: 12px">
+        <span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 50%; background: var(--teal-bar)"></span>Supplier</span>
+        <span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 3px; background: var(--chart-3)"></span>Plant</span>
+        <span style="display: flex; align-items: center; gap: 8px"><span style="width: 13px; height: 13px; transform: rotate(45deg); background: var(--chart-1)"></span>Warehouse</span>
+        <span style="display: flex; align-items: center; gap: 8px"><span style="width: 16px; height: 16px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px var(--surface), 0 0 0 6px var(--red)"></span>Disrupted, selected</span>
+        <span style="display: flex; align-items: center; gap: 8px"><svg width="40" height="6" aria-hidden="true"><path d="M0 3h40" stroke="var(--chart-4)" stroke-width="2"></path></svg>Lane</span>
+        <span style="display: flex; align-items: center; gap: 8px"><svg width="40" height="6" aria-hidden="true"><path d="M0 3h40" stroke="var(--teal-bar)" stroke-width="2.5" stroke-dasharray="7 5"></path></svg>Proposed</span>
+        <span style="display: flex; align-items: center; gap: 8px"><svg width="40" height="6" aria-hidden="true"><path d="M0 3h40" stroke="var(--red)" stroke-width="2" stroke-dasharray="6 5"></path></svg>Broken</span>
+      </div>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="eyebrow">Timeline step</h2>
+      <div class="card" style="padding: 20px">
+        <ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 2px; background: var(--teal-bar)"></span><span style="font-size: 12px; font-weight: 600; color: var(--teal)">✓ Done</span></li>
+          <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 2px; background: var(--navy-2)"></span><span style="font-size: 12px; font-weight: 600">Active</span></li>
+          <li style="display: flex; flex-direction: column; gap: 8px"><span style="height: 4px; border-radius: 2px; background: var(--surface-3)"></span><span style="font-size: 12px; font-weight: 600; color: var(--text-3)">Pending</span></li>
+        </ol>
+      </div>
+    </section>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 class="eyebrow">Approval bar</h2>
+    <div class="card" style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 14px 18px; box-shadow: var(--shadow-lg)">
+      <div style="display: flex; flex-direction: column; gap: 2px; flex: 1 1 320px"><strong>Selected: Option C · Balanced</strong><span class="muted num" style="font-size: 12px">+₹2.1 lakh · 96% fill rate · 82% confidence · within your ₹3.0 lakh limit</span></div>
+      <div style="display: flex; gap: 8px"><button type="button" class="btn btn-danger btn-lg">Reject</button><button type="button" class="btn btn-solid btn-lg">Modify</button><button type="button" class="btn btn-primary btn-lg">Approve</button></div>
+    </div>
+  </section>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 24px">
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="eyebrow">Modal and side drawer</h2>
+      <div style="position: relative; height: 300px; border-radius: 12px; overflow: hidden; background: var(--bg); border: 1px solid var(--border)">
+        <div class="scrim"></div>
+        <div class="modal" style="top: 40px; width: 300px; left: 34%"><div style="padding: 16px; display: flex; flex-direction: column; gap: 6px"><strong>Approve Option C?</strong><span class="t2" style="font-size: 12px">Logged with your name and data hash.</span></div><div style="display: flex; justify-content: flex-end; gap: 6px; padding: 12px 16px; border-top: 1px solid var(--border)"><button type="button" class="btn btn-outline btn-sm">Cancel</button><button type="button" class="btn btn-primary btn-sm">Approve</button></div></div>
+        <aside class="drawer" style="width: 170px; padding: 14px; gap: 8px"><strong style="font-size: 13px">Modify</strong><span class="skel" style="height: 8px; width: 90%"></span><span class="skel" style="height: 8px; width: 70%"></span><span class="skel" style="height: 8px; width: 80%"></span></aside>
+      </div>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 14px">
+      <h2 class="eyebrow">Data table with filters</h2>
+      <div class="card">
+        <div style="display: flex; gap: 8px; padding: 12px; border-bottom: 1px solid var(--border)"><input class="input" type="search" aria-label="Search" placeholder="Search" style="flex: 1"><select class="input" aria-label="Filter" style="width: 140px"><option>All events</option></select></div>
+        <table class="t">
+          <thead><tr><th scope="col" style="width: 40%">Plan</th><th scope="col" style="width: 30%">Status</th><th scope="col" style="width: 30%" class="r">Cost</th></tr></thead>
+          <tbody>
+            <tr><td>PL-0142 · C</td><td><span class="pill approved">Approved</span></td><td class="r num">+₹2.1 lakh</td></tr>
+            <tr class="sel"><td>PL-0141 · B</td><td><span class="pill await">Awaiting</span></td><td class="r num">+₹3.5 lakh</td></tr>
+            <tr><td>PL-0137 · A</td><td><span class="pill rejected">Rejected</span></td><td class="r num">+₹1.0 lakh</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <section style="display: flex; flex-direction: column; gap: 14px">
+    <h2 class="eyebrow">Charts · line, bar, scatter, stacked bar</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+      <div class="card" style="padding: 14px"><svg width="100%" height="140" viewBox="0 0 260 140" role="img" aria-label="Line chart example"><path d="M20 120H250M20 80H250M20 40H250" stroke="var(--border)"></path><polyline points="20,50 60,52 100,90 140,118 180,96 220,60 250,52" fill="none" stroke="var(--chart-1)" stroke-width="2" stroke-dasharray="5 4"></polyline><polyline points="20,50 60,52 100,70 140,82 180,70 220,54 250,50" fill="none" stroke="var(--teal-bar)" stroke-width="3"></polyline></svg><span class="kpi-label">Line · solid with action, dashed without</span></div>
+      <div class="card" style="padding: 14px"><svg width="100%" height="140" viewBox="0 0 260 140" role="img" aria-label="Bar chart example"><path d="M20 120H250" stroke="var(--border)"></path><rect x="40" y="40" width="40" height="80" rx="3" fill="var(--chart-4)"></rect><rect x="110" y="70" width="40" height="50" rx="3" fill="var(--chart-3)"></rect><rect x="180" y="86" width="40" height="34" rx="3" fill="var(--teal-bar)"></rect></svg><span class="kpi-label">Bar · teal marks OpenChAIn</span></div>
+      <div class="card" style="padding: 14px"><svg width="100%" height="140" viewBox="0 0 260 140" role="img" aria-label="Scatter chart example"><path d="M20 120H250M20 20V120" stroke="var(--border)"></path><circle cx="40" cy="110" r="6" fill="var(--chart-4)"></circle><circle cx="100" cy="60" r="6" fill="var(--chart-1)"></circle><circle cx="150" cy="36" r="9" fill="var(--teal-bar)"></circle><circle cx="220" cy="26" r="6" fill="var(--chart-1)"></circle><rect x="164" y="54" width="10" height="10" fill="var(--chart-3)" transform="rotate(45 169 59)"></rect></svg><span class="kpi-label">Scatter · cost vs fill rate</span></div>
+      <div class="card" style="padding: 14px; display: flex; flex-direction: column; gap: 10px; justify-content: center"><div style="display: flex; height: 18px; gap: 2px"><span style="width: 12%; background: var(--chart-1)"></span><span style="width: 13%; background: var(--chart-2)"></span><span style="width: 5%; background: var(--chart-3)"></span><span style="width: 16%; background: var(--chart-4)"></span></div><div style="display: flex; height: 18px; gap: 2px"><span style="width: 9%; background: var(--chart-1)"></span><span style="width: 20%; background: var(--chart-2)"></span><span style="width: 5%; background: var(--chart-3)"></span><span style="width: 26%; background: var(--chart-4)"></span></div><span class="kpi-label">Stacked bar · cost breakdown</span></div>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"$preview":{"width":1440,"height":2340}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { theme: this.props.dark ? 'oc dark' : 'oc' };
+  }
+}
+</script>
+</body>
+</html>

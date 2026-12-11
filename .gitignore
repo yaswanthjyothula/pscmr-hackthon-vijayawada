@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Generated at runtime (reproducible from seed + config.yaml)
+data/
+runs/
+logs/
+.llm_cache/
+results_eval.log
+
+# Frontend
+web/node_modules/
+web/dist/
+
+# Secrets
+.env
+*.key

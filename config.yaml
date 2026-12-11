@@ -1,0 +1,125 @@
+# OpenChAIn configuration. Every tunable number lives here or in the generated costs.csv.
+# Values follow CLAUDE.md section 4 and SRS_SDD.md sections 4.2, 4.3, B4.2, B7.3.
+
+seed: 42
+horizon_days: 42
+calendar_start: "2026-10-11"      # day 0 (a Sunday); day 10 = Wed 21 Oct 2026
+company: "VoltEdge Appliances"
+
+products:
+  fg: ["FG-A", "FG-B"]
+  fg_share: {"FG-A": 0.60, "FG-B": 0.40}
+  component: "COMP-1"             # 1 component per finished good
+
+customer_classes: ["KEY", "STANDARD"]
+key_account_share: 0.30
+
+festival: {start: 14, end: 27, uplift: 1.20}
+demand_noise_sd: 0.08
+weekday_factors: [1.00, 0.95, 0.95, 1.00, 1.10, 1.20, 0.80]   # Mon..Sun
+
+nodes:
+  - {node_id: S1, type: SUPPLIER, name: "S1 Pune", city: Pune, lat: 18.52, lon: 73.86}
+  - {node_id: S2, type: SUPPLIER, name: "S2 Coimbatore", city: Coimbatore, lat: 11.02, lon: 76.96}
+  - {node_id: S3, type: SUPPLIER, name: "S3 Ahmedabad", city: Ahmedabad, lat: 23.02, lon: 72.57}
+  - {node_id: P1, type: PLANT, name: "P1 Nashik", city: Nashik, lat: 20.00, lon: 73.79}
+  - {node_id: P2, type: PLANT, name: "P2 Hosur", city: Hosur, lat: 12.74, lon: 77.83}
+  - {node_id: DC1, type: DC, name: "DC1 Mumbai", city: Mumbai, lat: 19.08, lon: 72.88}
+  - {node_id: DC2, type: DC, name: "DC2 Delhi", city: Delhi, lat: 28.61, lon: 77.21}
+  - {node_id: DC3, type: DC, name: "DC3 Kolkata", city: Kolkata, lat: 22.57, lon: 88.36}
+
+suppliers:
+  - {supplier_id: S1, unit_cost: 400, daily_capacity: 900, moq: 0, reliability: 0.97, is_alternate: false, activation_days: 0, activation_cost: 0}
+  - {supplier_id: S2, unit_cost: 500, daily_capacity: 200, moq: 500, reliability: 0.92, is_alternate: true, activation_days: 2, activation_cost: 15000}
+  - {supplier_id: S3, unit_cost: 460, daily_capacity: 100, moq: 200, reliability: 0.85, is_alternate: true, activation_days: 0, activation_cost: 0}
+
+plants:
+  # daily_usage is the planned coil usage that defines days of cover (P1 3 days, P2 6 days).
+  - {node_id: P1, daily_capacity: 650, comp_on_hand: 1800, daily_usage: 600, comp_max_storage: 6000, fg_max_storage: 3000}
+  - {node_id: P2, daily_capacity: 450, comp_on_hand: 2700, daily_usage: 450, comp_max_storage: 6000, fg_max_storage: 3000}
+
+dcs:
+  # on_hand is the total FG stock, split across SKUs by fg_share. DC3 holds 800 above its 5-day need.
+  - {node_id: DC1, base_demand: 420, on_hand: 2000, safety_days: 2, max_storage_per_sku: 4000}
+  - {node_id: DC2, base_demand: 380, on_hand: 1900, safety_days: 2, max_storage_per_sku: 4000}
+  - {node_id: DC3, base_demand: 200, on_hand: 1800, safety_days: 2, max_storage_per_sku: 4000}
+
+# lead_time (days), cost (Rs/unit), capacity (units/day). B4.2.
+lanes:
+  - {from: S1, to: P1, mode: NORMAL, lead_time: 1, cost: 15, capacity: 1000}
+  - {from: S1, to: P2, mode: NORMAL, lead_time: 2, cost: 25, capacity: 1000}
+  - {from: S2, to: P1, mode: NORMAL, lead_time: 4, cost: 30, capacity: 400}
+  - {from: S2, to: P1, mode: EXPRESS, lead_time: 2, cost: 54, capacity: 400}
+  - {from: S2, to: P1, mode: AIR, lead_time: 1, cost: 150, capacity: 400}
+  - {from: S2, to: P2, mode: NORMAL, lead_time: 1, cost: 12, capacity: 400}
+  - {from: S3, to: P1, mode: NORMAL, lead_time: 2, cost: 20, capacity: 300}
+  - {from: S3, to: P2, mode: NORMAL, lead_time: 3, cost: 28, capacity: 300}
+  - {from: P1, to: DC1, mode: NORMAL, lead_time: 1, cost: 18, capacity: 1200}
+  - {from: P1, to: DC2, mode: NORMAL, lead_time: 3, cost: 40, capacity: 800}
+  - {from: P1, to: DC3, mode: NORMAL, lead_time: 3, cost: 42, capacity: 600}
+  - {from: P2, to: DC1, mode: NORMAL, lead_time: 2, cost: 32, capacity: 800}
+  - {from: P2, to: DC2, mode: NORMAL, lead_time: 3, cost: 45, capacity: 800}
+  - {from: P2, to: DC3, mode: NORMAL, lead_time: 3, cost: 40, capacity: 600}
+  - {from: DC3, to: DC1, mode: NORMAL, lead_time: 3, cost: 45, capacity: 600}
+  - {from: DC3, to: DC2, mode: NORMAL, lead_time: 2, cost: 35, capacity: 600}
+  - {from: DC1, to: DC2, mode: NORMAL, lead_time: 2, cost: 38, capacity: 600}
+express_multiplier: 1.8           # plant-to-DC EXPRESS rows: cost x1.8, lead time -1 (min 1)
+reverse_dc_lanes: true            # B4.1: DC-DC lanes for all ordered pairs; reverse rows copy the listed values
+
+costs:
+  holding_cost_fg: {value: 2.0, unit: "Rs/unit/day", description: "Holding cost per finished good per day"}
+  holding_cost_comp: {value: 0.8, unit: "Rs/unit/day", description: "Holding cost per component per day"}
+  backorder_penalty_key: {value: 150, unit: "Rs/unit/day", description: "Backorder penalty, key accounts"}
+  backorder_penalty_standard: {value: 60, unit: "Rs/unit/day", description: "Backorder penalty, standard customers"}
+  lost_sale_cost: {value: 900, unit: "Rs/unit", description: "Charged per unit still in backlog at horizon end"}
+  production_cost: {value: 250, unit: "Rs/FG", description: "Production cost per FG, excluding the component"}
+  storage_overflow_multiplier: {value: 2.0, unit: "x", description: "Holding multiplier on stock above max storage"}
+  service_slack_penalty: {value: 1000000, unit: "Rs/unit", description: "Big-M penalty per unit of service slack"}
+
+service:
+  KEY: {fill_rate_target: 0.98}
+  STANDARD: {fill_rate_target: 0.92}
+
+solver: {name: HIGHS, fallback: CBC, time_limit_s: 30, gap: 0.01}
+option_c_cost_share: 0.6
+option_b_backlog_tolerance: 0.01
+
+llm:
+  # Claude via the official Anthropic SDK. The key is read from LLM_API_KEY, else ANTHROPIC_API_KEY.
+  # Without a key every agent and explanation runs in template mode; numbers never come from the LLM.
+  # SRS IR-07 asks for temperature 0.2: current Claude models reject sampling parameters, so
+  # determinism comes from low effort, a strict JSON schema, the number-checker and the response cache.
+  model: claude-opus-5-5
+  effort: low
+  max_tokens: 4000
+  timeout_s: 20
+  api_key_env: LLM_API_KEY
+  cache_dir: .llm_cache
+  refusal_fallback: true              # server-side fallback model if a request is declined
+
+confidence: {base: 0.85, dq_penalty: 0.15, low_reliability_penalty: 0.10, reliability_threshold: 0.9, cap: 0.95}
+
+inventory: {surplus_cover_days: 5}   # DC stock above this many days of its own demand counts as surplus
+
+agents:
+  max_proposals: 5
+  timeout_s: 20
+  need_lag_days: 3                   # days after the disruption end during which supply is still short
+
+reorder: {plant_s_days: 3, plant_S_days: 6, dc_s_days: 3, dc_S_days: 7, escalate_after_days: 2, plant_fg_target_days: 2}
+
+data_quality: {stale_after_days: 2, outlier_sd: 4, outlier_window: 14, cap_sd: 3, min_rel_sd: 0.15, impute_window: 7}
+
+scenario_noise: {missing_share: 0.05, outlier_multiplier: 6, stale_days: 3}
+
+evaluation:
+  seeds: 20
+  scenarios: [SC-0, SC-1, SC-2, SC-3, SC-4]
+  stability_perturbation: 0.05
+
+approval: {spend_limit_inr: 300000}  # plans whose extra cost exceeds this need the supply chain head
+
+# Human effort model (PROJECT_CONTEXT.md section 5). Estimates, not measurements.
+effort_model:
+  manual: {hours: 128, cost_inr: 97000, first_plan_hours: 60, people: 6}
+  openchain: {hours: 9, cost_inr: 7500, first_plan_hours: 1, people: 3}

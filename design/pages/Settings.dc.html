@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>System settings</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{theme}}" style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+  <div style="flex: 1 1 240px; background: var(--surface); border-right: 1px solid var(--border)">
+    <dc-import name="Sidebar" active="settings" role="{{role}}" dark="{{dark}}" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="{{role}}" dark="{{dark}}" on-role="{{setRole}}" on-dark="{{toggleDark}}" show-disruption="{{ true }}" hint-size="100%,64px"></dc-import>
+    <main style="padding: 20px 32px 48px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1440px; ">
+      <nav aria-label="Breadcrumb" style="font-size: 12px; color: var(--text-3)"><a href="DataSources.dc.html" style="color: var(--text-3)">Administration</a> / <span style="color: var(--text-2)">System settings</span></nav>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h1 style="font-size: 24px; letter-spacing: -0.02em">System settings</h1>
+          <p class="t2">Cost assumptions, optimizer and AI behaviour. Changes create a new config hash for the audit log.</p>
+        </div>
+        <button type="button" class="btn btn-primary">Save changes</button>
+      </div>
+      <sc-if value="{{llmOff}}" hint-placeholder-val="{{false}}">
+        <div class="banner banner-amber" role="status"><span class="ai-badge" style="opacity: .6">AI</span><strong>AI offline – explanations from templates, numbers unaffected.</strong><span class="t2" style="font-size: 13px">Agents and the optimizer still run.</span></div>
+      </sc-if>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 20px; align-items: start">
+        <section class="card" aria-label="Cost assumptions" style="grid-row: span 2">
+          <div class="card-hd"><h3>Cost assumptions</h3><span class="muted" style="font-size: 12px">Used by the optimizer · INR</span></div>
+          <div class="tbl-wrap"><table class="t">
+            <thead><tr><th scope="col" style="width: 46%">Parameter</th><th scope="col" style="width: 26%" class="r">Value</th><th scope="col" style="width: 28%">Source</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Coil unit cost · S1</th><td class="r num">₹248 / coil</td><td class="muted">SAP info record</td></tr>
+              <tr><th scope="row">Coil unit cost · S2</th><td class="r num">₹310 / coil</td><td class="muted">SAP info record</td></tr>
+              <tr><th scope="row">Coil unit cost · S3</th><td class="r num">₹278 / coil</td><td class="muted">SAP info record</td></tr>
+              <tr><th scope="row">Truck 32 ft, per km</th><td class="r num">₹38 / km</td><td class="muted">TMS rate card</td></tr>
+              <tr><th scope="row">Express premium</th><td class="r num">+35%</td><td class="muted">Manual</td></tr>
+              <tr><th scope="row">Holding cost, finished fan</th><td class="r num">₹6 / unit / day</td><td class="muted">Finance</td></tr>
+              <tr><th scope="row">Lost margin, Key backorder</th><td class="r num">₹420 / unit</td><td class="muted">Finance</td></tr>
+              <tr><th scope="row">Lost margin, Standard backorder</th><td class="r num">₹260 / unit</td><td class="muted">Finance</td></tr>
+              <tr><th scope="row">Overtime, plant line hour</th><td class="r num">₹3,800 / h</td><td class="muted">MES</td></tr>
+            </tbody>
+          </table></div>
+        </section>
+        <section class="card" aria-label="Optimizer settings">
+          <div class="card-hd"><h3>Optimizer</h3><span class="chip chip-n mono">MILP · v2.4</span></div>
+          <div style="padding: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+            <div><label class="lbl" for="op-t">Time limit</label><div style="position: relative"><input class="input num" id="op-t" type="number" value="60" style="padding-right: 64px"><span class="muted" style="position: absolute; right: 12px; top: 10px; font-size: 12px">seconds</span></div></div>
+            <div><label class="lbl" for="op-g">Optimality gap</label><div style="position: relative"><input class="input num" id="op-g" type="number" value="1.0" step="0.1" style="padding-right: 32px"><span class="muted" style="position: absolute; right: 12px; top: 10px; font-size: 12px">%</span></div></div>
+            <div><label class="lbl" for="op-h">Planning horizon</label><div style="position: relative"><input class="input num" id="op-h" type="number" value="42" style="padding-right: 48px"><span class="muted" style="position: absolute; right: 12px; top: 10px; font-size: 12px">days</span></div></div>
+            <div><label class="lbl" for="op-s">Simulation seeds</label><input class="input num" id="op-s" type="number" value="20"></div>
+          </div>
+          <p class="muted" style="padding: 0 16px 16px; font-size: 12px">If the time limit is hit, the best plan found so far is shown with a solver warning.</p>
+        </section>
+        <section class="card" aria-label="AI settings">
+          <div class="card-hd"><h3>AI explanations</h3><span class="ai-badge">AI</span></div>
+          <div style="padding: 16px; display: flex; flex-direction: column; gap: 14px; font-size: 13px">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px"><span><strong style="display: block">Language model explanations</strong><span class="muted" style="font-size: 12px">Rationales, summaries and conflict notes</span></span><button type="button" class="{{llmCls}}" role="switch" aria-checked="{{llmOn}}" aria-label="Language model explanations" onClick="{{toggleLlm}}"></button></div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px"><span><strong style="display: block">Template fallback</strong><span class="muted" style="font-size: 12px">Used automatically when the model is unavailable</span></span><button type="button" class="switch on" role="switch" aria-checked="true" aria-label="Template fallback"></button></div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 16px"><span><strong style="display: block">Send numbers only, never customer names</strong><span class="muted" style="font-size: 12px">Masks customer and supplier names in prompts</span></span><button type="button" class="switch on" role="switch" aria-checked="true" aria-label="Mask names"></button></div>
+          </div>
+        </section>
+      </div>
+      <section class="card" aria-label="Agents">
+        <div class="card-hd"><h3>Agents</h3><span class="muted" style="font-size: 12px">A disabled agent proposes nothing; the coordinator still runs.</span></div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))">
+          <sc-for list="{{agents}}" as="a" hint-placeholder-count="5">
+            <div style="padding: 16px; border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px">
+              <div style="display: flex; justify-content: space-between; align-items: center"><strong style="font-size: 14px">{{a.name}}</strong><button type="button" class="{{a.cls}}" role="switch" aria-checked="{{a.on}}" aria-label="{{a.name}} agent" onClick="{{a.toggle}}" disabled="{{a.locked}}"></button></div>
+              <span class="muted" style="font-size: 12px">{{a.desc}}</span>
+              <span class="{{a.pill}}" style="align-self: flex-start">{{a.state}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["SAP admin","Super admin","Supply chain head","Auditor","Supply chain planner","Execution – Procurement","Execution – Logistics","Execution – Warehouse","Execution – Plant","Viewer"],"default":"Super admin"},"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+
+  renderVals() {
+    const s = this.state || {};
+    const dark = s.dark ?? !!this.props.dark;
+    const role = s.role ?? (this.props.role ?? 'Super admin');
+    const ag = s.ag || {};
+    const llm = s.llm ?? true;
+    const A = [['demand', 'Demand Intelligence', 'Forecast and customer priority'], ['supplier', 'Supplier Risk', 'Shortage sizing and alternate sources'], ['inventory', 'Inventory', 'Rebalancing and safety stock'], ['logistics', 'Logistics', 'Lanes, trucks and expedite'], ['coord', 'Coordinator', 'Required · resolves conflicts with the optimizer']];
+    return {
+      theme: dark ? 'oc dark' : 'oc', dark, role,
+      setRole: (r) => this.setState({ role: r }),
+      toggleDark: () => this.setState({ dark: !dark }),
+      llmOn: llm, llmOff: !llm, llmCls: llm ? 'switch on' : 'switch',
+      toggleLlm: () => this.setState({ llm: !llm }),
+      agents: A.map(a => { const on = a[0] === 'coord' ? true : (ag[a[0]] ?? true); return { name: a[1], desc: a[2], on, locked: a[0] === 'coord', cls: on ? 'switch on' : 'switch', state: on ? 'Enabled' : 'Disabled', pill: on ? 'pill approved' : 'pill draft', toggle: () => this.setState({ ag: Object.assign({}, ag, { [a[0]]: !on }) }) }; })
+
+    };
+  }
+}
+</script>
+</body>
+</html>

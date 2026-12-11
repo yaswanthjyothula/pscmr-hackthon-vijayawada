@@ -1,0 +1,918 @@
+{
+ "generated": "2026-12-11 15:06:30",
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20
+ ],
+ "scenarios": [
+  "SC-0",
+  "SC-1",
+  "SC-2",
+  "SC-3",
+  "SC-4"
+ ],
+ "config_hash": "f1b8ad9fa4030b01",
+ "openchain_option": "C",
+ "stability_perturbation": 0.05,
+ "runtime_s": 451.6,
+ "summary": {
+  "SC-0": {
+   "reorder": {
+    "fill_rate": {
+     "mean": 0.789,
+     "sd": 0.0241,
+     "n": 20
+    },
+    "fill_rate_key": {
+     "mean": 0.8792,
+     "sd": 0.0178,
+     "n": 20
+    },
+    "fill_rate_standard": {
+     "mean": 0.7504,
+     "sd": 0.0279,
+     "n": 20
+    },
+    "backorders": {
+     "mean": 27889.2,
+     "sd": 6292.6052,
+     "n": 20
+    },
+    "total_landed_cost": {
+     "mean": 31309001.09,
+     "sd": 612560.991,
+     "n": 20
+    },
+    "inventory_days": {
+     "mean": 3.1189,
+     "sd": 0.1216,
+     "n": 20
+    },
+    "constraint_violations": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "runtime_s": {
+     "mean": 0.0326,
+     "sd": 0.003,
+     "n": 20
+    },
+    "lost_sales_units": {
+     "mean": 2029.0,
+     "sd": 415.0535,
+     "n": 20
+    },
+    "recovery_time": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "recovered_share": 1.0,
+    "stability": {
+     "mean": 0.9687,
+     "sd": 0.0223,
+     "n": 20
+    }
+   },
+   "opt_only": {
+    "fill_rate": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "fill_rate_key": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "fill_rate_standard": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "backorders": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "total_landed_cost": {
+     "mean": 25549063.46,
+     "sd": 218936.6344,
+     "n": 20
+    },
+    "inventory_days": {
+     "mean": 2.9216,
+     "sd": 0.0857,
+     "n": 20
+    },
+    "constraint_violations": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "runtime_s": {
+     "mean": 0.3098,
+     "sd": 0.0087,
+     "n": 20
+    },
+    "lost_sales_units": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "recovery_time": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "recovered_share": 1.0,
+    "stability": {
+     "mean": 0.9641,
+     "sd": 0.0022,
+     "n": 20
+    }
+   },
+   "openchain": {
+    "fill_rate": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "fill_rate_key": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "fill_rate_standard": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "backorders": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "total_landed_cost": {
+     "mean": 25551294.66,
+     "sd": 219036.1367,
+     "n": 20
+    },
+    "inventory_days": {
+     "mean": 3.0722,
+     "sd": 0.089,
+     "n": 20
+    },
+    "constraint_violations": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "runtime_s": {
+     "mean": 0.4989,
+     "sd": 0.0121,
+     "n": 20
+    },
+    "lost_sales_units": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "recovery_time": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "recovered_share": 1.0,
+    "stability": {
+     "mean": 0.9725,
+     "sd": 0.0066,
+     "n": 20
+    }
+   }
+  },
+  "SC-1": {
+   "reorder": {
+    "fill_rate": {
+     "mean": 0.4905,
+     "sd": 0.0202,
+     "n": 20
+    },
+    "fill_rate_key": {
+     "mean": 0.6376,
+     "sd": 0.0174,
+     "n": 20
+    },
+    "fill_rate_standard": {
+     "mean": 0.4274,
+     "sd": 0.0273,
+     "n": 20
+    },
+    "backorders": {
+     "mean": 219047.15,
+     "sd": 11214.0448,
+     "n": 20
+    },
+    "total_landed_cost": {
+     "mean": 48067963.2,
+     "sd": 913061.3213,
+     "n": 20
+    },
+    "inventory_days": {
+     "mean": 2.2987,
+     "sd": 0.0909,
+     "n": 20
+    },
+    "constraint_violations": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "runtime_s": {
+     "mean": 0.0294,
+     "sd": 0.0025,
+     "n": 20
+    },
+    "lost_sales_units": {
+     "mean": 12392.55,
+     "sd": 565.0067,
+     "n": 20
+    },
+    "recovery_time": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "recovered_share": 0.0,
+    "stability": {
+     "mean": 0.9146,
+     "sd": 0.0603,
+     "n": 20
+    }
+   },
+   "opt_only": {
+    "fill_rate": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "fill_rate_key": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "fill_rate_standard": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "backorders": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "total_landed_cost": {
+     "mean": 25970184.76,
+     "sd": 239245.1152,
+     "n": 20
+    },
+    "inventory_days": {
+     "mean": 2.628,
+     "sd": 0.0329,
+     "n": 20
+    },
+    "constraint_violations": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "runtime_s": {
+     "mean": 0.382,
+     "sd": 0.0275,
+     "n": 20
+    },
+    "lost_sales_units": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "recovery_time": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "recovered_share": 1.0,
+    "stability": {
+     "mean": 0.9592,
+     "sd": 0.0024,
+     "n": 20
+    }
+   },
+   "openchain": {
+    "fill_rate": {
+     "mean": 0.706,
+     "sd": 0.0126,
+     "n": 20
+    },
+    "fill_rate_key": {
+     "mean": 0.9999,
+     "sd": 0.0001,
+     "n": 20
+    },
+    "fill_rate_standard": {
+     "mean": 0.58,
+     "sd": 0.0181,
+     "n": 20
+    },
+    "backorders": {
+     "mean": 31173.65,
+     "sd": 2066.3751,
+     "n": 20
+    },
+    "total_landed_cost": {
+     "mean": 28222753.73,
+     "sd": 342027.0382,
+     "n": 20
+    },
+    "inventory_days": {
+     "mean": 2.113,
+     "sd": 0.0613,
+     "n": 20
+    },
+    "constraint_violations": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "runtime_s": {
+     "mean": 2.142,
+     "sd": 0.0635,
+     "n": 20
+    },
+    "lost_sales_units": {
+     "mean": 572.35,
+     "sd": 159.8757,
+     "n": 20
+    },
+    "recovery_time": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "recovered_share": 0.0,
+    "stability": {
+     "mean": 0.9604,
+     "sd": 0.0066,
+     "n": 20
+    }
+   }
+  },
+  "SC-2": {
+   "reorder": {
+    "fill_rate": {
+     "mean": 0.4366,
+     "sd": 0.0124,
+     "n": 20
+    },
+    "fill_rate_key": {
+     "mean": 0.5813,
+     "sd": 0.005,
+     "n": 20
+    },
+    "fill_rate_standard": {
+     "mean": 0.3746,
+     "sd": 0.0174,
+     "n": 20
+    },
+    "backorders": {
+     "mean": 305551.9,
+     "sd": 12301.4375,
+     "n": 20
+    },
+    "total_landed_cost": {
+     "mean": 58539808.94,
+     "sd": 1179063.1468,
+     "n": 20
+    },
+    "inventory_days": {
+     "mean": 2.0311,
+     "sd": 0.0697,
+     "n": 20
+    },
+    "constraint_violations": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "runtime_s": {
+     "mean": 0.0277,
+     "sd": 0.0014,
+     "n": 20
+    },
+    "lost_sales_units": {
+     "mean": 16459.95,
+     "sd": 818.7635,
+     "n": 20
+    },
+    "recovery_time": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "recovered_share": 0.0,
+    "stability": {
+     "mean": 0.9137,
+     "sd": 0.0639,
+     "n": 20
+    }
+   },
+   "opt_only": {
+    "fill_rate": {
+     "mean": 0.9027,
+     "sd": 0.0347,
+     "n": 20
+    },
+    "fill_rate_key": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "fill_rate_standard": {
+     "mean": 0.861,
+     "sd": 0.0496,
+     "n": 20
+    },
+    "backorders": {
+     "mean": 7516.2,
+     "sd": 3203.3846,
+     "n": 20
+    },
+    "total_landed_cost": {
+     "mean": 29318778.91,
+     "sd": 473987.1737,
+     "n": 20
+    },
+    "inventory_days": {
+     "mean": 2.5216,
+     "sd": 0.0568,
+     "n": 20
+    },
+    "constraint_violations": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "runtime_s": {
+     "mean": 0.3236,
+     "sd": 0.0115,
+     "n": 20
+    },
+    "lost_sales_units": {
+     "mean": 0.4,
+     "sd": 0.9695,
+     "n": 20
+    },
+    "recovery_time": {
+     "mean": 24.5,
+     "sd": 2.8018,
+     "n": 10
+    },
+    "recovered_share": 0.5,
+    "stability": {
+     "mean": 0.9262,
+     "sd": 0.042,
+     "n": 20
+    }
+   },
+   "openchain": {
+    "fill_rate": {
+     "mean": 0.6537,
+     "sd": 0.0077,
+     "n": 20
+    },
+    "fill_rate_key": {
+     "mean": 0.9999,
+     "sd": 0.0002,
+     "n": 20
+    },
+    "fill_rate_standard": {
+     "mean": 0.5053,
+     "sd": 0.011,
+     "n": 20
+    },
+    "backorders": {
+     "mean": 79486.95,
+     "sd": 5848.8751,
+     "n": 20
+    },
+    "total_landed_cost": {
+     "mean": 33742564.42,
+     "sd": 598713.0338,
+     "n": 20
+    },
+    "inventory_days": {
+     "mean": 1.876,
+     "sd": 0.0416,
+     "n": 20
+    },
+    "constraint_violations": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "runtime_s": {
+     "mean": 2.2313,
+     "sd": 0.0514,
+     "n": 20
+    },
+    "lost_sales_units": {
+     "mean": 2484.6,
+     "sd": 193.2468,
+     "n": 20
+    },
+    "recovery_time": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "recovered_share": 0.0,
+    "stability": {
+     "mean": 0.9553,
+     "sd": 0.0142,
+     "n": 20
+    }
+   }
+  },
+  "SC-3": {
+   "reorder": {
+    "fill_rate": {
+     "mean": 0.4272,
+     "sd": 0.0142,
+     "n": 20
+    },
+    "fill_rate_key": {
+     "mean": 0.5432,
+     "sd": 0.0332,
+     "n": 20
+    },
+    "fill_rate_standard": {
+     "mean": 0.3774,
+     "sd": 0.0113,
+     "n": 20
+    },
+    "backorders": {
+     "mean": 280716.1,
+     "sd": 21198.0462,
+     "n": 20
+    },
+    "total_landed_cost": {
+     "mean": 52979462.28,
+     "sd": 2234068.8292,
+     "n": 20
+    },
+    "inventory_days": {
+     "mean": 2.021,
+     "sd": 0.0448,
+     "n": 20
+    },
+    "constraint_violations": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "runtime_s": {
+     "mean": 0.0277,
+     "sd": 0.0013,
+     "n": 20
+    },
+    "lost_sales_units": {
+     "mean": 18189.2,
+     "sd": 2071.1865,
+     "n": 20
+    },
+    "recovery_time": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "recovered_share": 0.0,
+    "stability": {
+     "mean": 0.8344,
+     "sd": 0.1212,
+     "n": 20
+    }
+   },
+   "opt_only": {
+    "fill_rate": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "fill_rate_key": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "fill_rate_standard": {
+     "mean": 1.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "backorders": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "total_landed_cost": {
+     "mean": 25977109.06,
+     "sd": 242994.8621,
+     "n": 20
+    },
+    "inventory_days": {
+     "mean": 2.7312,
+     "sd": 0.0427,
+     "n": 20
+    },
+    "constraint_violations": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "runtime_s": {
+     "mean": 0.3148,
+     "sd": 0.0199,
+     "n": 20
+    },
+    "lost_sales_units": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "recovery_time": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "recovered_share": 1.0,
+    "stability": {
+     "mean": 0.9164,
+     "sd": 0.0445,
+     "n": 20
+    }
+   },
+   "openchain": {
+    "fill_rate": {
+     "mean": 0.6829,
+     "sd": 0.0067,
+     "n": 20
+    },
+    "fill_rate_key": {
+     "mean": 0.9999,
+     "sd": 0.0001,
+     "n": 20
+    },
+    "fill_rate_standard": {
+     "mean": 0.5471,
+     "sd": 0.0096,
+     "n": 20
+    },
+    "backorders": {
+     "mean": 39934.7,
+     "sd": 2077.9048,
+     "n": 20
+    },
+    "total_landed_cost": {
+     "mean": 28782684.52,
+     "sd": 336118.7553,
+     "n": 20
+    },
+    "inventory_days": {
+     "mean": 2.1126,
+     "sd": 0.0593,
+     "n": 20
+    },
+    "constraint_violations": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "runtime_s": {
+     "mean": 2.1002,
+     "sd": 0.0284,
+     "n": 20
+    },
+    "lost_sales_units": {
+     "mean": 873.95,
+     "sd": 154.8633,
+     "n": 20
+    },
+    "recovery_time": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "recovered_share": 0.0,
+    "stability": {
+     "mean": 0.9619,
+     "sd": 0.0073,
+     "n": 20
+    }
+   }
+  },
+  "SC-4": {
+   "reorder": {
+    "fill_rate": {
+     "mean": 0.4803,
+     "sd": 0.0208,
+     "n": 20
+    },
+    "fill_rate_key": {
+     "mean": 0.6318,
+     "sd": 0.0187,
+     "n": 20
+    },
+    "fill_rate_standard": {
+     "mean": 0.4154,
+     "sd": 0.0294,
+     "n": 20
+    },
+    "backorders": {
+     "mean": 228855.2,
+     "sd": 10501.6099,
+     "n": 20
+    },
+    "total_landed_cost": {
+     "mean": 49198809.92,
+     "sd": 957279.7262,
+     "n": 20
+    },
+    "inventory_days": {
+     "mean": 2.2378,
+     "sd": 0.0983,
+     "n": 20
+    },
+    "constraint_violations": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "runtime_s": {
+     "mean": 0.0369,
+     "sd": 0.0134,
+     "n": 20
+    },
+    "lost_sales_units": {
+     "mean": 12844.25,
+     "sd": 531.312,
+     "n": 20
+    },
+    "recovery_time": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "recovered_share": 0.0,
+    "stability": {
+     "mean": 0.9133,
+     "sd": 0.0618,
+     "n": 20
+    }
+   },
+   "opt_only": {
+    "fill_rate": {
+     "mean": 0.5602,
+     "sd": 0.0561,
+     "n": 20
+    },
+    "fill_rate_key": {
+     "mean": 0.9733,
+     "sd": 0.017,
+     "n": 20
+    },
+    "fill_rate_standard": {
+     "mean": 0.383,
+     "sd": 0.0773,
+     "n": 20
+    },
+    "backorders": {
+     "mean": 41938.35,
+     "sd": 6540.8922,
+     "n": 20
+    },
+    "total_landed_cost": {
+     "mean": 29127179.41,
+     "sd": 401584.3465,
+     "n": 20
+    },
+    "inventory_days": {
+     "mean": 2.5502,
+     "sd": 0.098,
+     "n": 20
+    },
+    "constraint_violations": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "runtime_s": {
+     "mean": 0.4817,
+     "sd": 0.1047,
+     "n": 20
+    },
+    "lost_sales_units": {
+     "mean": 2205.35,
+     "sd": 209.7892,
+     "n": 20
+    },
+    "recovery_time": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "recovered_share": 0.0,
+    "stability": {
+     "mean": 0.9633,
+     "sd": 0.0029,
+     "n": 20
+    }
+   },
+   "openchain": {
+    "fill_rate": {
+     "mean": 0.6637,
+     "sd": 0.0265,
+     "n": 20
+    },
+    "fill_rate_key": {
+     "mean": 0.9756,
+     "sd": 0.0262,
+     "n": 20
+    },
+    "fill_rate_standard": {
+     "mean": 0.5301,
+     "sd": 0.0427,
+     "n": 20
+    },
+    "backorders": {
+     "mean": 39794.1,
+     "sd": 7824.0648,
+     "n": 20
+    },
+    "total_landed_cost": {
+     "mean": 29298276.92,
+     "sd": 601108.4871,
+     "n": 20
+    },
+    "inventory_days": {
+     "mean": 2.1027,
+     "sd": 0.0812,
+     "n": 20
+    },
+    "constraint_violations": {
+     "mean": 0.0,
+     "sd": 0.0,
+     "n": 20
+    },
+    "runtime_s": {
+     "mean": 2.1925,
+     "sd": 0.6691,
+     "n": 20
+    },
+    "lost_sales_units": {
+     "mean": 1054.7,
+     "sd": 227.1009,
+     "n": 20
+    },
+    "recovery_time": {
+     "mean": null,
+     "sd": null,
+     "n": 0
+    },
+    "recovered_share": 0.0,
+    "stability": {
+     "mean": 0.9371,
+     "sd": 0.0386,
+     "n": 20
+    }
+   }
+  }
+ }
+}

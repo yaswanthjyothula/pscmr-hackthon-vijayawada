@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Notifications</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{theme}}" style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+  <div style="flex: 1 1 240px; background: var(--surface); border-right: 1px solid var(--border)">
+    <dc-import name="Sidebar" active="notifications" role="{{role}}" dark="{{dark}}" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="{{role}}" dark="{{dark}}" on-role="{{setRole}}" on-dark="{{toggleDark}}" show-disruption="{{ true }}" hint-size="100%,64px"></dc-import>
+    <main style="padding: 20px 32px 48px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1440px; ">
+      <nav aria-label="Breadcrumb" style="font-size: 12px; color: var(--text-3)"><a href="Tasks.dc.html" style="color: var(--text-3)">Execution &amp; oversight</a> / <span style="color: var(--text-2)">Notifications</span></nav>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h1 style="font-size: 24px; letter-spacing: -0.02em">Notifications</h1>
+          <p class="t2">{{unread}} unread · alerts for disruptions, approvals, tasks and data quality.</p>
+        </div>
+        <div style="display: flex; gap: 8px"><a class="btn btn-outline" href="Settings.dc.html">Notification settings</a><button type="button" class="btn btn-solid" onClick="{{readAll}}">Mark all as read</button></div>
+      </div>
+      <div class="seg" role="group" aria-label="Filter notifications" style="align-self: flex-start; flex-wrap: wrap">
+        <sc-for list="{{filters}}" as="f" hint-placeholder-count="5"><button type="button" class="{{f.cls}}" onClick="{{f.pick}}" aria-pressed="{{f.on}}">{{f.label}}</button></sc-for>
+      </div>
+      <section class="card" aria-label="Notification list" style="max-width: 920px">
+        <ul style="list-style: none; margin: 0; padding: 0">
+          <sc-for list="{{items}}" as="n" hint-placeholder-count="7">
+            <li style="display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 14px; padding: 16px; border-bottom: 1px solid var(--border); background: {{n.bg}}">
+              <span style="width: 36px; height: 36px; border-radius: 9px; background: {{n.iconBg}}; color: {{n.iconFg}}; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="{{n.icon}}"></path></svg></span>
+              <div style="display: flex; flex-direction: column; gap: 4px; min-width: 0">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><strong style="font-size: 14px">{{n.title}}</strong><sc-if value="{{n.unread}}" hint-placeholder-val="{{true}}"><span style="width: 8px; height: 8px; border-radius: 50%; background: var(--navy-2)" aria-label="Unread"></span></sc-if></div>
+                <span class="t2" style="font-size: 13px">{{n.body}}</span>
+                <span class="muted" style="font-size: 12px">{{n.kind}} · {{n.when}}</span>
+              </div>
+              <a class="btn btn-outline btn-sm" href="{{n.href}}" style="align-self: center">{{n.cta}}</a>
+            </li>
+          </sc-for>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["SAP admin","Super admin","Supply chain head","Auditor","Supply chain planner","Execution – Procurement","Execution – Logistics","Execution – Warehouse","Execution – Plant","Viewer"],"default":"Supply chain planner"},"$preview":{"width":1440,"height":1020}}'>
+class Component extends DCLogic {
+
+  renderVals() {
+    const s = this.state || {};
+    const dark = s.dark ?? !!this.props.dark;
+    const role = s.role ?? (this.props.role ?? 'Supply chain planner');
+    const f = s.f || 'All';
+    const read = s.read || false;
+    const IC = { d: 'M12 3l9 16H3zM12 10v4M12 17h.01', a: 'M9 11l3 3 8-8M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9', t: 'M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01', w: 'M12 8c4.4 0 8-1.3 8-3s-3.6-3-8-3-8 1.3-8 3 3.6 3 8 3zM4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5' };
+    const K = { d: ['Disruptions', 'var(--red-bg)', 'var(--red)'], a: ['Approvals', 'var(--navy-tint)', 'var(--navy-2)'], t: ['Tasks', 'var(--teal-bg)', 'var(--teal)'], w: ['Data warnings', 'var(--amber-bg)', 'var(--amber)'] };
+    const N = [
+      ['d', 'Disruption detected: fire at S1 Pune', 'Critical coil supplier shut for 7 days. Shortage ≈ 4,900 coils; Nashik stockout Thursday.', '09:12', 'Disruption.dc.html', 'View disruption', true],
+      ['a', 'Plan PL-0142 awaiting your approval', 'Option C Balanced · +₹2.1 lakh · 96% fill rate · 82% confidence.', '09:31', 'PlanOptions.dc.html', 'Review plan', true],
+      ['a', 'PL-0141 escalated to Vikram Mehta', 'Option B is above the ₹3.0 lakh planner limit.', '09:41', 'Approvals.dc.html', 'Open inbox', true],
+      ['t', 'Task assigned: Book S2 for 200 coils/day', 'Procurement · create PO in SAP · due today 12:00.', '09:43', 'Tasks.dc.html', 'Open task', true],
+      ['w', 'Data warning: Hosur inventory last updated 3 days ago', 'WMS snapshot from 18 Oct. Plans using Hosur stock show lower confidence.', '09:05', 'DataSources.dc.html', 'View source', true],
+      ['t', 'Task done: Release 800 surplus fans at DC3 Kolkata', 'Sunil Patil marked the task done in WMS.', '09:58', 'Tasks.dc.html', 'Open task', false],
+      ['a', 'PL-0137 rejected by Vikram Mehta', 'Reason: service level too low.', 'Yesterday 17:20', 'Audit.dc.html', 'View in audit log', false]
+    ];
+    const keyOf = { 'Disruptions': 'd', 'Approvals': 'a', 'Tasks': 't', 'Data warnings': 'w' };
+    const items = N.filter(n => f === 'All' || n[0] === keyOf[f]).map(n => { const u = n[6] && !read; return { kind: K[n[0]][0], iconBg: K[n[0]][1], iconFg: K[n[0]][2], icon: IC[n[0]], title: n[1], body: n[2], when: n[3], href: n[4], cta: n[5], unread: u, bg: u ? 'var(--surface)' : 'var(--surface-2)' }; });
+    return {
+      theme: dark ? 'oc dark' : 'oc', dark, role,
+      setRole: (r) => this.setState({ role: r }),
+      toggleDark: () => this.setState({ dark: !dark }),
+      items, unread: read ? 0 : N.filter(n => n[6]).length,
+      readAll: () => this.setState({ read: true }),
+      filters: ['All', 'Disruptions', 'Approvals', 'Tasks', 'Data warnings'].map(x => ({ label: x, on: x === f, cls: x === f ? 'on' : '', pick: () => this.setState({ f: x }) }))
+
+    };
+  }
+}
+</script>
+</body>
+</html>

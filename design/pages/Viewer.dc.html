@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Viewer dashboard</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{theme}}" style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+  <div style="flex: 1 1 240px; background: var(--surface); border-right: 1px solid var(--border)">
+    <dc-import name="Sidebar" active="viewer" role="{{role}}" dark="{{dark}}" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="{{role}}" dark="{{dark}}" on-role="{{setRole}}" on-dark="{{toggleDark}}" show-disruption="{{ false }}" hint-size="100%,64px"></dc-import>
+    <main style="padding: 20px 32px 48px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1440px; ">
+      <nav aria-label="Breadcrumb" style="font-size: 12px; color: var(--text-3)"><a href="Viewer.dc.html" style="color: var(--text-3)">Execution &amp; oversight</a> / <span style="color: var(--text-2)">Viewer dashboard</span></nav>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <div style="display: flex; align-items: center; gap: 8px"><h1 style="font-size: 24px; letter-spacing: -0.02em">Supply status for sales and service</h1><span class="chip chip-n">Read-only</span></div>
+          <p class="t2">Approved recovery plans and expected delivery dates. Updated 09:45 IST, Wed 21 Oct 2026.</p>
+        </div>
+        <button type="button" class="btn btn-outline">Download customer brief (PDF)</button>
+      </div>
+      <section class="banner banner-amber" style="align-items: flex-start">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2" aria-hidden="true" style="flex: none; margin-top: 2px"><path d="M12 3l9 16H3zM12 10v4M12 17h.01"></path></svg>
+        <div style="display: flex; flex-direction: column; gap: 4px"><strong>A coil supplier in Pune is closed until 28 Oct. A recovery plan is approved.</strong><span class="t2" style="font-size: 13px">Key accounts are protected. Some Standard orders in Mumbai and Delhi move by up to 4 days. Use the dates below when customers ask.</span></div>
+      </section>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+        <div class="card kpi"><span class="kpi-label">Orders on time</span><span class="kpi-val num">96<span class="kpi-unit">%</span></span><span class="delta-good">Key accounts 98%</span></div>
+        <div class="card kpi"><span class="kpi-label">Orders delayed</span><span class="kpi-val num">400<span class="kpi-unit">units</span></span><span class="delta-warn">Standard · ≤ 4 days</span></div>
+        <div class="card kpi"><span class="kpi-label">Back to normal</span><span class="kpi-val num">30 Oct</span><span class="muted" style="font-size: 12px">Before Diwali (8 Nov)</span></div>
+      </div>
+      <section class="card" aria-label="Approved plans">
+        <div class="card-hd"><h3>Approved plans</h3></div>
+        <div style="padding: 14px 16px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+          <span class="pill approved">Approved</span><strong>PL-0142 · Balanced recovery</strong><span class="t2 num">96% fill rate · back to normal 30 Oct</span><span class="muted" style="margin-left: auto; font-size: 12px">Approved by Ananya Rao, 09:42</span>
+        </div>
+      </section>
+      <section class="card" aria-label="Expected delivery dates">
+        <div class="card-hd" style="flex-wrap: wrap"><h3>Expected delivery dates</h3>
+          <label style="position: relative; flex: 0 1 300px"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Find order or customer</span><input class="input" type="search" placeholder="Find order, customer or city"></label>
+        </div>
+        <div class="tbl-wrap"><table class="t">
+          <thead><tr><th scope="col" style="width: 22%">Customer</th><th scope="col" style="width: 10%">Class</th><th scope="col" style="width: 18%">Product</th><th scope="col" style="width: 12%">Warehouse</th><th scope="col" style="width: 11%">Promised</th><th scope="col" style="width: 11%">Expected</th><th scope="col" style="width: 16%">Status</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Sagar Retail · Mumbai</th><td><span class="role-badge">Key</span></td><td>48" ceiling fan × 600</td><td>DC1 Mumbai</td><td class="num">24 Oct</td><td class="num">24 Oct</td><td><span class="pill approved">On time</span></td></tr>
+            <tr><th scope="row">HomeKart · Delhi NCR</th><td><span class="role-badge">Key</span></td><td>52" ceiling fan × 420</td><td>DC2 Delhi</td><td class="num">26 Oct</td><td class="num">26 Oct</td><td><span class="pill approved">On time</span></td></tr>
+            <tr><th scope="row">Deccan Appliances · Pune</th><td><span class="role-badge">Key</span></td><td>48" ceiling fan × 280</td><td>DC1 Mumbai</td><td class="num">27 Oct</td><td class="num">27 Oct</td><td><span class="pill approved">On time</span></td></tr>
+            <tr><th scope="row">Online marketplace orders</th><td><span class="chip chip-n">Standard</span></td><td>Mixed × 400</td><td>DC1 / DC2</td><td class="num">25 Oct</td><td class="num">29 Oct</td><td><span class="pill await">Delayed 4 days</span></td></tr>
+            <tr><th scope="row">Sharma Electricals · Lucknow</th><td><span class="chip chip-n">Standard</span></td><td>52" ceiling fan × 120</td><td>DC2 Delhi</td><td class="num">27 Oct</td><td class="num">28 Oct</td><td><span class="pill await">Delayed 1 day</span></td></tr>
+            <tr><th scope="row">Eastern Home Stores · Kolkata</th><td><span class="chip chip-n">Standard</span></td><td>48" ceiling fan × 200</td><td>DC3 Kolkata</td><td class="num">23 Oct</td><td class="num">23 Oct</td><td><span class="pill approved">On time</span></td></tr>
+          </tbody>
+        </table></div>
+      </section>
+    </main>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["SAP admin","Super admin","Supply chain head","Auditor","Supply chain planner","Execution – Procurement","Execution – Logistics","Execution – Warehouse","Execution – Plant","Viewer"],"default":"Viewer"},"$preview":{"width":1440,"height":980}}'>
+class Component extends DCLogic {
+
+  renderVals() {
+    const s = this.state || {};
+    const dark = s.dark ?? !!this.props.dark;
+    const role = s.role ?? (this.props.role ?? 'Viewer');
+
+    return {
+      theme: dark ? 'oc dark' : 'oc', dark, role,
+      setRole: (r) => this.setState({ role: r }),
+      toggleDark: () => this.setState({ dark: !dark }),
+      ready: true
+
+    };
+  }
+}
+</script>
+</body>
+</html>

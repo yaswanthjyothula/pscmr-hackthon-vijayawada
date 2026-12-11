@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Approvals inbox</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="../styles/openchain.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>body{margin:0}</style>
+</helmet>
+<div class="{{theme}}" style="min-height: 100vh; display: flex; flex-wrap: wrap; align-items: stretch; position: relative">
+  <div style="flex: 1 1 240px; background: var(--surface); border-right: 1px solid var(--border)">
+    <dc-import name="Sidebar" active="approvals" role="{{role}}" dark="{{dark}}" hint-size="240px,1000px"></dc-import>
+  </div>
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <dc-import name="Topbar" role="{{role}}" dark="{{dark}}" on-role="{{setRole}}" on-dark="{{toggleDark}}" show-disruption="{{ true }}" hint-size="100%,64px"></dc-import>
+    <main style="padding: 20px 32px 48px; display: flex; flex-direction: column; gap: 20px; width: 100%; max-width: 1440px; ">
+      <nav aria-label="Breadcrumb" style="font-size: 12px; color: var(--text-3)"><a href="Tasks.dc.html" style="color: var(--text-3)">Execution &amp; oversight</a> / <span style="color: var(--text-2)">Approvals inbox</span></nav>
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h1 style="font-size: 24px; letter-spacing: -0.02em">Approvals inbox</h1>
+          <p class="t2">Plans above the ₹3.0 lakh planner spend limit wait here for the supply chain head.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Filter"><button type="button" class="on">Waiting ({{waitN}})</button><button type="button">Decided</button><button type="button">All</button></div>
+      </div>
+      <sc-if value="{{viewOnly}}" hint-placeholder-val="{{false}}"><div class="banner banner-amber" style="font-size: 13px">You are viewing as {{role}}. Only the Supply chain head or Super admin can decide high-spend plans.</div></sc-if>
+      <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+        <section aria-label="Plans waiting" style="flex: 1 1 360px; max-width: 100%; display: flex; flex-direction: column; gap: 10px">
+          <sc-for list="{{items}}" as="i" hint-placeholder-count="3">
+            <button type="button" onClick="{{i.pick}}" aria-pressed="{{i.sel}}" class="card" style="text-align: left; font: inherit; color: inherit; cursor: pointer; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; border-color: {{i.bc}}; border-width: {{i.bw}}px">
+              <span style="display: flex; justify-content: space-between; gap: 8px; width: 100%"><strong style="font-size: 14px">{{i.title}}</strong><span class="{{i.pillCls}}">{{i.status}}</span></span>
+              <span class="muted" style="font-size: 12px">{{i.id}} · from {{i.from}} · {{i.age}}</span>
+              <span style="display: flex; gap: 16px; font-size: 13px"><span class="num"><strong>{{i.cost}}</strong></span><span class="num t2">{{i.fill}} fill rate</span></span>
+            </button>
+          </sc-for>
+        </section>
+        <section class="card" aria-label="Plan summary" style="flex: 999 1 520px; min-width: 0">
+          <div class="card-hd" style="align-items: flex-start">
+            <div style="display: flex; flex-direction: column; gap: 4px"><span class="mono muted">{{cur.id}}</span><h2 style="font-size: 18px">{{cur.title}}</h2><span class="t2" style="font-size: 13px">Submitted by {{cur.from}} · {{cur.age}}</span></div>
+            <span class="{{cur.pillCls}}">{{cur.status}}</span>
+          </div>
+          <div style="padding: 16px; display: flex; flex-direction: column; gap: 18px">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px">
+              <div class="card" style="padding: 12px; box-shadow: none"><span class="kpi-label">Added cost</span><div class="num" style="font-size: 22px; font-weight: 650">{{cur.cost}}</div><span class="delta-warn">{{cur.over}}</span></div>
+              <div class="card" style="padding: 12px; box-shadow: none"><span class="kpi-label">Fill rate</span><div class="num" style="font-size: 22px; font-weight: 650">{{cur.fill}}</div><span class="delta-good">{{cur.fillDelta}}</span></div>
+              <div class="card" style="padding: 12px; box-shadow: none"><span class="kpi-label">Key customers</span><div class="num" style="font-size: 22px; font-weight: 650">{{cur.key}}</div><span class="muted" style="font-size: 12px">target 98%</span></div>
+              <div class="card" style="padding: 12px; box-shadow: none"><span class="kpi-label">Confidence</span><div class="num" style="font-size: 22px; font-weight: 650">{{cur.conf}}%</div><span class="conf"><span class="conf-track"><span class="conf-fill" style="width: {{cur.conf}}%"></span></span></span></div>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 8px">
+              <span class="eyebrow">Summary</span>
+              <p style="font-size: 14px; line-height: 1.55"><span class="ai-badge" style="margin-right: 6px">AI</span>{{cur.summary}}</p>
+            </div>
+            <div style="padding: 12px 14px; border-radius: 8px; background: var(--surface-2); display: flex; flex-direction: column; gap: 4px">
+              <span class="eyebrow">Planner note</span>
+              <p class="t2" style="font-size: 13px">“{{cur.note}}”</p>
+            </div>
+            <sc-if value="{{cur.stale}}" hint-placeholder-val="{{false}}"><span class="chip chip-warn" style="align-self: flex-start">Relies on stale data: Hosur inventory last updated 3 days ago</span></sc-if>
+            <div><label class="lbl" for="ap-c">Comment for the audit log</label><textarea class="input" id="ap-c" rows="2" placeholder="Optional for approval, required for rejection"></textarea></div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 14px 16px; border-top: 1px solid var(--border)">
+            <a class="btn btn-ghost" href="PlanOptions.dc.html">Open full plan</a>
+            <sc-if value="{{cur.canAct}}" hint-placeholder-val="{{true}}">
+              <div style="display: flex; gap: 8px"><button type="button" class="btn btn-danger btn-lg" onClick="{{cur.reject}}">Reject</button><button type="button" class="btn btn-primary btn-lg" onClick="{{cur.approve}}">Approve {{cur.cost}}</button></div>
+            </sc-if>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":false},"role":{"editor":"enum","options":["SAP admin","Super admin","Supply chain head","Auditor","Supply chain planner","Execution – Procurement","Execution – Logistics","Execution – Warehouse","Execution – Plant","Viewer"],"default":"Supply chain head"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+
+  renderVals() {
+    const s = this.state || {};
+    const dark = s.dark ?? !!this.props.dark;
+    const role = s.role ?? (this.props.role ?? 'Supply chain head');
+    const dec = s.dec || {};
+    const sel = s.sel || 'PL-0141';
+    const can = role === 'Supply chain head' || role === 'Super admin';
+    const I = [
+      { id: 'PL-0141', title: 'Option B · Highest service · S1 Pune fire', from: 'Ananya Rao', age: '12 min ago', cost: '+₹3.5 lakh', fill: '98%', over: '₹0.5 lakh above planner limit', fillDelta: '+2 pts vs Option C', key: '99%', conf: 74, stale: true,
+        summary: 'Adds air freight within the ₹1.0 lakh cap plus weekend shifts at Hosur and Nashik to protect every customer class during Diwali week. Recovers by day 18, one day earlier than Option C, for ₹1.4 lakh more.',
+        note: 'Sending B for your view because two Key accounts in Mumbai have penalty clauses. I approved C as the fallback.' },
+      { id: 'PL-0139', title: 'Chennai port congestion · reroute imports via Krishnapatnam', from: 'Ananya Rao', age: '3 h ago', cost: '+₹3.2 lakh', fill: '97%', over: '₹0.2 lakh above planner limit', fillDelta: '+4 pts vs no action', key: '98%', conf: 81, stale: false,
+        summary: 'Reroutes 2 containers of capacitors through Krishnapatnam and trucks them to Hosur. Avoids a 6-day line slowdown at Hosur from day 21.',
+        note: 'Port agent confirmed slots for Saturday. Cost includes demurrage avoided.' },
+      { id: 'PL-0133', title: 'Dual-source motor coils · qualify S3 for 300 coils/day', from: 'Vikram Mehta (draft)', age: 'Yesterday', cost: '+₹4.8 lakh', fill: '—', over: 'One-time tooling and audit', fillDelta: 'Resilience investment', key: '—', conf: 68, stale: false,
+        summary: 'Structural plan rather than a recovery: funds tooling at S3 Ahmedabad so it can cover a third of coil demand if S1 goes down again.',
+        note: 'Prepared after today’s fire. Needs quality sign-off before PO.' }
+    ];
+    const items = I.map(x => { const d = dec[x.id], on = x.id === sel;
+      return Object.assign({}, x, { sel: on, bc: on ? 'var(--navy-2)' : 'var(--border)', bw: on ? 2 : 1,
+        status: d === 'a' ? 'Approved' : d === 'r' ? 'Rejected' : 'Awaiting approval', pillCls: d === 'a' ? 'pill approved' : d === 'r' ? 'pill rejected' : 'pill await',
+        canAct: can && !d,
+        approve: () => this.setState({ dec: Object.assign({}, dec, { [x.id]: 'a' }) }),
+        reject: () => this.setState({ dec: Object.assign({}, dec, { [x.id]: 'r' }) }),
+        pick: () => this.setState({ sel: x.id }) }); });
+    return {
+      theme: dark ? 'oc dark' : 'oc', dark, role,
+      setRole: (r) => this.setState({ role: r }),
+      toggleDark: () => this.setState({ dark: !dark }),
+      items, cur: items.find(x => x.sel), viewOnly: !can,
+      waitN: items.filter(x => !dec[x.id]).length
+
+    };
+  }
+}
+</script>
+</body>
+</html>
